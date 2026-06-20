@@ -49,12 +49,12 @@ export function Nutricion() {
           <button
             key={tab.key}
             onClick={() => setShift(tab.key)}
-            className={`flex-1 min-w-[60px] py-2.5 px-1.5 rounded-[10px] border text-[11px] font-semibold text-center transition-colors ${
+            className={`flex-1 min-w-[60px] py-2.5 px-1.5 rounded border text-[11px] font-mono font-semibold text-center transition-colors ${
               shift === tab.key ? tab.activeClass : 'border-border bg-surface2 text-sub'
             }`}
           >
             <span className="block text-base mb-0.5">{tab.icon}</span>
-            {tab.label}
+            {tab.label.toUpperCase()}
             <br />
             <span className="font-normal text-[10px]">{tab.sub}</span>
           </button>
@@ -62,7 +62,7 @@ export function Nutricion() {
       </div>
 
       <div
-        className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full mb-3"
+        className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-3 py-1.5 rounded mb-3"
         style={parseStyle(shiftPlan.badgeStyle)}
       >
         {shiftPlan.badgeText}
@@ -72,16 +72,20 @@ export function Nutricion() {
 
       {shiftPlan.freeBlocks.length > 0 && (
         <>
-          {shiftPlan.freeBlocks.map((block, i) => (
-            <FreeBlockCard key={i} block={block} />
-          ))}
+          <div className="stagger-in" key={`free-${shift}`}>
+            {shiftPlan.freeBlocks.map((block, i) => (
+              <FreeBlockCard key={i} block={block} />
+            ))}
+          </div>
           <SectionLabel>Plan de comidas en días libres</SectionLabel>
         </>
       )}
 
-      {shiftPlan.meals.map((meal, i) => (
-        <MealCard key={meal.id} meal={meal} index={i} />
-      ))}
+      <div className="stagger-in" key={shift}>
+        {shiftPlan.meals.map((meal, i) => (
+          <MealCard key={meal.id} meal={meal} index={i} />
+        ))}
+      </div>
     </div>
   );
 }
