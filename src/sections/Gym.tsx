@@ -2,7 +2,6 @@ import { useState } from 'react';
 import plan from '../data/plan.json';
 import type { PlanData } from '../types/plan';
 import { SectionLabel } from '../components/SectionLabel';
-import { AlertBox } from '../components/AlertBox';
 import { GymDayAccordion } from '../components/GymDayAccordion';
 import { SessionLogger } from '../components/SessionLogger';
 
@@ -36,8 +35,6 @@ export function Gym() {
 
       {view === 'rutina' ? (
         <>
-          <AlertBox>{data.gym.intro}</AlertBox>
-
           <SectionLabel>Cuándo entrenar según el turno</SectionLabel>
           <div className="bg-surface border border-border rounded-md p-3.5 px-4 mb-2.5">
             {data.gym.schedule.map((row, i) => (
