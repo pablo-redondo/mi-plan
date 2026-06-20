@@ -1403,175 +1403,199 @@
         "badge": "PUSH",
         "badgeStyle": "background:var(--blue-bg);color:var(--blue);",
         "title": "Pecho · Hombro · Tríceps",
-        "duration": "⏱ ~60–75 min",
-        "rest": "💤 90s compuestos · 60s aislamientos",
+        "duration": "60–75 min",
         "exercises": [
           {
             "name": "Press banca plano con barra",
             "clave": true,
-            "sets": "■ 4 series",
-            "reps": "○ 5–7 reps",
-            "note": "Ejercicio estrella. Ve primero con energía fresca. Escápulas retraídas."
+            "sets": "4 series",
+            "reps": "5–7 reps",
+            "note": "Ejercicio estrella. Ve primero con energía fresca. Escápulas retraídas.",
+            "type": "compound"
           },
           {
             "name": "Press banca inclinado con mancuernas",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 8–10 reps",
-            "note": "Inclinación 30–45°. Parte alta del pecho."
+            "sets": "3 series",
+            "reps": "8–10 reps",
+            "note": "Inclinación 30–45°. Parte alta del pecho.",
+            "type": "compound"
           },
           {
             "name": "Press militar con barra (de pie)",
             "clave": true,
-            "sets": "■ 4 series",
-            "reps": "○ 6–8 reps",
-            "note": "Núcleo activado, sin arquear la espalda."
+            "sets": "4 series",
+            "reps": "6–8 reps",
+            "note": "Núcleo activado, sin arquear la espalda.",
+            "type": "compound"
           },
           {
             "name": "Elevaciones laterales con mancuernas",
             "clave": false,
-            "sets": "■ 4 series",
-            "reps": "○ 12–15 reps",
-            "note": "Peso ligero, no hagas trampa con el cuerpo."
+            "sets": "4 series",
+            "reps": "12–15 reps",
+            "note": "Peso ligero, no hagas trampa con el cuerpo.",
+            "type": "isolation"
           },
           {
             "name": "Fondos en paralelas",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 8–12 reps",
-            "note": "Si superas 12 fácil, añade lastre."
+            "sets": "3 series",
+            "reps": "8–12 reps",
+            "note": "Si superas 12 fácil, añade lastre.",
+            "type": "compound"
           },
           {
             "name": "Tríceps en polea con cuerda",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 12–15 reps",
-            "note": null
+            "sets": "3 series",
+            "reps": "12–15 reps",
+            "note": null,
+            "type": "isolation"
           },
           {
             "name": "Plancha abdominal",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 40–60s",
-            "note": null
+            "sets": "3 series",
+            "reps": "40–60s",
+            "note": null,
+            "type": "isolation"
           }
-        ]
+        ],
+        "restCompound": "90s",
+        "restIsolation": "60s"
       },
       "gB": {
         "badge": "PULL",
         "badgeStyle": "background:var(--green-bg);color:var(--green);",
         "title": "Espalda · Bíceps · Rear Delt",
-        "duration": "⏱ ~65–75 min",
-        "rest": "💤 90s compuestos · 60s aislamientos",
+        "duration": "65–75 min",
         "exercises": [
           {
             "name": "Dominadas",
             "clave": true,
-            "sets": "■ 4 series",
-            "reps": "○ 6–10 reps",
-            "note": "Si no llegas a 6 usa el jalón. Si superas 10 añade lastre."
+            "sets": "4 series",
+            "reps": "6–10 reps",
+            "note": "Si no llegas a 6 usa el jalón. Si superas 10 añade lastre.",
+            "type": "compound"
           },
           {
             "name": "Remo con barra pronado",
             "clave": true,
-            "sets": "■ 4 series",
-            "reps": "○ 6–8 reps",
-            "note": "Espalda recta a 45°, tirón hasta el ombligo."
+            "sets": "4 series",
+            "reps": "6–8 reps",
+            "note": "Espalda recta a 45°, tirón hasta el ombligo.",
+            "type": "compound"
           },
           {
             "name": "Remo en polea baja agarre neutro",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 10–12 reps",
-            "note": "Retrae escápulas antes de tirar. Pausa 1s al final."
+            "sets": "3 series",
+            "reps": "10–12 reps",
+            "note": "Retrae escápulas antes de tirar. Pausa 1s al final.",
+            "type": "compound"
           },
           {
             "name": "Face pulls en polea alta",
             "clave": true,
-            "sets": "■ 3 series",
-            "reps": "○ 15–20 reps",
-            "note": "Nunca saltes este. Salud del hombro a largo plazo."
+            "sets": "3 series",
+            "reps": "15–20 reps",
+            "note": "Nunca saltes este. Salud del hombro a largo plazo.",
+            "type": "isolation"
           },
           {
             "name": "Curl bíceps con barra",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 8–10 reps",
-            "note": null
+            "sets": "3 series",
+            "reps": "8–10 reps",
+            "note": null,
+            "type": "isolation"
           },
           {
             "name": "Curl martillo con mancuernas",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 10–12 reps",
-            "note": null
+            "sets": "3 series",
+            "reps": "10–12 reps",
+            "note": null,
+            "type": "isolation"
           },
           {
             "name": "Ab wheel",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 8–12 reps",
-            "note": null
+            "sets": "3 series",
+            "reps": "8–12 reps",
+            "note": null,
+            "type": "isolation"
           }
-        ]
+        ],
+        "restCompound": "90s",
+        "restIsolation": "60s"
       },
       "gC": {
         "badge": "LEGS",
         "badgeStyle": "background:var(--purple-bg);color:var(--purple);",
         "title": "Cuádriceps · Femoral · Glúteo",
-        "duration": "⏱ ~70–80 min",
-        "rest": "💤 120s compuestos · 75s aislamientos",
+        "duration": "70–80 min",
         "exercises": [
           {
             "name": "Sentadilla con barra trasera",
             "clave": true,
-            "sets": "■ 4 series",
-            "reps": "○ 5–7 reps",
-            "note": "El más importante del plan. Técnica antes que peso."
+            "sets": "4 series",
+            "reps": "5–7 reps",
+            "note": "El más importante del plan. Técnica antes que peso.",
+            "type": "compound"
           },
           {
             "name": "Peso muerto rumano",
             "clave": true,
-            "sets": "■ 4 series",
-            "reps": "○ 8–10 reps",
-            "note": "Baja hasta sentir el estiramiento. Espalda neutra."
+            "sets": "4 series",
+            "reps": "8–10 reps",
+            "note": "Baja hasta sentir el estiramiento. Espalda neutra.",
+            "type": "compound"
           },
           {
             "name": "Prensa de piernas",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 10–12 reps",
-            "note": null
+            "sets": "3 series",
+            "reps": "10–12 reps",
+            "note": null,
+            "type": "compound"
           },
           {
             "name": "Zancadas andando con mancuernas",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 10 pasos c/lado",
-            "note": null
+            "sets": "3 series",
+            "reps": "10 pasos c/lado",
+            "note": null,
+            "type": "compound"
           },
           {
             "name": "Extensión de cuádriceps",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 12–15 reps",
-            "note": null
+            "sets": "3 series",
+            "reps": "12–15 reps",
+            "note": null,
+            "type": "isolation"
           },
           {
             "name": "Curl femoral tumbado",
             "clave": false,
-            "sets": "■ 3 series",
-            "reps": "○ 12–15 reps",
-            "note": null
+            "sets": "3 series",
+            "reps": "12–15 reps",
+            "note": null,
+            "type": "isolation"
           },
           {
             "name": "Elevación de pantorrillas",
             "clave": false,
-            "sets": "■ 4 series",
-            "reps": "○ 15–20 reps",
-            "note": null
+            "sets": "4 series",
+            "reps": "15–20 reps",
+            "note": null,
+            "type": "isolation"
           }
-        ]
+        ],
+        "restCompound": "120s",
+        "restIsolation": "75s"
       }
     },
     "phases": [

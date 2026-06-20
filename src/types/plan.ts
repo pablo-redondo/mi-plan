@@ -53,9 +53,12 @@ export interface ShiftPlan {
 
 export type ShiftKey = 't' | 'm' | 'n' | 'l';
 
+export type ExerciseType = 'compound' | 'isolation';
+
 export interface Exercise {
   name: string;
   clave: boolean;
+  type: ExerciseType;
   sets: string;
   reps: string;
   note: string | null;
@@ -66,7 +69,8 @@ export interface GymDay {
   badgeStyle: string;
   title: string;
   duration: string;
-  rest: string;
+  restCompound: string;
+  restIsolation: string;
   exercises: Exercise[];
 }
 
