@@ -48,7 +48,7 @@ const ITEMS: { key: SectionKey; label: string; icon: React.ReactNode }[] = [
 export function BottomNav({ active, onChange }: { active: SectionKey; onChange: (key: SectionKey) => void }) {
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 bg-bg border-t border-border flex pt-2.5 z-50"
+      className="shrink-0 bg-bg border-t border-border flex pt-2.5 z-50"
       style={{ paddingBottom: 'max(1.5rem, calc(0.5rem + env(safe-area-inset-bottom)))' }}
     >
       {ITEMS.map((item) => (
