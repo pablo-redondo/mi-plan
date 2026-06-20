@@ -1430,20 +1430,20 @@
             "type": "compound"
           },
           {
-            "name": "Elevaciones laterales con mancuernas",
-            "clave": false,
-            "sets": "4 series",
-            "reps": "12–15 reps",
-            "note": "Peso ligero, no hagas trampa con el cuerpo.",
-            "type": "isolation"
-          },
-          {
             "name": "Fondos en paralelas",
             "clave": false,
             "sets": "3 series",
             "reps": "8–12 reps",
             "note": "Si superas 12 fácil, añade lastre.",
             "type": "compound"
+          },
+          {
+            "name": "Elevaciones laterales con mancuernas",
+            "clave": false,
+            "sets": "4 series",
+            "reps": "12–15 reps",
+            "note": "Peso ligero, no hagas trampa con el cuerpo.",
+            "type": "isolation"
           },
           {
             "name": "Tríceps en polea con cuerda",
