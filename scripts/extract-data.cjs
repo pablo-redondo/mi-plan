@@ -70,12 +70,21 @@ function parseShift(shiftKey) {
   return { badgeStyle, badgeText, alertClass, alertText, meals, freeBlocks };
 }
 
+// .ex-meta2/.acc-meta spans carry a leading glyph (■ ○ ⏱ 💤) as plain text
+// inside the element — strip it here since the UI adds its own icon/symbol.
+function stripIcon(s) {
+  return s.replace(/^[^\w\d]+\s*/u, '').trim();
+}
+
 function parseExercise($ex) {
   const name = text($ex.find('.ex-name')).replace(/CLAVE\s*$/, '').trim();
   const clave = $ex.find('.ex-badge').length > 0;
   const meta = $ex.find('.ex-meta2 span').map((_, s) => text($(s))).get();
   const note = $ex.find('.ex-note').length ? text($ex.find('.ex-note')) : null;
-  return { name, clave, sets: meta[0] || '', reps: meta[1] || '', note };
+  // `type` (compound/isolation) isn't in the source HTML — run
+  // scripts/fix-gym-data.cjs after this to classify exercises and split
+  // the combined "90s compuestos · 60s aislamientos" rest string.
+  return { name, clave, sets: stripIcon(meta[0] || ''), reps: stripIcon(meta[1] || ''), note };
 }
 
 function parseGymDay(id) {
@@ -86,7 +95,14 @@ function parseGymDay(id) {
   const $body = $(`#${id}`);
   const meta = $body.find('.acc-meta span').map((_, s) => text($(s))).get();
   const exercises = $body.find('.ex').map((_, e) => parseExercise($(e))).get();
-  return { badge, badgeStyle, title, duration: meta[0] || '', rest: meta[1] || '', exercises };
+  return {
+    badge,
+    badgeStyle,
+    title,
+    duration: stripIcon(meta[0] || ''),
+    rest: stripIcon(meta[1] || ''),
+    exercises,
+  };
 }
 
 function parsePhases() {
