@@ -17,6 +17,7 @@ export interface Variant {
   macros: { prot: string; carbs: string; fat: string; kcal: string };
   supl: string | null;
   tip: string | null;
+  steps: string[] | null;
 }
 
 export interface Meal {

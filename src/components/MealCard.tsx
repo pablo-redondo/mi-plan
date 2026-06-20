@@ -61,6 +61,25 @@ export function MealCard({ meal, index }: { meal: Meal; index: number }) {
               </span>
             </div>
           )}
+
+          {variant.steps && variant.steps.length > 0 && (
+            <div className="mt-3 bg-surface2 border border-border rounded-xl p-3">
+              <div className="text-[11px] font-semibold text-sub uppercase tracking-wide mb-2.5 flex items-center gap-1.5">
+                🍳 Cómo prepararlo
+              </div>
+              <ol className="flex flex-col gap-2">
+                {variant.steps.map((step, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <span className="w-5 h-5 rounded-full bg-accent-dim text-accent text-[11px] font-bold flex items-center justify-center flex-shrink-0 mt-px">
+                      {i + 1}
+                    </span>
+                    <span className="text-[13px] text-sub leading-relaxed">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
           {variant.tip && (
             <div className="text-xs text-sub mt-2.5 px-2.5 py-2 bg-surface2 rounded-lg leading-relaxed border-l-2 border-accent">
               {variant.tip}

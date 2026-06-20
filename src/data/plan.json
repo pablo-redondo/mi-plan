@@ -85,7 +85,12 @@
                 "kcal": "590"
               },
               "supl": null,
-              "tip": "Deja 60–90 min antes de entrenar para digerir."
+              "tip": "Deja 60–90 min antes de entrenar para digerir.",
+              "steps": [
+                "Pon la harina de avena en un bol y mezcla con la leche en frío hasta que no queden grumos.",
+                "Casca los huevos en una sartén antiadherente con una pizca de sal y pimentón; remueve con una espátula a fuego medio 2-3 min hasta que cuajen.",
+                "Pela y corta el plátano en rodajas y sírvelo al lado."
+              ]
             },
             {
               "title": "Overnight oats + huevos",
@@ -97,7 +102,12 @@
                 "kcal": "604"
               },
               "supl": null,
-              "tip": "Preparas en 2 min la noche antes. Sin cocinar por la mañana."
+              "tip": "Preparas en 2 min la noche antes. Sin cocinar por la mañana.",
+              "steps": [
+                "La noche anterior: mezcla la avena, la leche y la mantequilla de cacahuete en un tupper con tapa y guarda en la nevera.",
+                "Por la mañana, cuece los huevos en un cazo con agua hirviendo 8-9 minutos para que queden duros; enfríalos bajo el grifo y pélalos.",
+                "Saca el tupper de la nevera y come la avena directamente, sin calentar."
+              ]
             },
             {
               "title": "Pancakes protéicos",
@@ -109,7 +119,13 @@
                 "kcal": "596"
               },
               "supl": null,
-              "tip": "La avena molida sale igual que la harina de avena que pediste."
+              "tip": "La avena molida sale igual que la harina de avena que pediste.",
+              "steps": [
+                "Bate la avena, los huevos y la leche en un vaso o bol hasta tener una masa líquida sin grumos.",
+                "Calienta una sartén antiadherente a fuego medio sin aceite y vierte un cucharón de masa por cada pancake.",
+                "Cuando salgan burbujas en la superficie (1-2 min), dale la vuelta con una espátula y cocina 1 min más por el otro lado.",
+                "Sirve con el skyr por encima y los frutos rojos."
+              ]
             }
           ]
         },
@@ -129,7 +145,13 @@
                 "kcal": "565"
               },
               "supl": null,
-              "tip": "Esta es la comida más importante del día: justo después del gym."
+              "tip": "Esta es la comida más importante del día: justo después del gym.",
+              "steps": [
+                "Pon el arroz a cocer en agua hirviendo con sal (sigue el tiempo del paquete, normalmente 15-18 min) y escurre.",
+                "Salpimienta la pechuga de pollo y hazla a la plancha en una sartén con un poco de aceite, 4-5 min por cada lado hasta que esté dorada y blanca por dentro.",
+                "Cuece el brócoli al vapor o en el microondas con un poco de agua, 4-5 min hasta que esté tierno.",
+                "Emplata todo junto y añade el AOVE en crudo por encima."
+              ]
             },
             {
               "title": "Ternera + patata + espinacas",
@@ -141,7 +163,12 @@
                 "kcal": "554"
               },
               "supl": null,
-              "tip": "La patata cocida con piel retiene más nutrientes. Cuécela en agua sin sal."
+              "tip": "La patata cocida con piel retiene más nutrientes. Cuécela en agua sin sal.",
+              "steps": [
+                "Pon la patata entera con piel en agua fría a cocer; cuando hierva, cuenta 20-25 min hasta que esté blanda al pincharla con un tenedor.",
+                "Salpimienta el filete de ternera y hazlo a la plancha en una sartén caliente, 2-3 min por cada lado al gusto.",
+                "Saltea las espinacas con el ajo picado y el AOVE en una sartén a fuego medio 2-3 min hasta que se reduzcan."
+              ]
             },
             {
               "title": "Salmón + quinoa + verdura",
@@ -153,7 +180,12 @@
                 "kcal": "580"
               },
               "supl": null,
-              "tip": "El salmón aporta omega-3. Ideal los días de entreno pesado."
+              "tip": "El salmón aporta omega-3. Ideal los días de entreno pesado.",
+              "steps": [
+                "Precalienta el horno a 180°C. Coloca el salmón en una bandeja con eneldo y zumo de limón por encima, y hornea 15 minutos.",
+                "Mientras, cuece la quinoa en agua con sal siguiendo el tiempo del paquete (12-15 min) y escurre.",
+                "Cuece las judías verdes al vapor o hervidas 8-10 min hasta que estén tiernas."
+              ]
             }
           ]
         },
@@ -173,7 +205,12 @@
                 "kcal": "420"
               },
               "supl": null,
-              "tip": "Energía sostenida para 8h de turno. Digestión lenta, sin bajón."
+              "tip": "Energía sostenida para 8h de turno. Digestión lenta, sin bajón.",
+              "steps": [
+                "Escurre los garbanzos de bote y el atún de la lata en un colador.",
+                "Corta el tomate, el pepino y la cebolla morada en trozos pequeños.",
+                "Mezcla todo en un bol con el zumo de limón y el AOVE."
+              ]
             },
             {
               "title": "Lentejas con pollo desmenuzado",
@@ -185,7 +222,13 @@
                 "kcal": "442"
               },
               "supl": null,
-              "tip": "Prepáralo en batch el domingo: 5 tuppers listos para toda la semana."
+              "tip": "Prepáralo en batch el domingo: 5 tuppers listos para toda la semana.",
+              "steps": [
+                "Cuece la pechuga de pollo en agua hirviendo con sal 12-15 min hasta que esté blanca por dentro; deja enfriar un poco y desmenúzala con dos tenedores.",
+                "Escurre las lentejas de bote.",
+                "Ralla o corta en daditos la zanahoria y el tomate.",
+                "Mezcla todo con el comino, el pimentón y el AOVE."
+              ]
             },
             {
               "title": "Arroz salteado con huevo y verdura",
@@ -197,7 +240,13 @@
                 "kcal": "516"
               },
               "supl": null,
-              "tip": "Prepáralo con arroz del día anterior. En 5 minutos listo."
+              "tip": "Prepáralo con arroz del día anterior. En 5 minutos listo.",
+              "steps": [
+                "Si el arroz no está cocido, cuécelo en agua con sal (15-18 min) y escurre.",
+                "Bate los huevos y cuájalos en una sartén removiendo, como un revuelto; reserva.",
+                "En la misma sartén, saltea el arroz con los guisantes y el maíz 3-4 min.",
+                "Añade el huevo, la salsa de soja y el aceite de sésamo; remueve todo junto 1 min más."
+              ]
             }
           ]
         },
@@ -217,7 +266,10 @@
                 "kcal": "292"
               },
               "supl": null,
-              "tip": "El skyr aguanta 3–4h fuera del frío sin problema."
+              "tip": "El skyr aguanta 3–4h fuera del frío sin problema.",
+              "steps": [
+                "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Queso cottage + mantequilla cacahuete",
@@ -229,7 +281,10 @@
                 "kcal": "264"
               },
               "supl": null,
-              "tip": "De tu pedido Myprotein. Listo en 30 segundos."
+              "tip": "De tu pedido Myprotein. Listo en 30 segundos.",
+              "steps": [
+                "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Huevos duros + atún",
@@ -241,7 +296,11 @@
                 "kcal": "364"
               },
               "supl": null,
-              "tip": "Sin micro, sin frío. El tupper más práctico para el trabajo."
+              "tip": "Sin micro, sin frío. El tupper más práctico para el trabajo.",
+              "steps": [
+                "Cuece los huevos en agua hirviendo 8-9 minutos para que queden duros; enfríalos bajo el grifo y pélalos.",
+                "Escurre el atún de la lata y sirve todo junto."
+              ]
             }
           ]
         },
@@ -261,7 +320,10 @@
                 "kcal": "244"
               },
               "supl": null,
-              "tip": "La caseína tarda 6–8h en absorberse. Ideal justo antes de dormir."
+              "tip": "La caseína tarda 6–8h en absorberse. Ideal justo antes de dormir.",
+              "steps": [
+                "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Skyr + almendras",
@@ -273,7 +335,10 @@
                 "kcal": "252"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "No necesita cocina: sirve el skyr en un bol con las almendras por encima y canela al gusto."
+              ]
             },
             {
               "title": "Tortilla de claras",
@@ -285,7 +350,11 @@
                 "kcal": "146"
               },
               "supl": null,
-              "tip": "Muy ligero. No interrumpe el sueño."
+              "tip": "Muy ligero. No interrumpe el sueño.",
+              "steps": [
+                "Bate las claras con el huevo entero, sal y pimienta.",
+                "Vierte en una sartén antiadherente sin aceite a fuego medio y cuaja 2-3 min por cada lado, dándole la vuelta con cuidado con una espátula."
+              ]
             }
           ]
         }
@@ -314,7 +383,11 @@
                 "kcal": "612"
               },
               "supl": null,
-              "tip": "Tienes 50 min tranquilos. Bates todo en 2 min y desayunas sin prisa."
+              "tip": "Tienes 50 min tranquilos. Bates todo en 2 min y desayunas sin prisa.",
+              "steps": [
+                "Pon la avena, el isolate, la leche y el plátano pelado y troceado en el vaso de la batidora.",
+                "Bate 1-2 minutos hasta que quede homogéneo."
+              ]
             },
             {
               "title": "Overnight oats (preparado la noche antes)",
@@ -326,7 +399,12 @@
                 "kcal": "648"
               },
               "supl": null,
-              "tip": "Lo preparas en 2 min la noche anterior. Por la mañana solo abres la nevera y comes."
+              "tip": "Lo preparas en 2 min la noche anterior. Por la mañana solo abres la nevera y comes.",
+              "steps": [
+                "La noche anterior: mezcla la avena, la leche y la mantequilla de cacahuete en un tupper con tapa y guarda en la nevera.",
+                "Cuece los huevos en agua hirviendo 8-9 minutos para que queden duros; enfríalos y pélalos (puedes hacerlo también la noche anterior).",
+                "Por la mañana, come la avena directa de la nevera."
+              ]
             },
             {
               "title": "Tostadas con pavo y huevos",
@@ -338,7 +416,12 @@
                 "kcal": "540"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Tuesta el pan en la tostadora.",
+                "Bate los huevos y cuájalos en una sartén removiendo con una espátula, 3-4 min a fuego medio.",
+                "Sirve las tostadas con el huevo revuelto y el pavo en lonchas encima."
+              ]
             }
           ]
         },
@@ -358,7 +441,10 @@
                 "kcal": "292"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Queso cottage + mantequilla cacahuete",
@@ -370,7 +456,10 @@
                 "kcal": "264"
               },
               "supl": null,
-              "tip": "De tu pedido Myprotein. Listo en 30 segundos."
+              "tip": "De tu pedido Myprotein. Listo en 30 segundos.",
+              "steps": [
+                "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Huevos duros + atún + crackers",
@@ -382,7 +471,11 @@
                 "kcal": "332"
               },
               "supl": null,
-              "tip": "Sin micro ni frío. El tupper más práctico para el trabajo."
+              "tip": "Sin micro ni frío. El tupper más práctico para el trabajo.",
+              "steps": [
+                "Cuece los huevos en agua hirviendo 8-9 minutos; enfríalos y pélalos.",
+                "Escurre el atún y sirve con los crackers de arroz."
+              ]
             }
           ]
         },
@@ -402,7 +495,13 @@
                 "kcal": "565"
               },
               "supl": null,
-              "tip": "Come bien. A las 16:45 vas al gym con el depósito lleno."
+              "tip": "Come bien. A las 16:45 vas al gym con el depósito lleno.",
+              "steps": [
+                "Pon el arroz a cocer en agua hirviendo con sal (sigue el tiempo del paquete, normalmente 15-18 min) y escurre.",
+                "Salpimienta la pechuga de pollo y hazla a la plancha en una sartén con un poco de aceite, 4-5 min por cada lado hasta que esté dorada y blanca por dentro.",
+                "Cuece el brócoli al vapor o en el microondas con un poco de agua, 4-5 min hasta que esté tierno.",
+                "Emplata todo junto y añade el AOVE en crudo por encima."
+              ]
             },
             {
               "title": "Ternera + patata + espinacas",
@@ -414,7 +513,12 @@
                 "kcal": "554"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Pon la patata entera con piel en agua fría a cocer; cuando hierva, cuenta 20-25 min hasta que esté blanda al pincharla con un tenedor.",
+                "Salpimienta el filete de ternera y hazlo a la plancha en una sartén caliente, 2-3 min por cada lado al gusto.",
+                "Saltea las espinacas con el ajo picado y el AOVE en una sartén a fuego medio 2-3 min hasta que se reduzcan."
+              ]
             },
             {
               "title": "Salmón + quinoa + judías verdes",
@@ -426,7 +530,12 @@
                 "kcal": "602"
               },
               "supl": null,
-              "tip": "Omega-3 del salmón ideal para días de entreno."
+              "tip": "Omega-3 del salmón ideal para días de entreno.",
+              "steps": [
+                "Precalienta el horno a 180°C. Coloca el salmón con eneldo y limón en una bandeja y hornea 15 minutos.",
+                "Cuece la quinoa en agua con sal (12-15 min) y escurre.",
+                "Cuece las judías verdes al vapor 8-10 min."
+              ]
             }
           ]
         },
@@ -446,7 +555,8 @@
                 "kcal": "0"
               },
               "supl": null,
-              "tip": "Si la comida 3 fue completa, ve directo. Sin excusas."
+              "tip": "Si la comida 3 fue completa, ve directo. Sin excusas.",
+              "steps": null
             },
             {
               "title": "Batido isolate si la C3 fue escasa",
@@ -458,7 +568,10 @@
                 "kcal": "113"
               },
               "supl": null,
-              "tip": "Excepción, no la norma."
+              "tip": "Excepción, no la norma.",
+              "steps": [
+                "Vierte el agua en un shaker o vaso, añade el cacito de isolate y agita bien hasta que no queden grumos."
+              ]
             },
             {
               "title": "Plátano si llevas más de 3h sin comer",
@@ -470,7 +583,8 @@
                 "kcal": "112"
               },
               "supl": null,
-              "tip": "En circunstancias normales, esto no hace falta."
+              "tip": "En circunstancias normales, esto no hace falta.",
+              "steps": null
             }
           ]
         },
@@ -490,7 +604,12 @@
                 "kcal": "470"
               },
               "supl": null,
-              "tip": "El boniato tiene índice glucémico más bajo que la patata. Buena opción post-entreno."
+              "tip": "El boniato tiene índice glucémico más bajo que la patata. Buena opción post-entreno.",
+              "steps": [
+                "Precalienta el horno a 200°C. Pincha el boniato con un tenedor y hornéalo entero 35-40 min hasta que esté blando (o pélalo y trocéalo para que tarde menos, unos 25 min).",
+                "Unta el filete de pavo con mostaza y hazlo a la plancha 3-4 min por cada lado.",
+                "Corta el tomate y el pepino para la ensalada, y alíñala con el AOVE."
+              ]
             },
             {
               "title": "Merluza + lentejas + verdura",
@@ -502,7 +621,12 @@
                 "kcal": "470"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Salpimienta la merluza y hazla a la plancha 2-3 min por cada lado con un chorrito de limón.",
+                "Escurre las lentejas de bote.",
+                "Cuece la verdura al vapor 8-10 min y alíñalo todo con el AOVE."
+              ]
             },
             {
               "title": "Huevos + pasta integral + tomate",
@@ -514,7 +638,13 @@
                 "kcal": "492"
               },
               "supl": null,
-              "tip": "Rápido de preparar cuando llegas cansado del gym."
+              "tip": "Rápido de preparar cuando llegas cansado del gym.",
+              "steps": [
+                "Cuece la pasta en agua hirviendo con sal el tiempo que indique el paquete; escurre.",
+                "Bate los huevos y cuájalos en una sartén removiendo, como un revuelto.",
+                "Calienta la salsa de tomate con la albahaca en un cazo 2-3 min.",
+                "Mezcla la pasta con el tomate, sirve el huevo por encima y añade el AOVE."
+              ]
             }
           ]
         },
@@ -534,7 +664,10 @@
                 "kcal": "244"
               },
               "supl": null,
-              "tip": "La caseína tarda 6–8h en absorberse. Ideal justo antes de dormir."
+              "tip": "La caseína tarda 6–8h en absorberse. Ideal justo antes de dormir.",
+              "steps": [
+                "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Skyr + almendras",
@@ -546,7 +679,10 @@
                 "kcal": "252"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "No necesita cocina: sirve el skyr en un bol con las almendras por encima y canela al gusto."
+              ]
             },
             {
               "title": "Batido caseína casero",
@@ -558,7 +694,11 @@
                 "kcal": "254"
               },
               "supl": null,
-              "tip": "Combina isolate + skyr para un batido más denso y saciante."
+              "tip": "Combina isolate + skyr para un batido más denso y saciante.",
+              "steps": [
+                "Pon el isolate, el skyr y la leche en el vaso de la batidora.",
+                "Bate 1 minuto hasta que quede espeso y sin grumos."
+              ]
             }
           ]
         }
@@ -587,7 +727,12 @@
                 "kcal": "628"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Bate los huevos y cuájalos en una sartén antiadherente removiendo con una espátula, 2-3 min a fuego medio, como un revuelto.",
+                "Mezcla la avena con la leche en un bol hasta que no queden grumos.",
+                "Pela y corta el plátano en rodajas y sirve todo junto."
+              ]
             },
             {
               "title": "Pancakes de avena + cottage",
@@ -599,7 +744,12 @@
                 "kcal": "612"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Bate la avena, los huevos y la leche hasta tener una masa sin grumos.",
+                "Cocina en una sartén antiadherente sin aceite, 1-2 min por cada lado hasta que doren.",
+                "Sirve con el cottage, la miel y la canela por encima."
+              ]
             },
             {
               "title": "Bowl arroz + huevo + aguacate",
@@ -611,7 +761,13 @@
                 "kcal": "588"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Si el arroz no está cocido, cuécelo en agua con sal (15-18 min) y escurre.",
+                "Bate los huevos y cuájalos en una sartén removiendo, como un revuelto.",
+                "Corta el aguacate en láminas.",
+                "Monta el bowl con el arroz, el huevo y el aguacate, y añade la salsa de soja y el sésamo por encima."
+              ]
             }
           ]
         },
@@ -631,7 +787,11 @@
                 "kcal": "260"
               },
               "supl": null,
-              "tip": "Ligero. No entrenes con el estómago lleno."
+              "tip": "Ligero. No entrenes con el estómago lleno.",
+              "steps": [
+                "Pela el plátano.",
+                "Agita el isolate con la leche en un shaker o vaso hasta que no queden grumos, y come ambos juntos."
+              ]
             },
             {
               "title": "Skyr + fruta",
@@ -643,7 +803,10 @@
                 "kcal": "176"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "No necesita cocina: pela y corta la fruta, y sírvela junto con el skyr."
+              ]
             },
             {
               "title": "Nada si la C1 fue hace menos de 2h",
@@ -655,7 +818,8 @@
                 "kcal": "0"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": null
             }
           ]
         },
@@ -675,7 +839,13 @@
                 "kcal": "580"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Pon el arroz a cocer en agua hirviendo con sal (sigue el tiempo del paquete, normalmente 15-18 min) y escurre.",
+                "Salpimienta la pechuga de pollo y hazla a la plancha en una sartén con un poco de aceite, 4-5 min por cada lado hasta que esté dorada y blanca por dentro.",
+                "Cuece el brócoli al vapor o en el microondas con un poco de agua, 4-5 min hasta que esté tierno.",
+                "Emplata todo junto y añade el AOVE en crudo por encima."
+              ]
             },
             {
               "title": "Ternera + patata + pimientos",
@@ -687,7 +857,11 @@
                 "kcal": "562"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Precalienta el horno a 200°C. Corta los pimientos en tiras y hornéalos junto a la patata troceada 25-30 min hasta que estén tiernos.",
+                "Salpimienta la ternera y hazla a la plancha 2-3 min por cada lado."
+              ]
             },
             {
               "title": "Salmón + quinoa + espinacas",
@@ -699,7 +873,12 @@
                 "kcal": "598"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Precalienta el horno a 180°C y hornea el salmón 15 minutos.",
+                "Cuece la quinoa en agua con sal (12-15 min) y escurre.",
+                "Saltea las espinacas con el ajo picado y el AOVE 2-3 min."
+              ]
             }
           ]
         },
@@ -719,7 +898,10 @@
                 "kcal": "292"
               },
               "supl": null,
-              "tip": "Prepara este tupper antes de entrar al turno, nunca al momento."
+              "tip": "Prepara este tupper antes de entrar al turno, nunca al momento.",
+              "steps": [
+                "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Huevos duros + atún + aguacate",
@@ -731,7 +913,11 @@
                 "kcal": "360"
               },
               "supl": null,
-              "tip": "Sin micro. El aguacate áñádelo en el momento de comer para que no oxide."
+              "tip": "Sin micro. El aguacate áñádelo en el momento de comer para que no oxide.",
+              "steps": [
+                "Cuece los huevos en agua hirviendo 8-9 minutos; enfríalos y pélalos.",
+                "Escurre el atún. Corta el aguacate justo antes de comer y rocíalo con zumo de limón para que no se oxide."
+              ]
             },
             {
               "title": "Cottage + mantequilla cacahuete",
@@ -743,7 +929,10 @@
                 "kcal": "278"
               },
               "supl": null,
-              "tip": "Proteína lenta + grasa = saciedad larga sin pico de insulina."
+              "tip": "Proteína lenta + grasa = saciedad larga sin pico de insulina.",
+              "steps": [
+                "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ]
             }
           ]
         },
@@ -763,7 +952,10 @@
                 "kcal": "113"
               },
               "supl": null,
-              "tip": "Solo si tienes hambre real. No comas por costumbre."
+              "tip": "Solo si tienes hambre real. No comas por costumbre.",
+              "steps": [
+                "Vierte el agua fría en un shaker, añade el cacito de isolate y agita bien hasta que no queden grumos."
+              ]
             },
             {
               "title": "2 huevos duros",
@@ -775,7 +967,10 @@
                 "kcal": "142"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Cuece los huevos en agua hirviendo 8-9 minutos; enfríalos bajo el grifo y pélalos."
+              ]
             },
             {
               "title": "25g frutos secos",
@@ -787,7 +982,8 @@
                 "kcal": "162"
               },
               "supl": null,
-              "tip": "Solo si ya tomaste suficiente proteína en la toma anterior."
+              "tip": "Solo si ya tomaste suficiente proteína en la toma anterior.",
+              "steps": null
             }
           ]
         },
@@ -807,7 +1003,10 @@
                 "kcal": "244"
               },
               "supl": null,
-              "tip": "No comas nada copioso. La digestión pesada empeora la calidad del sueño diurno."
+              "tip": "No comas nada copioso. La digestión pesada empeora la calidad del sueño diurno.",
+              "steps": [
+                "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Skyr + almendras",
@@ -819,7 +1018,10 @@
                 "kcal": "222"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "No necesita cocina: sirve el skyr en un bol con las almendras por encima y canela al gusto."
+              ]
             },
             {
               "title": "Tortilla de claras",
@@ -831,7 +1033,11 @@
                 "kcal": "146"
               },
               "supl": null,
-              "tip": "Muy ligero, no interrumpe el sueño."
+              "tip": "Muy ligero, no interrumpe el sueño.",
+              "steps": [
+                "Bate las claras con el huevo entero, sal y pimienta.",
+                "Vierte en una sartén antiadherente sin aceite a fuego medio y cuaja 2-3 min por cada lado, dándole la vuelta con cuidado con una espátula."
+              ]
             }
           ]
         }
@@ -860,7 +1066,12 @@
                 "kcal": "642"
               },
               "supl": null,
-              "tip": "Los días libres desayuna sin prisa. Disfruta el proceso."
+              "tip": "Los días libres desayuna sin prisa. Disfruta el proceso.",
+              "steps": [
+                "Bate los huevos y cuájalos en una sartén antiadherente removiendo con una espátula, 2-3 min a fuego medio.",
+                "Mezcla la avena con la leche en un bol hasta que no queden grumos.",
+                "Pela el plátano y lava los frutos rojos; sírvelos por encima."
+              ]
             },
             {
               "title": "Pancakes + skyr + frutos rojos",
@@ -872,7 +1083,12 @@
                 "kcal": "616"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Bate la avena, los huevos y la leche hasta tener una masa sin grumos.",
+                "Cocina en una sartén antiadherente sin aceite, 1-2 min por cada lado hasta que doren.",
+                "Sirve con el skyr, los frutos rojos y la miel por encima."
+              ]
             },
             {
               "title": "Tostadas + salmón ahumado + aguacate",
@@ -884,7 +1100,13 @@
                 "kcal": "608"
               },
               "supl": null,
-              "tip": "El desayuno premium de los días libres."
+              "tip": "El desayuno premium de los días libres.",
+              "steps": [
+                "Tuesta el pan en la tostadora.",
+                "Bate los huevos y cuájalos en una sartén removiendo, como un revuelto.",
+                "Corta el aguacate en láminas y el tomate en rodajas.",
+                "Monta las tostadas con el salmón ahumado, el aguacate, el tomate y el huevo."
+              ]
             }
           ]
         },
@@ -904,7 +1126,13 @@
                 "kcal": "593"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Pon el arroz a cocer en agua hirviendo con sal (15-18 min) y escurre.",
+                "Salpimienta la pechuga de pollo y hazla a la plancha 4-5 min por cada lado hasta que esté dorada y blanca por dentro.",
+                "Cuece la verdura mixta al vapor 5-6 min hasta que esté tierna.",
+                "Emplata todo junto y añade el AOVE en crudo por encima."
+              ]
             },
             {
               "title": "Ternera + patata + ensalada",
@@ -916,7 +1144,12 @@
                 "kcal": "629"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Pon la patata entera con piel en agua fría a cocer; cuando hierva, cuenta 20-25 min hasta que esté blanda.",
+                "Salpimienta la ternera y hazla a la plancha 2-3 min por cada lado.",
+                "Corta la lechuga, el tomate y el pepino para la ensalada, y alíñala con el AOVE y el vinagre."
+              ]
             },
             {
               "title": "Bowl atún + arroz + aguacate",
@@ -928,7 +1161,13 @@
                 "kcal": "622"
               },
               "supl": null,
-              "tip": "Sin cocinar casi nada. Listo en 5 min con arroz precocinado."
+              "tip": "Sin cocinar casi nada. Listo en 5 min con arroz precocinado.",
+              "steps": [
+                "Si el arroz no está cocido, cuécelo en agua con sal y escurre.",
+                "Escurre el atún de las latas.",
+                "Corta el aguacate, el tomate y el pepino.",
+                "Monta el bowl con todo junto y alíñalo con la salsa de soja y el zumo de limón."
+              ]
             }
           ]
         },
@@ -948,7 +1187,10 @@
                 "kcal": "380"
               },
               "supl": null,
-              "tip": "Proteína + carbos de calidad. Perfecto para la tarde."
+              "tip": "Proteína + carbos de calidad. Perfecto para la tarde.",
+              "steps": [
+                "No necesita cocina: pon el skyr en un bol, añade la mantequilla de cacahuete y el plátano cortado en rodajas por encima."
+              ]
             },
             {
               "title": "Cottage + avena fría + frutos rojos",
@@ -960,7 +1202,11 @@
                 "kcal": "346"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Remoja la avena en la leche 20 minutos en la nevera (o la noche anterior) hasta que se ablande.",
+                "Mezcla la avena remojada con el cottage y añade los frutos rojos por encima."
+              ]
             },
             {
               "title": "Tostadas + atún + tomate",
@@ -972,7 +1218,11 @@
                 "kcal": "460"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Tuesta el pan en la tostadora.",
+                "Escurre el atún y repártelo por encima de las tostadas junto con el tomate en rodajas y el AOVE."
+              ]
             }
           ]
         },
@@ -992,7 +1242,12 @@
                 "kcal": "578"
               },
               "supl": null,
-              "tip": "Los días libres puedes cocinar con más calma. Aprovecha."
+              "tip": "Los días libres puedes cocinar con más calma. Aprovecha.",
+              "steps": [
+                "Precalienta el horno a 180°C y hornea el salmón 15 minutos.",
+                "Cuece la patata entera con piel en agua hirviendo 20-25 min.",
+                "Saltea las espinacas con el ajo y el AOVE 2-3 min."
+              ]
             },
             {
               "title": "Merluza + lentejas + verdura",
@@ -1004,7 +1259,12 @@
                 "kcal": "466"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Salpimienta la merluza y hazla a la plancha 2-3 min por cada lado con un chorrito de limón.",
+                "Escurre las lentejas de bote.",
+                "Cuece la verdura al vapor 8-10 min y alíñalo todo con el AOVE."
+              ]
             },
             {
               "title": "Pavo + quinoa + aguacate",
@@ -1016,7 +1276,12 @@
                 "kcal": "552"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "Unta el pavo con mostaza y hazlo a la plancha 3-4 min por cada lado.",
+                "Cuece la quinoa en agua con sal (12-15 min) y escurre.",
+                "Corta el aguacate y los tomates cherry, y alíñalo todo con el AOVE."
+              ]
             }
           ]
         },
@@ -1036,7 +1301,10 @@
                 "kcal": "244"
               },
               "supl": null,
-              "tip": "Caseína toda la noche. El más efectivo antes de dormir."
+              "tip": "Caseína toda la noche. El más efectivo antes de dormir.",
+              "steps": [
+                "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Skyr + frutos secos",
@@ -1048,7 +1316,10 @@
                 "kcal": "270"
               },
               "supl": null,
-              "tip": null
+              "tip": null,
+              "steps": [
+                "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+              ]
             },
             {
               "title": "Batido caseína casero",
@@ -1060,7 +1331,11 @@
                 "kcal": "254"
               },
               "supl": null,
-              "tip": "Combina isolate + skyr para un batido más denso y saciante."
+              "tip": "Combina isolate + skyr para un batido más denso y saciante.",
+              "steps": [
+                "Pon el isolate, el skyr y la leche en el vaso de la batidora.",
+                "Bate 1 minuto hasta que quede espeso y sin grumos."
+              ]
             }
           ]
         }
