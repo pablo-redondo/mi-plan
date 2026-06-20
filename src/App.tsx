@@ -21,8 +21,13 @@ function App() {
   const Section = SECTIONS[section];
 
   return (
-    <div className="min-h-screen" style={{ paddingBottom: 'calc(90px + env(safe-area-inset-bottom))' }}>
-      <header className="relative px-[18px] pt-[calc(54px+env(safe-area-inset-top))] pb-4 bg-bg sticky top-0 z-50">
+    // h-dvh + overflow-hidden on the shell means the *page itself* never
+    // scrolls — only <main> does. That sidesteps iOS Safari's rubber-band
+    // overscroll entirely (no document-level bounce = nothing can reveal
+    // content past the header/nav), which overscroll-behavior alone didn't
+    // reliably stop on the document body.
+    <div className="h-dvh flex flex-col overflow-hidden">
+      <header className="relative shrink-0 px-[18px] pt-[calc(20px+env(safe-area-inset-top))] pb-4 bg-bg z-50">
         <div className="flex items-end justify-between">
           <div>
             <div className="font-display text-lg leading-none tracking-tight flex items-center gap-2">
@@ -45,7 +50,7 @@ function App() {
         />
       </header>
 
-      <main>
+      <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
         <Section />
       </main>
 
