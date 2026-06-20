@@ -25,27 +25,6 @@ export function Nutricion() {
       <SectionLabel>Macros objetivo</SectionLabel>
       <MacroGrid macros={data.macros} />
 
-      <SectionLabel>Tu ciclo real de turnos</SectionLabel>
-      <div className="bg-surface2 border border-border rounded-md p-3.5 px-4 mb-3">
-        <div className="text-xs text-sub mb-2.5 font-medium">{data.cycleTitle}</div>
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none]">
-          {data.cyclePhases.map((p, i) => {
-            const isFree = p.label === 'Libre';
-            return (
-              <div
-                key={i}
-                className={`flex-shrink-0 text-center px-2.5 py-2 rounded text-[11px] font-mono font-semibold border ${
-                  isFree ? 'border-accent/30 bg-accent-dim text-accent' : 'border-border bg-surface text-sub'
-                }`}
-              >
-                <div>{p.label.toUpperCase()}</div>
-                <div className="text-[10px] opacity-70 mt-0.5" dangerouslySetInnerHTML={{ __html: p.sub }} />
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
       <SectionLabel>Selecciona tu situación</SectionLabel>
       <div className="flex gap-1.5 mb-3.5 flex-wrap">
         {SHIFT_TABS.map((tab) => (
