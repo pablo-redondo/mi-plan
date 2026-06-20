@@ -6,25 +6,25 @@
   "macros": [
     {
       "label": "Calorías",
-      "val": "2.680",
+      "val": "2.780",
       "unit": "kcal/día",
       "accent": true
     },
     {
       "label": "Proteína",
-      "val": "168g",
+      "val": "165g",
       "unit": "2,1g/kg · siempre",
       "accent": true
     },
     {
       "label": "Carbos",
-      "val": "268g",
+      "val": "290g",
       "unit": "por día",
       "accent": false
     },
     {
       "label": "Grasas",
-      "val": "80g",
+      "val": "82g",
       "unit": "por día",
       "accent": false
     }
@@ -77,12 +77,12 @@
           "variants": [
             {
               "title": "Avena + huevos + plátano",
-              "desc": "90g harina de avena con 250ml leche semidesnatada · 2 huevos revueltos en sartén antiadherente con sal y pimentón · 1 plátano mediano (~120g)",
+              "desc": "80g harina de avena con 250ml leche semidesnatada · 3 huevos revueltos en sartén antiadherente con sal y pimentón · 1 plátano mediano (~120g)",
               "macros": {
-                "prot": "35g",
-                "carbs": "66g",
-                "fat": "17g",
-                "kcal": "609"
+                "prot": "38g",
+                "carbs": "70g",
+                "fat": "16g",
+                "kcal": "578"
               },
               "supl": null,
               "tip": "Deja 60–90 min antes de entrenar para digerir.",
@@ -94,7 +94,7 @@
               "ingredients": [
                 {
                   "name": "Harina de avena",
-                  "qty": 90,
+                  "qty": 80,
                   "unit": "g"
                 },
                 {
@@ -104,7 +104,7 @@
                 },
                 {
                   "name": "Huevos",
-                  "qty": 2,
+                  "qty": 3,
                   "unit": "ud"
                 },
                 {
@@ -116,12 +116,12 @@
             },
             {
               "title": "Overnight oats + huevos",
-              "desc": "90g harina de avena + 220ml leche + 20g mantequilla cacahuete · Preparado la noche anterior en tupper · 2 huevos duros aparte",
+              "desc": "80g harina de avena + 200ml leche + 20g mantequilla cacahuete · Preparado la noche anterior en tupper · 2 huevos duros aparte",
               "macros": {
-                "prot": "37g",
-                "carbs": "62g",
-                "fat": "19g",
-                "kcal": "623"
+                "prot": "40g",
+                "carbs": "66g",
+                "fat": "18g",
+                "kcal": "594"
               },
               "supl": null,
               "tip": "Preparas en 2 min la noche antes. Sin cocinar por la mañana.",
@@ -133,12 +133,12 @@
               "ingredients": [
                 {
                   "name": "Harina de avena",
-                  "qty": 90,
+                  "qty": 80,
                   "unit": "g"
                 },
                 {
                   "name": "Leche semidesnatada",
-                  "qty": 220,
+                  "qty": 200,
                   "unit": "ml"
                 },
                 {
@@ -155,12 +155,12 @@
             },
             {
               "title": "Pancakes protéicos",
-              "desc": "90g harina de avena + 2 huevos + 130ml leche · Batido y a la sartén sin aceite · 150g skyr por encima + puñado de frutos rojos",
+              "desc": "80g harina de avena + 2 huevos + 130ml leche · Batido y a la sartén sin aceite · 150g skyr por encima",
               "macros": {
-                "prot": "39g",
-                "carbs": "59g",
-                "fat": "17g",
-                "kcal": "615"
+                "prot": "40g",
+                "carbs": "60g",
+                "fat": "16g",
+                "kcal": "576"
               },
               "supl": null,
               "tip": "La avena molida sale igual que la harina de avena que pediste.",
@@ -173,7 +173,7 @@
               "ingredients": [
                 {
                   "name": "Harina de avena",
-                  "qty": 90,
+                  "qty": 80,
                   "unit": "g"
                 },
                 {
@@ -190,11 +190,6 @@
                   "name": "Skyr natural",
                   "qty": 150,
                   "unit": "g"
-                },
-                {
-                  "name": "Frutos rojos",
-                  "qty": 50,
-                  "unit": "g"
                 }
               ]
             }
@@ -207,13 +202,13 @@
           "numStyle": "background:var(--blue-bg);color:var(--blue);",
           "variants": [
             {
-              "title": "Batido de proteína + plátano + tortitas de arroz",
-              "desc": "1 cacito isolate (27g) con 200ml leche desnatada · 1 plátano pequeño (~100g) · 2 tortitas de arroz",
+              "title": "Batido de proteína + plátano",
+              "desc": "1 cacito isolate (27g) con 200ml leche desnatada · 1 plátano pequeño (~100g)",
               "macros": {
-                "prot": "17g",
-                "carbs": "31g",
-                "fat": "8g",
-                "kcal": "292"
+                "prot": "28g",
+                "carbs": "28g",
+                "fat": "5g",
+                "kcal": "272"
               },
               "supl": null,
               "tip": "Ligero a propósito: la comida fuerte llega en hora y media, antes de entrar al turno.",
@@ -236,27 +231,22 @@
                   "name": "Plátano",
                   "qty": 1,
                   "unit": "ud"
-                },
-                {
-                  "name": "Tortitas de arroz",
-                  "qty": 2,
-                  "unit": "ud"
                 }
               ]
             },
             {
-              "title": "Skyr + plátano + miel",
-              "desc": "150g skyr natural · 1 plátano mediano (~120g) · 15g miel",
+              "title": "Skyr + plátano + frutos secos",
+              "desc": "150g skyr natural · 1 plátano mediano · 20g nueces · canela al gusto",
               "macros": {
-                "prot": "19g",
-                "carbs": "28g",
-                "fat": "6g",
-                "kcal": "280"
+                "prot": "20g",
+                "carbs": "30g",
+                "fat": "13g",
+                "kcal": "305"
               },
               "supl": null,
               "tip": null,
               "steps": [
-                "No necesita cocina: sirve el skyr en un bol, corta el plátano en rodajas por encima y añade la miel."
+                "No necesita cocina: sirve el skyr en un bol, corta el plátano en rodajas por encima y añade las nueces y la canela."
               ],
               "ingredients": [
                 {
@@ -270,8 +260,8 @@
                   "unit": "ud"
                 },
                 {
-                  "name": "Miel",
-                  "qty": 15,
+                  "name": "Nueces",
+                  "qty": 20,
                   "unit": "g"
                 }
               ]
@@ -280,10 +270,10 @@
               "title": "Batido isolate + manzana + almendras",
               "desc": "1 cacito isolate (27g) con 250ml agua fría · 1 manzana · 20g almendras",
               "macros": {
-                "prot": "15g",
-                "carbs": "33g",
-                "fat": "9g",
-                "kcal": "300"
+                "prot": "26g",
+                "carbs": "30g",
+                "fat": "10g",
+                "kcal": "294"
               },
               "supl": null,
               "tip": null,
@@ -319,12 +309,12 @@
           "variants": [
             {
               "title": "Pollo + arroz + brócoli",
-              "desc": "200g pechuga de pollo a la plancha con ajo, limón y pimentón · 350g arroz blanco cocido (125g en seco) · 200g brócoli al vapor con AOVE (15ml)",
+              "desc": "180g pechuga de pollo a la plancha con ajo, limón y pimentón · 220g arroz blanco cocido (80g en seco) · 200g brócoli al vapor con AOVE (10ml)",
               "macros": {
-                "prot": "56g",
-                "carbs": "105g",
-                "fat": "27g",
-                "kcal": "974"
+                "prot": "50g",
+                "carbs": "68g",
+                "fat": "14g",
+                "kcal": "598"
               },
               "supl": null,
               "tip": "Esta es la comida más importante del día: justo después del gym.",
@@ -337,12 +327,12 @@
               "ingredients": [
                 {
                   "name": "Pechuga de pollo",
-                  "qty": 200,
+                  "qty": 180,
                   "unit": "g"
                 },
                 {
                   "name": "Arroz (en seco)",
-                  "qty": 125,
+                  "qty": 80,
                   "unit": "g"
                 },
                 {
@@ -352,19 +342,19 @@
                 },
                 {
                   "name": "AOVE",
-                  "qty": 15,
+                  "qty": 10,
                   "unit": "ml"
                 }
               ]
             },
             {
               "title": "Ternera + patata + espinacas",
-              "desc": "180g filete de ternera magra a la plancha · 400g patata cocida con piel · 150g espinacas salteadas con 1 diente ajo y 15ml AOVE",
+              "desc": "160g filete de ternera magra a la plancha · 250g patata cocida con piel · 150g espinacas salteadas con AOVE (10ml)",
               "macros": {
-                "prot": "52g",
-                "carbs": "103g",
-                "fat": "28g",
-                "kcal": "963"
+                "prot": "46g",
+                "carbs": "58g",
+                "fat": "16g",
+                "kcal": "562"
               },
               "supl": null,
               "tip": "La patata cocida con piel retiene más nutrientes. Cuécela en agua sin sal.",
@@ -376,12 +366,12 @@
               "ingredients": [
                 {
                   "name": "Filete de ternera magra",
-                  "qty": 180,
+                  "qty": 160,
                   "unit": "g"
                 },
                 {
                   "name": "Patata",
-                  "qty": 400,
+                  "qty": 250,
                   "unit": "g"
                 },
                 {
@@ -390,25 +380,20 @@
                   "unit": "g"
                 },
                 {
-                  "name": "Ajo",
-                  "qty": 1,
-                  "unit": "diente"
-                },
-                {
                   "name": "AOVE",
-                  "qty": 15,
+                  "qty": 10,
                   "unit": "ml"
                 }
               ]
             },
             {
               "title": "Salmón + quinoa + verdura",
-              "desc": "180g salmón al horno (180°C, 15 min) con eneldo y limón · 280g quinoa cocida (110g en seco) · 150g judías verdes al vapor · 10ml AOVE",
+              "desc": "160g salmón al horno (180°C, 15 min) con eneldo y limón · 150g quinoa cocida (60g en seco) · 150g judías verdes al vapor · 10ml AOVE",
               "macros": {
-                "prot": "50g",
-                "carbs": "101g",
-                "fat": "34g",
-                "kcal": "989"
+                "prot": "44g",
+                "carbs": "54g",
+                "fat": "22g",
+                "kcal": "594"
               },
               "supl": null,
               "tip": "El salmón aporta omega-3. Ideal los días de entreno pesado.",
@@ -420,12 +405,12 @@
               "ingredients": [
                 {
                   "name": "Salmón",
-                  "qty": 180,
+                  "qty": 160,
                   "unit": "g"
                 },
                 {
                   "name": "Quinoa (en seco)",
-                  "qty": 110,
+                  "qty": 60,
                   "unit": "g"
                 },
                 {
@@ -449,18 +434,18 @@
           "numStyle": "background:var(--amber-bg);color:var(--amber);",
           "variants": [
             {
-              "title": "Skyr + frutos secos",
-              "desc": "200g skyr natural sin azúcar · 30g nueces peladas · 1 plátano mediano · 20g muesli sin azúcar · canela al gusto",
+              "title": "Skyr + frutos secos + plátano",
+              "desc": "200g skyr natural sin azúcar · 30g nueces peladas · 1 plátano mediano · canela al gusto",
               "macros": {
-                "prot": "32g",
-                "carbs": "60g",
+                "prot": "27g",
+                "carbs": "35g",
                 "fat": "16g",
-                "kcal": "561"
+                "kcal": "390"
               },
               "supl": null,
               "tip": "El skyr aguanta 3–4h fuera del frío sin problema.",
               "steps": [
-                "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+                "No necesita cocina: sirve el skyr en un bol, añade las nueces y el plátano en rodajas por encima, y espolvorea canela."
               ],
               "ingredients": [
                 {
@@ -477,22 +462,17 @@
                   "name": "Plátano",
                   "qty": 1,
                   "unit": "ud"
-                },
-                {
-                  "name": "Muesli sin azúcar",
-                  "qty": 20,
-                  "unit": "g"
                 }
               ]
             },
             {
               "title": "Queso cottage + mantequilla cacahuete",
-              "desc": "200g queso cottage 0% · 25g mantequilla de cacahuete · 2 tortitas de arroz · 1 manzana · canela",
+              "desc": "200g queso cottage 0% · 25g mantequilla de cacahuete · 1 manzana",
               "macros": {
-                "prot": "36g",
-                "carbs": "56g",
+                "prot": "32g",
+                "carbs": "26g",
                 "fat": "12g",
-                "kcal": "533"
+                "kcal": "340"
               },
               "supl": null,
               "tip": "De tu pedido Myprotein. Listo en 30 segundos.",
@@ -511,11 +491,6 @@
                   "unit": "g"
                 },
                 {
-                  "name": "Tortitas de arroz",
-                  "qty": 2,
-                  "unit": "ud"
-                },
-                {
                   "name": "Manzana",
                   "qty": 1,
                   "unit": "ud"
@@ -524,12 +499,12 @@
             },
             {
               "title": "Huevos duros + atún",
-              "desc": "3 huevos duros (cocidos la noche anterior) · 1 lata atún natural (80g) · 8 crackers de arroz · 1 pieza de fruta",
+              "desc": "3 huevos duros (cocidos la noche anterior) · 1 lata atún natural (80g) · 5 crackers de arroz",
               "macros": {
-                "prot": "46g",
-                "carbs": "68g",
+                "prot": "42g",
+                "carbs": "20g",
                 "fat": "14g",
-                "kcal": "633"
+                "kcal": "374"
               },
               "supl": null,
               "tip": "Sin micro, sin frío. El tupper más práctico para el trabajo.",
@@ -550,12 +525,7 @@
                 },
                 {
                   "name": "Crackers de arroz",
-                  "qty": 8,
-                  "unit": "ud"
-                },
-                {
-                  "name": "Manzana",
-                  "qty": 1,
+                  "qty": 5,
                   "unit": "ud"
                 }
               ]
@@ -569,18 +539,19 @@
           "numStyle": "background:var(--purple-bg);color:var(--purple);",
           "variants": [
             {
-              "title": "Cottage + mantequilla cacahuete",
-              "desc": "200g queso cottage · 30g mantequilla de cacahuete · canela. Proteína lenta (caseína) toda la noche.",
+              "title": "Cottage + mantequilla cacahuete + tostadas",
+              "desc": "200g queso cottage · 30g mantequilla de cacahuete · 2 tostadas integrales · canela",
               "macros": {
-                "prot": "28g",
-                "carbs": "6g",
-                "fat": "12g",
-                "kcal": "244"
+                "prot": "34g",
+                "carbs": "30g",
+                "fat": "14g",
+                "kcal": "380"
               },
               "supl": null,
               "tip": "La caseína tarda 6–8h en absorberse. Ideal justo antes de dormir.",
               "steps": [
-                "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+                "Tuesta el pan en la tostadora.",
+                "Pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima, espolvorea canela, y sirve junto con las tostadas."
               ],
               "ingredients": [
                 {
@@ -592,17 +563,22 @@
                   "name": "Mantequilla de cacahuete",
                   "qty": 30,
                   "unit": "g"
+                },
+                {
+                  "name": "Pan integral (rebanada)",
+                  "qty": 2,
+                  "unit": "ud"
                 }
               ]
             },
             {
-              "title": "Skyr + almendras",
-              "desc": "200g skyr natural · 25g almendras crudas · canela",
+              "title": "Skyr + almendras + tortitas",
+              "desc": "200g skyr natural · 25g almendras crudas · 2 tortitas de arroz · canela",
               "macros": {
-                "prot": "24g",
-                "carbs": "13g",
-                "fat": "12g",
-                "kcal": "252"
+                "prot": "26g",
+                "carbs": "22g",
+                "fat": "14g",
+                "kcal": "318"
               },
               "supl": null,
               "tip": null,
@@ -619,33 +595,43 @@
                   "name": "Almendras",
                   "qty": 25,
                   "unit": "g"
+                },
+                {
+                  "name": "Tortitas de arroz",
+                  "qty": 2,
+                  "unit": "ud"
                 }
               ]
             },
             {
-              "title": "Tortilla de claras",
-              "desc": "4 claras de huevo + 1 huevo entero · sartén antiadherente sin aceite · sal, pimienta y orégano",
+              "title": "Tortilla de claras + tostadas",
+              "desc": "3 claras de huevo + 1 huevo entero · sartén antiadherente sin aceite · 2 tostadas integrales · sal y pimienta",
               "macros": {
-                "prot": "22g",
-                "carbs": "1g",
-                "fat": "6g",
-                "kcal": "146"
+                "prot": "26g",
+                "carbs": "26g",
+                "fat": "8g",
+                "kcal": "280"
               },
               "supl": null,
               "tip": "Muy ligero. No interrumpe el sueño.",
               "steps": [
-                "Bate las claras con el huevo entero, sal y pimienta.",
-                "Vierte en una sartén antiadherente sin aceite a fuego medio y cuaja 2-3 min por cada lado, dándole la vuelta con cuidado con una espátula."
+                "Tuesta el pan en la tostadora.",
+                "Bate las claras con el huevo entero, sal y pimienta. Vierte en una sartén antiadherente sin aceite a fuego medio y cuaja 2-3 min por cada lado."
               ],
               "ingredients": [
                 {
                   "name": "Claras de huevo",
-                  "qty": 4,
+                  "qty": 3,
                   "unit": "ud"
                 },
                 {
                   "name": "Huevos",
                   "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Pan integral (rebanada)",
+                  "qty": 2,
                   "unit": "ud"
                 }
               ]
@@ -787,18 +773,18 @@
           "numStyle": "background:var(--green-bg);color:var(--green);",
           "variants": [
             {
-              "title": "Skyr + frutos secos",
-              "desc": "200g skyr natural sin azúcar · 30g nueces peladas · canela al gusto. Tupper cerrado, aguanta 4h sin frío.",
+              "title": "Skyr + frutos secos + plátano",
+              "desc": "200g skyr natural sin azúcar · 30g nueces peladas · 1 plátano mediano",
               "macros": {
-                "prot": "26g",
-                "carbs": "12g",
+                "prot": "28g",
+                "carbs": "40g",
                 "fat": "16g",
-                "kcal": "292"
+                "kcal": "416"
               },
               "supl": null,
               "tip": null,
               "steps": [
-                "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+                "No necesita cocina: sirve el skyr en un bol, añade las nueces y el plátano en rodajas por encima."
               ],
               "ingredients": [
                 {
@@ -815,22 +801,17 @@
                   "name": "Plátano",
                   "qty": 1,
                   "unit": "ud"
-                },
-                {
-                  "name": "Muesli sin azúcar",
-                  "qty": 20,
-                  "unit": "g"
                 }
               ]
             },
             {
               "title": "Queso cottage + mantequilla cacahuete",
-              "desc": "200g queso cottage · 30g mantequilla de cacahuete (1 cda sopera) · canela",
+              "desc": "200g queso cottage · 30g mantequilla de cacahuete (1 cda sopera) · 1 manzana",
               "macros": {
-                "prot": "30g",
-                "carbs": "8g",
-                "fat": "12g",
-                "kcal": "264"
+                "prot": "32g",
+                "carbs": "22g",
+                "fat": "14g",
+                "kcal": "342"
               },
               "supl": null,
               "tip": "De tu pedido Myprotein. Listo en 30 segundos.",
@@ -845,13 +826,8 @@
                 },
                 {
                   "name": "Mantequilla de cacahuete",
-                  "qty": 25,
+                  "qty": 30,
                   "unit": "g"
-                },
-                {
-                  "name": "Tortitas de arroz",
-                  "qty": 2,
-                  "unit": "ud"
                 },
                 {
                   "name": "Manzana",
@@ -861,13 +837,13 @@
               ]
             },
             {
-              "title": "Huevos duros + atún + crackers",
-              "desc": "2 huevos duros (cocidos la noche anterior) · 1 lata atún natural (80g escurrido) · 5 crackers de arroz",
+              "title": "Huevos duros + atún + crackers + fruta",
+              "desc": "2 huevos duros (cocidos la noche anterior) · 1 lata atún natural (80g escurrido) · 5 crackers de arroz · 1 pieza de fruta",
               "macros": {
-                "prot": "36g",
-                "carbs": "20g",
+                "prot": "38g",
+                "carbs": "28g",
                 "fat": "12g",
-                "kcal": "332"
+                "kcal": "374"
               },
               "supl": null,
               "tip": "Sin micro ni frío. El tupper más práctico para el trabajo.",
@@ -890,6 +866,11 @@
                   "name": "Crackers de arroz",
                   "qty": 5,
                   "unit": "ud"
+                },
+                {
+                  "name": "Manzana",
+                  "qty": 1,
+                  "unit": "ud"
                 }
               ]
             }
@@ -902,13 +883,13 @@
           "numStyle": "background:var(--green-bg);color:var(--green);",
           "variants": [
             {
-              "title": "Pollo + arroz + brócoli",
-              "desc": "200g pechuga de pollo a la plancha con ajo, limón y pimentón · 200g arroz blanco cocido (70g en seco) · 200g brócoli al vapor · 10ml AOVE",
+              "title": "Pollo + arroz + brócoli + fruta",
+              "desc": "180g pechuga de pollo a la plancha con ajo, limón y pimentón · 220g arroz blanco cocido (80g en seco) · 200g brócoli al vapor · 10ml AOVE · 1 manzana de postre",
               "macros": {
-                "prot": "54g",
-                "carbs": "58g",
+                "prot": "50g",
+                "carbs": "89g",
                 "fat": "13g",
-                "kcal": "565"
+                "kcal": "668"
               },
               "supl": null,
               "tip": "Come bien. A las 16:45 vas al gym con el depósito lleno.",
@@ -921,12 +902,12 @@
               "ingredients": [
                 {
                   "name": "Pechuga de pollo",
-                  "qty": 200,
+                  "qty": 180,
                   "unit": "g"
                 },
                 {
                   "name": "Arroz (en seco)",
-                  "qty": 125,
+                  "qty": 80,
                   "unit": "g"
                 },
                 {
@@ -936,19 +917,24 @@
                 },
                 {
                   "name": "AOVE",
-                  "qty": 15,
+                  "qty": 10,
                   "unit": "ml"
+                },
+                {
+                  "name": "Manzana",
+                  "qty": 1,
+                  "unit": "ud"
                 }
               ]
             },
             {
-              "title": "Ternera + patata + espinacas",
-              "desc": "180g filete de ternera magra a la plancha · 250g patata cocida con piel · 150g espinacas salteadas con 1 diente de ajo y 10ml AOVE",
+              "title": "Ternera + patata + espinacas + fruta",
+              "desc": "160g filete de ternera magra a la plancha · 280g patata cocida con piel · 150g espinacas salteadas con AOVE (10ml) · 1 manzana de postre",
               "macros": {
-                "prot": "50g",
-                "carbs": "56g",
-                "fat": "14g",
-                "kcal": "554"
+                "prot": "46g",
+                "carbs": "87g",
+                "fat": "15g",
+                "kcal": "666"
               },
               "supl": null,
               "tip": null,
@@ -960,12 +946,12 @@
               "ingredients": [
                 {
                   "name": "Filete de ternera magra",
-                  "qty": 180,
+                  "qty": 160,
                   "unit": "g"
                 },
                 {
                   "name": "Patata",
-                  "qty": 400,
+                  "qty": 280,
                   "unit": "g"
                 },
                 {
@@ -974,25 +960,25 @@
                   "unit": "g"
                 },
                 {
-                  "name": "Ajo",
-                  "qty": 1,
-                  "unit": "diente"
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
                 },
                 {
-                  "name": "AOVE",
-                  "qty": 15,
-                  "unit": "ml"
+                  "name": "Manzana",
+                  "qty": 1,
+                  "unit": "ud"
                 }
               ]
             },
             {
               "title": "Salmón + quinoa + judías verdes",
-              "desc": "180g salmón al horno (180°C 15 min) con eneldo y limón · 150g quinoa cocida (60g en seco) · 150g judías verdes al vapor · 10ml AOVE",
+              "desc": "180g salmón al horno (180°C 15 min) con eneldo y limón · 180g quinoa cocida (72g en seco) · 150g judías verdes al vapor · 10ml AOVE",
               "macros": {
                 "prot": "48g",
-                "carbs": "54g",
+                "carbs": "60g",
                 "fat": "22g",
-                "kcal": "602"
+                "kcal": "626"
               },
               "supl": null,
               "tip": "Omega-3 del salmón ideal para días de entreno.",
@@ -1009,7 +995,7 @@
                 },
                 {
                   "name": "Quinoa (en seco)",
-                  "qty": 60,
+                  "qty": 72,
                   "unit": "g"
                 },
                 {
@@ -1033,25 +1019,25 @@
           "numStyle": "background:var(--purple-bg);color:var(--purple);",
           "variants": [
             {
-              "title": "Pavo + boniato + ensalada",
-              "desc": "200g filete de pavo a la plancha con mostaza · 200g boniato asado al horno · ensalada grande con tomate, pepino y 15ml AOVE",
+              "title": "Pavo + boniato + ensalada + lentejas",
+              "desc": "180g filete de pavo a la plancha con mostaza · 200g boniato asado al horno · ensalada grande con tomate, pepino y 15ml AOVE · 150g lentejas cocidas",
               "macros": {
-                "prot": "48g",
-                "carbs": "44g",
-                "fat": "12g",
-                "kcal": "470"
+                "prot": "58g",
+                "carbs": "76g",
+                "fat": "17g",
+                "kcal": "678"
               },
               "supl": null,
               "tip": "El boniato tiene índice glucémico más bajo que la patata. Buena opción post-entreno.",
               "steps": [
-                "Precalienta el horno a 200°C. Pincha el boniato con un tenedor y hornéalo entero 35-40 min hasta que esté blando (o pélalo y trocéalo para que tarde menos, unos 25 min).",
+                "Precalienta el horno a 200°C. Pincha el boniato con un tenedor y hornéalo entero 35-40 min hasta que esté blando.",
                 "Unta el filete de pavo con mostaza y hazlo a la plancha 3-4 min por cada lado.",
-                "Corta el tomate y el pepino para la ensalada, y alíñala con el AOVE."
+                "Corta el tomate y el pepino para la ensalada, alíñala con el AOVE, y calienta las lentejas escurridas 2 min en el microondas o en un cazo."
               ],
               "ingredients": [
                 {
                   "name": "Filete de pavo",
-                  "qty": 200,
+                  "qty": 180,
                   "unit": "g"
                 },
                 {
@@ -1073,29 +1059,34 @@
                   "name": "AOVE",
                   "qty": 15,
                   "unit": "ml"
+                },
+                {
+                  "name": "Lentejas cocidas",
+                  "qty": 0.75,
+                  "unit": "bote"
                 }
               ]
             },
             {
-              "title": "Merluza + lentejas + verdura",
-              "desc": "200g merluza a la plancha con limón · 200g lentejas cocidas (bote escurrido) · 150g verdura al vapor · 10ml AOVE",
+              "title": "Merluza + lentejas + verdura + pan",
+              "desc": "180g merluza a la plancha con limón · 200g lentejas cocidas (bote escurrido) · 150g verdura al vapor · 10ml AOVE · 2 rebanadas de pan integral",
               "macros": {
-                "prot": "48g",
-                "carbs": "44g",
-                "fat": "12g",
-                "kcal": "470"
+                "prot": "54g",
+                "carbs": "78g",
+                "fat": "15g",
+                "kcal": "656"
               },
               "supl": null,
               "tip": null,
               "steps": [
                 "Salpimienta la merluza y hazla a la plancha 2-3 min por cada lado con un chorrito de limón.",
-                "Escurre las lentejas de bote.",
-                "Cuece la verdura al vapor 8-10 min y alíñalo todo con el AOVE."
+                "Escurre las lentejas de bote y caliéntalas si lo prefieres.",
+                "Cuece la verdura al vapor 8-10 min, alíñalo todo con el AOVE, y tuesta el pan integral."
               ],
               "ingredients": [
                 {
                   "name": "Merluza",
-                  "qty": 200,
+                  "qty": 180,
                   "unit": "g"
                 },
                 {
@@ -1112,17 +1103,22 @@
                   "name": "AOVE",
                   "qty": 10,
                   "unit": "ml"
+                },
+                {
+                  "name": "Pan integral (rebanada)",
+                  "qty": 2,
+                  "unit": "ud"
                 }
               ]
             },
             {
               "title": "Huevos + pasta integral + tomate",
-              "desc": "4 huevos revueltos · 80g pasta integral cocida (30g en seco) · salsa de tomate natural con albahaca · 10ml AOVE",
+              "desc": "4 huevos revueltos · 100g pasta integral cocida (38g en seco) · salsa de tomate natural con albahaca · 10ml AOVE",
               "macros": {
-                "prot": "36g",
-                "carbs": "42g",
+                "prot": "38g",
+                "carbs": "56g",
                 "fat": "20g",
-                "kcal": "492"
+                "kcal": "558"
               },
               "supl": null,
               "tip": "Rápido de preparar cuando llegas cansado del gym.",
@@ -1140,7 +1136,7 @@
                 },
                 {
                   "name": "Pasta integral (en seco)",
-                  "qty": 30,
+                  "qty": 38,
                   "unit": "g"
                 },
                 {
@@ -1459,18 +1455,31 @@
               ]
             },
             {
-              "title": "Nada si la C1 fue hace menos de 2h",
-              "desc": "Si despertaste tarde y comiste a las 16:30, entra al gym directo. No necesitas comer antes.",
+              "title": "Skyr + plátano",
+              "desc": "150g skyr natural · 1 plátano mediano · canela al gusto",
               "macros": {
-                "prot": "0g",
-                "carbs": "0g",
-                "fat": "0g",
-                "kcal": "0"
+                "prot": "18g",
+                "carbs": "30g",
+                "fat": "1g",
+                "kcal": "250"
               },
               "supl": null,
               "tip": null,
-              "steps": null,
-              "ingredients": []
+              "steps": [
+                "No necesita cocina: sirve el skyr en un bol con el plátano en rodajas y canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                }
+              ]
             }
           ]
         },
@@ -2176,12 +2185,12 @@
           "variants": [
             {
               "title": "Skyr + mantequilla cacahuete + plátano",
-              "desc": "200g skyr · 30g mantequilla de cacahuete · 1 plátano en rodajas. De tu pedido Myprotein.",
+              "desc": "200g skyr · 30g mantequilla de cacahuete · 1 plátano",
               "macros": {
                 "prot": "28g",
-                "carbs": "40g",
-                "fat": "12g",
-                "kcal": "380"
+                "carbs": "44g",
+                "fat": "14g",
+                "kcal": "418"
               },
               "supl": null,
               "tip": "Proteína + carbos de calidad. Perfecto para la tarde.",
@@ -2207,13 +2216,13 @@
               ]
             },
             {
-              "title": "Cottage + avena fría + frutos rojos",
-              "desc": "200g queso cottage · 50g harina de avena remojada en 100ml leche (20 min) · puñado frutos rojos",
+              "title": "Cottage + avena fría + frutos rojos + frutos secos",
+              "desc": "200g queso cottage · 50g harina de avena remojada en leche (20 min) · puñado frutos rojos · 20g nueces",
               "macros": {
-                "prot": "30g",
-                "carbs": "34g",
-                "fat": "10g",
-                "kcal": "346"
+                "prot": "32g",
+                "carbs": "40g",
+                "fat": "14g",
+                "kcal": "414"
               },
               "supl": null,
               "tip": null,
@@ -2233,25 +2242,25 @@
                   "unit": "g"
                 },
                 {
-                  "name": "Leche semidesnatada",
-                  "qty": 100,
-                  "unit": "ml"
-                },
-                {
                   "name": "Frutos rojos",
                   "qty": 50,
+                  "unit": "g"
+                },
+                {
+                  "name": "Nueces",
+                  "qty": 20,
                   "unit": "g"
                 }
               ]
             },
             {
               "title": "Tostadas + atún + tomate",
-              "desc": "3 rebanadas pan integral · 2 latas atún natural (160g) · tomate en rodajas + 10ml AOVE",
+              "desc": "3 rebanadas pan integral tostado · 2 latas atún natural (160g) · tomate en rodajas + 10ml AOVE",
               "macros": {
-                "prot": "44g",
-                "carbs": "44g",
-                "fat": "12g",
-                "kcal": "460"
+                "prot": "46g",
+                "carbs": "50g",
+                "fat": "14g",
+                "kcal": "514"
               },
               "supl": null,
               "tip": null,
