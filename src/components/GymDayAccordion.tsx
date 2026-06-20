@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { GymDay } from '../types/plan';
-import { parseStyle } from '../lib/parseStyle';
 
 export function GymDayAccordion({ day }: { day: GymDay }) {
   const [open, setOpen] = useState(false);
@@ -11,7 +10,7 @@ export function GymDayAccordion({ day }: { day: GymDay }) {
         className="w-full flex justify-between items-center px-4 py-3.5 bg-surface border border-border rounded-md text-sm font-semibold text-text"
       >
         <div className="flex items-center gap-2.5">
-          <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded" style={parseStyle(day.badgeStyle)}>
+          <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded bg-surface2 border border-border text-text">
             {day.badge}
           </span>
           {day.title}

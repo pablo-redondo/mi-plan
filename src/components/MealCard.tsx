@@ -1,28 +1,20 @@
 import { useState } from 'react';
 import type { Meal } from '../types/plan';
-import { parseStyle } from '../lib/parseStyle';
 
 export function MealCard({ meal, index }: { meal: Meal; index: number }) {
   const [open, setOpen] = useState(false);
   const [variantIdx, setVariantIdx] = useState(0);
   const variant = meal.variants[variantIdx];
-  const tabColor = parseStyle(meal.numStyle).color;
 
   return (
-    <div
-      className="bg-surface border-y border-r border-border rounded-md mb-2 overflow-hidden"
-      style={{ borderLeft: `3px solid ${tabColor}` }}
-    >
+    <div className="bg-surface border-l-[3px] border-y border-r border-l-sub2 border-y-border border-r-border rounded-md mb-2 overflow-hidden">
       <button
         type="button"
         aria-expanded={open}
         className="w-full flex items-center gap-3 px-[15px] py-[13px] text-left cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-accent"
         onClick={() => setOpen((o) => !o)}
       >
-        <div
-          className="w-7 h-7 rounded flex items-center justify-center text-xs font-mono font-bold flex-shrink-0"
-          style={parseStyle(meal.numStyle)}
-        >
+        <div className="w-7 h-7 rounded flex items-center justify-center text-xs font-mono font-bold flex-shrink-0 bg-surface2 text-sub border border-border">
           {index + 1}
         </div>
         <div className="flex-1">
@@ -60,7 +52,7 @@ export function MealCard({ meal, index }: { meal: Meal; index: number }) {
           </div>
           {variant.supl && (
             <div className="mt-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] mt-0.5 px-2.5 py-1 rounded-full bg-green-bg text-green font-medium border border-green/20">
+              <span className="inline-flex items-center gap-1.5 text-[11px] mt-0.5 px-2.5 py-1 rounded bg-surface2 text-accent font-medium border border-accent/25">
                 {variant.supl}
               </span>
             </div>

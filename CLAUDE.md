@@ -36,21 +36,31 @@ contain no editorial content themselves. `plan.json` was generated once via
 and is now edited directly; the script is not part of the build and does not
 re-run automatically.
 
-**Style strings from the source data**: some fields in `plan.json` (e.g.
-`numStyle`, `badgeStyle`, `iconStyle`) are raw CSS declaration strings like
-`"background:var(--pink-bg);color:var(--pink);"`, carried over verbatim from
-the original HTML's inline `style` attributes. `src/lib/parseStyle.ts`
-converts these into React `CSSProperties` objects at render time. The CSS
-custom properties they reference (`--pink`, `--pink-bg`, etc., without the
-Tailwind `--color-` prefix) are aliased in `src/index.css` specifically so
-these strings keep working unmodified — don't remove that alias block without
-updating `plan.json`.
+**Style strings in `plan.json` are not used for color anymore**: fields like
+`numStyle`, `badgeStyle`, `iconStyle` are raw CSS declaration strings
+(`"background:var(--pink-bg);color:var(--pink);"`) carried over verbatim from
+the original HTML's inline `style` attributes. They're still in the data but
+components deliberately ignore them — see "Color palette" below. Don't wire
+them back up without re-reading why they were dropped.
 
 **Theming**: Tailwind v4, configured CSS-first in `src/index.css` via
 `@theme` (no `tailwind.config.js`, no PostCSS config — `@tailwindcss/vite` in
-`vite.config.ts` handles everything). Color tokens mirror the original
-design's CSS variables (`--color-accent`, `--color-surface`, etc.) and
-Tailwind auto-generates utilities like `bg-surface`, `text-accent` from them.
+`vite.config.ts` handles everything). Three font families: `font-display`
+(Archivo Black, headers/section labels), `font-mono` (JetBrains Mono — every
+number: macros, kg, reps, kcal, badges, all with `tabular-nums`), `font-sans`
+(Work Sans, body copy). Loaded via Google Fonts `<link>` in `index.html`.
+
+**Color palette is intentionally restrained**: `--color-accent` (lime) is the
+only color used for interactive/active/emphasis state. `green`/`red` are used
+*only* for real semantic meaning — PR/progress up vs down, delete actions,
+copy-success feedback — never as decorative category coding. Everything else
+(meal-time-of-day, shift type, PUSH/PULL/LEGS, supplement icons, free-day
+blocks) renders in neutral `surface`/`border`/`sub` tones, differentiated by
+text/icon/typography, not by a different background color per category. This
+was a deliberate fix after an earlier pass over-applied the original HTML's
+per-category rainbow (blue/green/amber/purple/pink) everywhere, which read as
+busy/unprofessional — if you're tempted to give a new category its own color,
+don't; use mono type, an icon, or an accent-only treatment instead.
 
 **Diary persistence**: `src/hooks/useSessions.ts` reads/writes workout
 sessions to `localStorage` under the key `pablo_sessions` — kept unversioned
