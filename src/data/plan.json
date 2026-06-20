@@ -77,12 +77,12 @@
           "variants": [
             {
               "title": "Avena + huevos + plátano",
-              "desc": "120g harina de avena con 300ml leche semidesnatada · 3 huevos revueltos en sartén antiadherente con sal y pimentón · 1 plátano grande (~150g)",
+              "desc": "90g harina de avena con 250ml leche semidesnatada · 2 huevos revueltos en sartén antiadherente con sal y pimentón · 1 plátano mediano (~120g)",
               "macros": {
-                "prot": "49g",
-                "carbs": "92g",
-                "fat": "24g",
-                "kcal": "853"
+                "prot": "35g",
+                "carbs": "66g",
+                "fat": "17g",
+                "kcal": "609"
               },
               "supl": null,
               "tip": "Deja 60–90 min antes de entrenar para digerir.",
@@ -94,12 +94,12 @@
             },
             {
               "title": "Overnight oats + huevos",
-              "desc": "110g harina de avena + 250ml leche + 45g mantequilla cacahuete · Preparado la noche anterior en tupper · 3 huevos duros aparte",
+              "desc": "90g harina de avena + 220ml leche + 20g mantequilla cacahuete · Preparado la noche anterior en tupper · 2 huevos duros aparte",
               "macros": {
-                "prot": "51g",
-                "carbs": "88g",
-                "fat": "26g",
-                "kcal": "867"
+                "prot": "37g",
+                "carbs": "62g",
+                "fat": "19g",
+                "kcal": "623"
               },
               "supl": null,
               "tip": "Preparas en 2 min la noche antes. Sin cocinar por la mañana.",
@@ -111,12 +111,12 @@
             },
             {
               "title": "Pancakes protéicos",
-              "desc": "110g harina de avena + 3 huevos + 150ml leche · Batido y a la sartén sin aceite · 200g skyr por encima + puñado generoso de frutos rojos + 10g miel",
+              "desc": "90g harina de avena + 2 huevos + 130ml leche · Batido y a la sartén sin aceite · 150g skyr por encima + puñado de frutos rojos",
               "macros": {
-                "prot": "53g",
-                "carbs": "85g",
-                "fat": "24g",
-                "kcal": "859"
+                "prot": "39g",
+                "carbs": "59g",
+                "fat": "17g",
+                "kcal": "615"
               },
               "supl": null,
               "tip": "La avena molida sale igual que la harina de avena que pediste.",
@@ -131,7 +131,62 @@
         },
         {
           "id": "t-c2",
-          "time": "~13:00 · Después del gym, antes de entrar al turno",
+          "time": "~12:00 · Justo al salir del gym",
+          "name": "Snack post-gym",
+          "numStyle": "background:var(--blue-bg);color:var(--blue);",
+          "variants": [
+            {
+              "title": "Batido de proteína + plátano + tortitas de arroz",
+              "desc": "1 cacito isolate (27g) con 200ml leche desnatada · 1 plátano pequeño (~100g) · 2 tortitas de arroz",
+              "macros": {
+                "prot": "17g",
+                "carbs": "31g",
+                "fat": "8g",
+                "kcal": "292"
+              },
+              "supl": null,
+              "tip": "Ligero a propósito: la comida fuerte llega en hora y media, antes de entrar al turno.",
+              "steps": [
+                "Vierte la leche en un shaker o vaso, añade el cacito de isolate y agita bien hasta que no queden grumos.",
+                "Pela el plátano y cómelo junto con las tortitas de arroz."
+              ]
+            },
+            {
+              "title": "Skyr + plátano + miel",
+              "desc": "150g skyr natural · 1 plátano mediano (~120g) · 15g miel",
+              "macros": {
+                "prot": "19g",
+                "carbs": "28g",
+                "fat": "6g",
+                "kcal": "280"
+              },
+              "supl": null,
+              "tip": null,
+              "steps": [
+                "No necesita cocina: sirve el skyr en un bol, corta el plátano en rodajas por encima y añade la miel."
+              ]
+            },
+            {
+              "title": "Batido isolate + manzana + almendras",
+              "desc": "1 cacito isolate (27g) con 250ml agua fría · 1 manzana · 20g almendras",
+              "macros": {
+                "prot": "15g",
+                "carbs": "33g",
+                "fat": "9g",
+                "kcal": "300"
+              },
+              "supl": null,
+              "tip": null,
+              "steps": [
+                "Vierte el agua fría en un shaker, añade el cacito de isolate y agita bien.",
+                "Lava la manzana y cómela entera junto con las almendras."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-c3",
+          "time": "~14:00 · Antes de entrar al turno",
           "name": "Comida principal",
           "numStyle": "background:var(--green-bg);color:var(--green);",
           "variants": [
@@ -197,12 +252,12 @@
           "variants": [
             {
               "title": "Skyr + frutos secos",
-              "desc": "200g skyr natural sin azúcar · 30g nueces peladas · 1 plátano mediano · 30g muesli sin azúcar · canela al gusto",
+              "desc": "200g skyr natural sin azúcar · 30g nueces peladas · 1 plátano mediano · 20g muesli sin azúcar · canela al gusto",
               "macros": {
-                "prot": "35g",
-                "carbs": "65g",
-                "fat": "17g",
-                "kcal": "609"
+                "prot": "32g",
+                "carbs": "60g",
+                "fat": "16g",
+                "kcal": "561"
               },
               "supl": null,
               "tip": "El skyr aguanta 3–4h fuera del frío sin problema.",
@@ -212,12 +267,12 @@
             },
             {
               "title": "Queso cottage + mantequilla cacahuete",
-              "desc": "200g queso cottage 0% · 30g mantequilla de cacahuete (1 cda sopera) · 2 tortitas de arroz · 1 manzana · canela",
+              "desc": "200g queso cottage 0% · 25g mantequilla de cacahuete · 2 tortitas de arroz · 1 manzana · canela",
               "macros": {
-                "prot": "39g",
-                "carbs": "61g",
-                "fat": "13g",
-                "kcal": "581"
+                "prot": "36g",
+                "carbs": "56g",
+                "fat": "12g",
+                "kcal": "533"
               },
               "supl": null,
               "tip": "De tu pedido Myprotein. Listo en 30 segundos.",
@@ -227,12 +282,12 @@
             },
             {
               "title": "Huevos duros + atún",
-              "desc": "3 huevos duros (cocidos la noche anterior) · 1 lata atún natural (80g) · 10 crackers de arroz · 1 pieza de fruta",
+              "desc": "3 huevos duros (cocidos la noche anterior) · 1 lata atún natural (80g) · 8 crackers de arroz · 1 pieza de fruta",
               "macros": {
-                "prot": "49g",
-                "carbs": "73g",
-                "fat": "15g",
-                "kcal": "681"
+                "prot": "46g",
+                "carbs": "68g",
+                "fat": "14g",
+                "kcal": "633"
               },
               "supl": null,
               "tip": "Sin micro, sin frío. El tupper más práctico para el trabajo.",
