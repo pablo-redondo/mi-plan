@@ -30,8 +30,8 @@ export const EXERCISES: Record<DayKey, ExerciseDef[]> = {
     { id: 'push_banca_plano', name: 'Press banca plano', sets: 4 },
     { id: 'push_banca_incl', name: 'Press banca inclinado', sets: 3 },
     { id: 'push_militar', name: 'Press militar', sets: 4 },
-    { id: 'push_elev_lat', name: 'Elevaciones laterales', sets: 4 },
     { id: 'push_fondos', name: 'Fondos en paralelas', sets: 3 },
+    { id: 'push_elev_lat', name: 'Elevaciones laterales', sets: 4 },
     { id: 'push_triceps', name: 'Tríceps en polea', sets: 3 },
   ],
   PULL: [
