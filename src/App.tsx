@@ -22,19 +22,27 @@ function App() {
 
   return (
     <div className="min-h-screen pb-[90px]">
-      <header className="px-[18px] pt-[54px] pb-4 bg-bg border-b border-border sticky top-0 z-50 backdrop-blur-xl">
-        <div className="flex items-center justify-between">
+      <header className="relative px-[18px] pt-[54px] pb-4 bg-bg sticky top-0 z-50 backdrop-blur-xl">
+        <div className="flex items-end justify-between">
           <div>
-            <div className="text-xl font-bold tracking-tight flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent inline-block" />
-              Mi Plan
+            <div className="font-display text-lg leading-none tracking-tight flex items-center gap-2">
+              <span className="w-2.5 h-2.5 bg-accent inline-block -rotate-3" />
+              MI PLAN
             </div>
-            <div className="text-xs text-sub mt-0.5">{data.header.sub}</div>
+            <div className="text-xs text-sub mt-1.5 font-mono">{data.header.sub}</div>
           </div>
-          <div className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-accent-dim text-accent border border-accent/20">
+          <div className="text-[11px] font-mono font-semibold px-2.5 py-1 bg-accent-dim text-accent border border-accent/30">
             {data.header.badge}
           </div>
         </div>
+        <div
+          className="absolute bottom-0 left-0 right-0 h-[3px]"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(-45deg, var(--accent) 0, var(--accent) 6px, transparent 6px, transparent 12px)',
+            opacity: 0.6,
+          }}
+        />
       </header>
 
       <main>

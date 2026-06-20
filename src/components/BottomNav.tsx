@@ -52,7 +52,7 @@ export function BottomNav({ active, onChange }: { active: SectionKey; onChange: 
         <button
           key={item.key}
           onClick={() => onChange(item.key)}
-          className={`flex-1 flex flex-col items-center gap-1 py-1 px-0.5 text-[10px] tracking-wide transition-colors ${
+          className={`flex-1 flex flex-col items-center gap-1 py-1 px-0.5 text-[10px] font-mono uppercase tracking-wider transition-colors ${
             active === item.key ? 'text-accent [&_svg]:drop-shadow-[0_0_6px_rgba(232,255,71,0.5)]' : 'text-sub2'
           }`}
         >

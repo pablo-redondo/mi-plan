@@ -99,7 +99,7 @@ export function SessionLogger() {
             <button
               key={d}
               onClick={() => changeDay(d)}
-              className={`flex-1 py-2 px-1 rounded-lg border text-xs font-bold ${
+              className={`flex-1 py-2 px-1 rounded border text-xs font-mono font-bold ${
                 d === day ? `${c.border} ${c.bg} ${c.text}` : 'border-border bg-surface2 text-sub'
               }`}
             >
@@ -124,13 +124,13 @@ export function SessionLogger() {
       {exercises.map((ex, exIdx) => {
         const lastLog = getLastExerciseLog(day, ex.id);
         return (
-          <div key={ex.id} className="bg-surface2 rounded-2xl border border-border overflow-hidden mb-3">
+          <div key={ex.id} className="bg-surface2 rounded-md border-l-[3px] border-y border-r border-accent/40 border-y-border border-r-border overflow-hidden mb-3">
             <div className="px-4 pt-4 pb-3 border-b border-border">
-              <div className="text-[11px] font-semibold text-accent mb-1 uppercase tracking-wider">
+              <div className="text-[11px] font-mono font-semibold text-accent mb-1 uppercase tracking-wider">
                 Ejercicio {exIdx + 1} de {exercises.length}
               </div>
               <div className="text-[17px] font-bold text-text leading-tight">{ex.name}</div>
-              <div className="text-xs text-sub mt-1">
+              <div className="text-xs font-mono text-sub mt-1">
                 {ex.sets} series
                 {lastLog && (
                   <>
@@ -142,16 +142,16 @@ export function SessionLogger() {
             </div>
             <div className="px-3.5 pt-3 pb-3.5">
               <div className="grid grid-cols-[30px_1fr_1fr_90px] gap-1.5 mb-2">
-                <span className="text-[10px] font-semibold text-sub2 uppercase tracking-wide text-left">Serie</span>
-                <span className="text-[10px] font-semibold text-sub2 uppercase tracking-wide text-center">kg</span>
-                <span className="text-[10px] font-semibold text-sub2 uppercase tracking-wide text-center">Reps</span>
-                <span className="text-[10px] font-semibold text-sub2 uppercase tracking-wide text-center">Sensación</span>
+                <span className="text-[10px] font-mono font-semibold text-sub2 uppercase tracking-wide text-left">Serie</span>
+                <span className="text-[10px] font-mono font-semibold text-sub2 uppercase tracking-wide text-center">kg</span>
+                <span className="text-[10px] font-mono font-semibold text-sub2 uppercase tracking-wide text-center">Reps</span>
+                <span className="text-[10px] font-mono font-semibold text-sub2 uppercase tracking-wide text-center">Sensación</span>
               </div>
               {draft[ex.id]?.map((set, sIdx) => {
                 const last = lastLog?.series[sIdx];
                 return (
                   <div key={sIdx} className="grid grid-cols-[30px_1fr_1fr_90px] gap-1.5 mb-2 items-center last:mb-0">
-                    <span className="text-[13px] font-bold text-accent">S{sIdx + 1}</span>
+                    <span className="text-[13px] font-mono font-bold text-accent">S{sIdx + 1}</span>
                     <input
                       type="number"
                       inputMode="decimal"
@@ -161,7 +161,7 @@ export function SessionLogger() {
                       placeholder={last ? String(last.kg) : 'kg'}
                       value={set.kg}
                       onChange={(e) => updateSet(ex.id, sIdx, { kg: e.target.value })}
-                      className="w-full bg-surface border-[1.5px] border-border rounded-[10px] py-3 px-1 text-lg font-semibold text-text text-center focus-visible:outline-2 focus-visible:outline-accent focus-visible:border-accent"
+                      className="w-full bg-surface border-[1.5px] border-border rounded-[10px] py-3 px-1 text-lg font-mono font-semibold text-text text-center tabular-nums focus-visible:outline-2 focus-visible:outline-accent focus-visible:border-accent"
                     />
                     <input
                       type="number"
@@ -172,7 +172,7 @@ export function SessionLogger() {
                       placeholder={last ? String(last.reps) : 'reps'}
                       value={set.reps}
                       onChange={(e) => updateSet(ex.id, sIdx, { reps: e.target.value })}
-                      className="w-full bg-surface border-[1.5px] border-border rounded-[10px] py-3 px-1 text-lg font-semibold text-text text-center focus-visible:outline-2 focus-visible:outline-accent focus-visible:border-accent"
+                      className="w-full bg-surface border-[1.5px] border-border rounded-[10px] py-3 px-1 text-lg font-mono font-semibold text-text text-center tabular-nums focus-visible:outline-2 focus-visible:outline-accent focus-visible:border-accent"
                     />
                     <div className="flex gap-1">
                       {FEEL_OPTIONS.map((opt) => (

@@ -6,9 +6,13 @@ export function MealCard({ meal, index }: { meal: Meal; index: number }) {
   const [open, setOpen] = useState(false);
   const [variantIdx, setVariantIdx] = useState(0);
   const variant = meal.variants[variantIdx];
+  const tabColor = parseStyle(meal.numStyle).color;
 
   return (
-    <div className="bg-surface border border-border rounded-2xl mb-2 overflow-hidden">
+    <div
+      className="bg-surface border-y border-r border-border rounded-md mb-2 overflow-hidden"
+      style={{ borderLeft: `3px solid ${tabColor}` }}
+    >
       <button
         type="button"
         aria-expanded={open}
@@ -16,13 +20,13 @@ export function MealCard({ meal, index }: { meal: Meal; index: number }) {
         onClick={() => setOpen((o) => !o)}
       >
         <div
-          className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0"
+          className="w-7 h-7 rounded flex items-center justify-center text-xs font-mono font-bold flex-shrink-0"
           style={parseStyle(meal.numStyle)}
         >
           {index + 1}
         </div>
         <div className="flex-1">
-          <div className="text-[11px] text-sub mb-0.5">{meal.time}</div>
+          <div className="text-[11px] text-sub mb-0.5 font-mono">{meal.time}</div>
           <div className="text-[13px] font-semibold text-text">{meal.name}</div>
         </div>
         <span className={`text-sub2 text-xs transition-transform ${open ? 'rotate-180' : ''}`}>▾</span>
@@ -35,7 +39,7 @@ export function MealCard({ meal, index }: { meal: Meal; index: number }) {
               <button
                 key={i}
                 onClick={() => setVariantIdx(i)}
-                className={`flex-1 py-[7px] px-1 rounded-lg border text-[11px] font-semibold text-center transition-colors ${
+                className={`flex-1 py-[7px] px-1 rounded border text-[11px] font-mono font-semibold text-center transition-colors ${
                   i === variantIdx
                     ? 'bg-accent-dim text-accent border-accent/25'
                     : 'bg-surface2 text-sub border-border'
@@ -63,14 +67,14 @@ export function MealCard({ meal, index }: { meal: Meal; index: number }) {
           )}
 
           {variant.steps && variant.steps.length > 0 && (
-            <div className="mt-3 bg-surface2 border border-border rounded-xl p-3">
-              <div className="text-[11px] font-semibold text-sub uppercase tracking-wide mb-2.5 flex items-center gap-1.5">
+            <div className="mt-3 bg-surface2 border-l-2 border-y border-r border-accent/40 border-y-border border-r-border rounded p-3">
+              <div className="text-[11px] font-mono font-semibold text-sub uppercase tracking-[0.1em] mb-2.5 flex items-center gap-1.5">
                 🍳 Cómo prepararlo
               </div>
               <ol className="flex flex-col gap-2">
                 {variant.steps.map((step, i) => (
                   <li key={i} className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-accent-dim text-accent text-[11px] font-bold flex items-center justify-center flex-shrink-0 mt-px">
+                    <span className="w-5 h-5 rounded-full bg-accent-dim text-accent text-[11px] font-mono font-bold flex items-center justify-center flex-shrink-0 mt-px">
                       {i + 1}
                     </span>
                     <span className="text-[13px] text-sub leading-relaxed">{step}</span>
@@ -93,7 +97,7 @@ export function MealCard({ meal, index }: { meal: Meal; index: number }) {
 
 function MacroChip({ value, label }: { value: string; label: string }) {
   return (
-    <div className="bg-surface2 rounded-md px-2.5 py-1 text-xs font-semibold text-text border border-border">
+    <div className="bg-surface2 rounded px-2.5 py-1 text-xs font-mono font-semibold text-text border border-border tabular-nums">
       {value} <span className="text-sub font-normal text-[11px]">{label}</span>
     </div>
   );

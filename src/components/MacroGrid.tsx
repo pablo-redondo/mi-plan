@@ -6,12 +6,14 @@ export function MacroGrid({ macros }: { macros: Macro[] }) {
       {macros.map((m) => (
         <div
           key={m.label}
-          className={`rounded-[10px] p-3 px-3.5 border ${
-            m.accent ? 'border-accent/20 bg-accent-dim2' : 'border-border bg-surface2'
+          className={`rounded-md p-3 px-3.5 border-l-[3px] border-y border-r ${
+            m.accent ? 'border-l-accent border-y-border border-r-border bg-accent-dim2' : 'border-border bg-surface2'
           }`}
         >
-          <div className="text-[11px] text-sub mb-1">{m.label}</div>
-          <div className={`text-2xl font-bold tracking-tight ${m.accent ? 'text-accent' : 'text-text'}`}>
+          <div className="text-[10px] text-sub mb-1 uppercase tracking-[0.1em] font-mono">{m.label}</div>
+          <div
+            className={`font-mono tabular-nums text-2xl font-bold tracking-tight ${m.accent ? 'text-accent' : 'text-text'}`}
+          >
             {m.val}
           </div>
           <div className="text-[11px] text-sub mt-0.5">{m.unit}</div>
