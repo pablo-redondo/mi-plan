@@ -21,8 +21,8 @@ function App() {
   const Section = SECTIONS[section];
 
   return (
-    <div className="min-h-screen pb-[90px]">
-      <header className="relative px-[18px] pt-[54px] pb-4 bg-bg sticky top-0 z-50 backdrop-blur-xl">
+    <div className="min-h-screen" style={{ paddingBottom: 'calc(90px + env(safe-area-inset-bottom))' }}>
+      <header className="relative px-[18px] pt-[calc(54px+env(safe-area-inset-top))] pb-4 bg-bg sticky top-0 z-50">
         <div className="flex items-end justify-between">
           <div>
             <div className="font-display text-lg leading-none tracking-tight flex items-center gap-2">
