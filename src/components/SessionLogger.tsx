@@ -4,16 +4,10 @@ import { EXERCISES, maxKg } from '../types/diary';
 import { useSessions } from '../hooks/useSessions';
 import { generateBroskiMessage } from '../lib/broski';
 
-const DAY_COLORS: Record<DayKey, { border: string; bg: string; text: string }> = {
-  PUSH: { border: 'border-blue', bg: 'bg-blue-bg', text: 'text-blue' },
-  PULL: { border: 'border-green', bg: 'bg-green-bg', text: 'text-green' },
-  LEGS: { border: 'border-purple', bg: 'bg-purple-bg', text: 'text-purple' },
-};
-
-const FEEL_OPTIONS: { feel: Feel; emoji: string; label: string; on: string }[] = [
-  { feel: 'easy', emoji: '😊', label: 'Fácil', on: 'bg-green-bg border-green' },
-  { feel: 'good', emoji: '💪', label: 'Buena', on: 'bg-accent-dim border-accent' },
-  { feel: 'hard', emoji: '🔥', label: 'Dura', on: 'bg-red-bg border-red' },
+const FEEL_OPTIONS: { feel: Feel; emoji: string; label: string }[] = [
+  { feel: 'easy', emoji: '😊', label: 'Fácil' },
+  { feel: 'good', emoji: '💪', label: 'Buena' },
+  { feel: 'hard', emoji: '🔥', label: 'Dura' },
 ];
 
 type DraftSet = { kg: string; reps: string; feel: Feel };
@@ -93,20 +87,17 @@ export function SessionLogger() {
     <div>
       <div className="mb-2.5 text-[11px] text-sub">Tipo de día</div>
       <div className="flex gap-[5px] mb-3.5">
-        {(Object.keys(EXERCISES) as DayKey[]).map((d) => {
-          const c = DAY_COLORS[d];
-          return (
-            <button
-              key={d}
-              onClick={() => changeDay(d)}
-              className={`flex-1 py-2 px-1 rounded border text-xs font-mono font-bold ${
-                d === day ? `${c.border} ${c.bg} ${c.text}` : 'border-border bg-surface2 text-sub'
-              }`}
-            >
-              {d}
-            </button>
-          );
-        })}
+        {(Object.keys(EXERCISES) as DayKey[]).map((d) => (
+          <button
+            key={d}
+            onClick={() => changeDay(d)}
+            className={`flex-1 py-2 px-1 rounded border text-xs font-mono font-bold ${
+              d === day ? 'border-accent bg-accent-dim text-accent' : 'border-border bg-surface2 text-sub'
+            }`}
+          >
+            {d}
+          </button>
+        ))}
       </div>
 
       <div className="flex gap-2.5 mb-4 items-center">
@@ -182,8 +173,8 @@ export function SessionLogger() {
                           aria-label={`Sensación: ${opt.label}`}
                           aria-pressed={set.feel === opt.feel}
                           onClick={() => updateSet(ex.id, sIdx, { feel: opt.feel })}
-                          className={`flex-1 py-[11px] px-0.5 rounded-lg border-[1.5px] text-sm text-center transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
-                            set.feel === opt.feel ? opt.on : 'border-border bg-surface'
+                          className={`flex-1 py-[11px] px-0.5 rounded border-[1.5px] text-sm text-center transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+                            set.feel === opt.feel ? 'border-accent bg-accent-dim' : 'border-border bg-surface'
                           }`}
                         >
                           {opt.emoji}
@@ -248,7 +239,6 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
     <>
       <div className="text-[11px] font-semibold text-sub uppercase tracking-wider mt-5 mb-2.5">Historial</div>
       {sessions.map((s, idx) => {
-        const c = DAY_COLORS[s.day];
         const d = new Date(s.date);
         const dateStr = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}h`;
         const totalSeries = s.exercises.reduce((acc, e) => acc + e.series.length, 0);
@@ -262,9 +252,11 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
               className="w-full flex items-center gap-2.5 px-[15px] py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
               onClick={() => setOpenIdx(open ? null : idx)}
             >
-              <span className={`text-[11px] font-bold px-2.5 py-[3px] rounded-full ${c.bg} ${c.text}`}>{s.day}</span>
-              <span className="text-xs text-sub flex-1">{dateStr}</span>
-              <span className="text-xs text-sub">{totalSeries} series</span>
+              <span className="text-[11px] font-mono font-bold px-2.5 py-[3px] rounded bg-surface2 border border-border text-text">
+                {s.day}
+              </span>
+              <span className="text-xs font-mono text-sub flex-1">{dateStr}</span>
+              <span className="text-xs font-mono text-sub">{totalSeries} series</span>
               <span className={`text-sub2 text-xs transition-transform ${open ? 'rotate-180' : ''}`}>▾</span>
             </button>
             {open && (
@@ -301,9 +293,7 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
                         {ex.series.map((serie, si) => (
                           <span
                             key={si}
-                            className={`text-[11px] px-2 py-0.5 rounded-md bg-surface2 border border-border ${
-                              serie.feel === 'easy' ? 'border-green/30 text-green' : serie.feel === 'hard' ? 'border-red/30 text-red' : 'border-accent/30 text-accent'
-                            }`}
+                            className="text-[11px] font-mono px-2 py-0.5 rounded bg-surface2 border border-border text-sub tabular-nums"
                           >
                             S{si + 1} {serie.kg}kg×{serie.reps} {feelEmoji[serie.feel]}
                           </span>
