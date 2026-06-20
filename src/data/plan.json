@@ -131,8 +131,8 @@
         },
         {
           "id": "t-c2",
-          "time": "~12:00 · Post-entreno inmediato",
-          "name": "Comida post-gym",
+          "time": "~13:00 · Después del gym, antes de entrar al turno",
+          "name": "Comida principal",
           "numStyle": "background:var(--green-bg);color:var(--green);",
           "variants": [
             {
@@ -185,67 +185,6 @@
                 "Precalienta el horno a 180°C. Coloca el salmón en una bandeja con eneldo y zumo de limón por encima, y hornea 15 minutos.",
                 "Mientras, cuece la quinoa en agua con sal siguiendo el tiempo del paquete (12-15 min) y escurre.",
                 "Cuece las judías verdes al vapor o hervidas 8-10 min hasta que estén tiernas."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "t-c3",
-          "time": "~14:00 · Pre-turno (1h antes de entrar)",
-          "name": "Comida pre-turno",
-          "numStyle": "background:var(--green-bg);color:var(--green);",
-          "variants": [
-            {
-              "title": "Garbanzos + atún + tomate",
-              "desc": "200g garbanzos cocidos (bote escurrido) · 1 lata atún natural (80g escurrido) · 1 tomate mediano + ½ pepino + cebolla morada · zumo 1 limón + 10ml AOVE",
-              "macros": {
-                "prot": "38g",
-                "carbs": "44g",
-                "fat": "10g",
-                "kcal": "420"
-              },
-              "supl": null,
-              "tip": "Energía sostenida para 8h de turno. Digestión lenta, sin bajón.",
-              "steps": [
-                "Escurre los garbanzos de bote y el atún de la lata en un colador.",
-                "Corta el tomate, el pepino y la cebolla morada en trozos pequeños.",
-                "Mezcla todo en un bol con el zumo de limón y el AOVE."
-              ]
-            },
-            {
-              "title": "Lentejas con pollo desmenuzado",
-              "desc": "200g lentejas cocidas (bote) · 120g pechuga de pollo cocida y desmenuzada · 1 zanahoria + 1 tomate natural · comino + pimentón + 10ml AOVE",
-              "macros": {
-                "prot": "42g",
-                "carbs": "46g",
-                "fat": "10g",
-                "kcal": "442"
-              },
-              "supl": null,
-              "tip": "Prepáralo en batch el domingo: 5 tuppers listos para toda la semana.",
-              "steps": [
-                "Cuece la pechuga de pollo en agua hirviendo con sal 12-15 min hasta que esté blanca por dentro; deja enfriar un poco y desmenúzala con dos tenedores.",
-                "Escurre las lentejas de bote.",
-                "Ralla o corta en daditos la zanahoria y el tomate.",
-                "Mezcla todo con el comino, el pimentón y el AOVE."
-              ]
-            },
-            {
-              "title": "Arroz salteado con huevo y verdura",
-              "desc": "200g arroz cocido (70g en seco) · 3 huevos revueltos · 100g guisantes + 80g maíz · 15ml salsa soja baja en sal · 5ml aceite de sésamo",
-              "macros": {
-                "prot": "32g",
-                "carbs": "62g",
-                "fat": "16g",
-                "kcal": "516"
-              },
-              "supl": null,
-              "tip": "Prepáralo con arroz del día anterior. En 5 minutos listo.",
-              "steps": [
-                "Si el arroz no está cocido, cuécelo en agua con sal (15-18 min) y escurre.",
-                "Bate los huevos y cuájalos en una sartén removiendo, como un revuelto; reserva.",
-                "En la misma sartén, saltea el arroz con los guisantes y el maíz 3-4 min.",
-                "Añade el huevo, la salsa de soja y el aceite de sésamo; remueve todo junto 1 min más."
               ]
             }
           ]
