@@ -1,4 +1,4 @@
-export type SectionKey = 'nutricion' | 'gym' | 'suplementos' | 'reglas';
+export type SectionKey = 'nutricion' | 'gym' | 'info' | 'compra';
 
 const ITEMS: { key: SectionKey; label: string; icon: React.ReactNode }[] = [
   {
@@ -22,8 +22,8 @@ const ITEMS: { key: SectionKey; label: string; icon: React.ReactNode }[] = [
     ),
   },
   {
-    key: 'suplementos',
-    label: 'Suplementos',
+    key: 'info',
+    label: 'Info',
     icon: (
       <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] stroke-current fill-none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="3" width="7" height="7" />
@@ -34,12 +34,13 @@ const ITEMS: { key: SectionKey; label: string; icon: React.ReactNode }[] = [
     ),
   },
   {
-    key: 'reglas',
-    label: 'Reglas',
+    key: 'compra',
+    label: 'Compra',
     icon: (
       <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] stroke-current fill-none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 11l3 3L22 4" />
-        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        <circle cx="9" cy="21" r="1" />
+        <circle cx="20" cy="21" r="1" />
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
       </svg>
     ),
   },

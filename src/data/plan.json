@@ -90,6 +90,28 @@
                 "Pon la harina de avena en un bol y mezcla con la leche en frío hasta que no queden grumos.",
                 "Casca los huevos en una sartén antiadherente con una pizca de sal y pimentón; remueve con una espátula a fuego medio 2-3 min hasta que cuajen.",
                 "Pela y corta el plátano en rodajas y sírvelo al lado."
+              ],
+              "ingredients": [
+                {
+                  "name": "Harina de avena",
+                  "qty": 90,
+                  "unit": "g"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 250,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 2,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -107,6 +129,28 @@
                 "La noche anterior: mezcla la avena, la leche y la mantequilla de cacahuete en un tupper con tapa y guarda en la nevera.",
                 "Por la mañana, cuece los huevos en un cazo con agua hirviendo 8-9 minutos para que queden duros; enfríalos bajo el grifo y pélalos.",
                 "Saca el tupper de la nevera y come la avena directamente, sin calentar."
+              ],
+              "ingredients": [
+                {
+                  "name": "Harina de avena",
+                  "qty": 90,
+                  "unit": "g"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 220,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 20,
+                  "unit": "g"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 2,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -125,6 +169,33 @@
                 "Calienta una sartén antiadherente a fuego medio sin aceite y vierte un cucharón de masa por cada pancake.",
                 "Cuando salgan burbujas en la superficie (1-2 min), dale la vuelta con una espátula y cocina 1 min más por el otro lado.",
                 "Sirve con el skyr por encima y los frutos rojos."
+              ],
+              "ingredients": [
+                {
+                  "name": "Harina de avena",
+                  "qty": 90,
+                  "unit": "g"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 2,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 130,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Skyr natural",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Frutos rojos",
+                  "qty": 50,
+                  "unit": "g"
+                }
               ]
             }
           ]
@@ -149,6 +220,28 @@
               "steps": [
                 "Vierte la leche en un shaker o vaso, añade el cacito de isolate y agita bien hasta que no queden grumos.",
                 "Pela el plátano y cómelo junto con las tortitas de arroz."
+              ],
+              "ingredients": [
+                {
+                  "name": "Isolate de proteína",
+                  "qty": 1,
+                  "unit": "cacito"
+                },
+                {
+                  "name": "Leche desnatada",
+                  "qty": 200,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Tortitas de arroz",
+                  "qty": 2,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -164,6 +257,23 @@
               "tip": null,
               "steps": [
                 "No necesita cocina: sirve el skyr en un bol, corta el plátano en rodajas por encima y añade la miel."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Miel",
+                  "qty": 15,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -180,6 +290,23 @@
               "steps": [
                 "Vierte el agua fría en un shaker, añade el cacito de isolate y agita bien.",
                 "Lava la manzana y cómela entera junto con las almendras."
+              ],
+              "ingredients": [
+                {
+                  "name": "Isolate de proteína",
+                  "qty": 1,
+                  "unit": "cacito"
+                },
+                {
+                  "name": "Manzana",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Almendras",
+                  "qty": 20,
+                  "unit": "g"
+                }
               ]
             }
           ]
@@ -206,6 +333,28 @@
                 "Salpimienta la pechuga de pollo y hazla a la plancha en una sartén con un poco de aceite, 4-5 min por cada lado hasta que esté dorada y blanca por dentro.",
                 "Cuece el brócoli al vapor o en el microondas con un poco de agua, 4-5 min hasta que esté tierno.",
                 "Emplata todo junto y añade el AOVE en crudo por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Pechuga de pollo",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Arroz (en seco)",
+                  "qty": 125,
+                  "unit": "g"
+                },
+                {
+                  "name": "Brócoli",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 15,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -223,6 +372,33 @@
                 "Pon la patata entera con piel en agua fría a cocer; cuando hierva, cuenta 20-25 min hasta que esté blanda al pincharla con un tenedor.",
                 "Salpimienta el filete de ternera y hazlo a la plancha en una sartén caliente, 2-3 min por cada lado al gusto.",
                 "Saltea las espinacas con el ajo picado y el AOVE en una sartén a fuego medio 2-3 min hasta que se reduzcan."
+              ],
+              "ingredients": [
+                {
+                  "name": "Filete de ternera magra",
+                  "qty": 180,
+                  "unit": "g"
+                },
+                {
+                  "name": "Patata",
+                  "qty": 400,
+                  "unit": "g"
+                },
+                {
+                  "name": "Espinacas",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Ajo",
+                  "qty": 1,
+                  "unit": "diente"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 15,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -240,6 +416,28 @@
                 "Precalienta el horno a 180°C. Coloca el salmón en una bandeja con eneldo y zumo de limón por encima, y hornea 15 minutos.",
                 "Mientras, cuece la quinoa en agua con sal siguiendo el tiempo del paquete (12-15 min) y escurre.",
                 "Cuece las judías verdes al vapor o hervidas 8-10 min hasta que estén tiernas."
+              ],
+              "ingredients": [
+                {
+                  "name": "Salmón",
+                  "qty": 180,
+                  "unit": "g"
+                },
+                {
+                  "name": "Quinoa (en seco)",
+                  "qty": 110,
+                  "unit": "g"
+                },
+                {
+                  "name": "Judías verdes",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             }
           ]
@@ -263,6 +461,28 @@
               "tip": "El skyr aguanta 3–4h fuera del frío sin problema.",
               "steps": [
                 "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Nueces",
+                  "qty": 30,
+                  "unit": "g"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Muesli sin azúcar",
+                  "qty": 20,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -278,6 +498,28 @@
               "tip": "De tu pedido Myprotein. Listo en 30 segundos.",
               "steps": [
                 "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Queso cottage",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 25,
+                  "unit": "g"
+                },
+                {
+                  "name": "Tortitas de arroz",
+                  "qty": 2,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Manzana",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -294,6 +536,28 @@
               "steps": [
                 "Cuece los huevos en agua hirviendo 8-9 minutos para que queden duros; enfríalos bajo el grifo y pélalos.",
                 "Escurre el atún de la lata y sirve todo junto."
+              ],
+              "ingredients": [
+                {
+                  "name": "Huevos",
+                  "qty": 3,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Atún en lata natural",
+                  "qty": 1,
+                  "unit": "lata"
+                },
+                {
+                  "name": "Crackers de arroz",
+                  "qty": 8,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Manzana",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             }
           ]
@@ -317,6 +581,18 @@
               "tip": "La caseína tarda 6–8h en absorberse. Ideal justo antes de dormir.",
               "steps": [
                 "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Queso cottage",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 30,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -332,6 +608,18 @@
               "tip": null,
               "steps": [
                 "No necesita cocina: sirve el skyr en un bol con las almendras por encima y canela al gusto."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Almendras",
+                  "qty": 25,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -348,6 +636,18 @@
               "steps": [
                 "Bate las claras con el huevo entero, sal y pimienta.",
                 "Vierte en una sartén antiadherente sin aceite a fuego medio y cuaja 2-3 min por cada lado, dándole la vuelta con cuidado con una espátula."
+              ],
+              "ingredients": [
+                {
+                  "name": "Claras de huevo",
+                  "qty": 4,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             }
           ]
@@ -381,6 +681,28 @@
               "steps": [
                 "Pon la avena, el isolate, la leche y el plátano pelado y troceado en el vaso de la batidora.",
                 "Bate 1-2 minutos hasta que quede homogéneo."
+              ],
+              "ingredients": [
+                {
+                  "name": "Harina de avena",
+                  "qty": 80,
+                  "unit": "g"
+                },
+                {
+                  "name": "Isolate de proteína",
+                  "qty": 1,
+                  "unit": "cacito"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 300,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -398,6 +720,28 @@
                 "La noche anterior: mezcla la avena, la leche y la mantequilla de cacahuete en un tupper con tapa y guarda en la nevera.",
                 "Cuece los huevos en agua hirviendo 8-9 minutos para que queden duros; enfríalos y pélalos (puedes hacerlo también la noche anterior).",
                 "Por la mañana, come la avena directa de la nevera."
+              ],
+              "ingredients": [
+                {
+                  "name": "Harina de avena",
+                  "qty": 80,
+                  "unit": "g"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 200,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 30,
+                  "unit": "g"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 2,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -415,6 +759,23 @@
                 "Tuesta el pan en la tostadora.",
                 "Bate los huevos y cuájalos en una sartén removiendo con una espátula, 3-4 min a fuego medio.",
                 "Sirve las tostadas con el huevo revuelto y el pavo en lonchas encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Pan integral (rebanada)",
+                  "qty": 3,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 3,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Pavo en lonchas",
+                  "qty": 100,
+                  "unit": "g"
+                }
               ]
             }
           ]
@@ -438,6 +799,28 @@
               "tip": null,
               "steps": [
                 "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Nueces",
+                  "qty": 30,
+                  "unit": "g"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Muesli sin azúcar",
+                  "qty": 20,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -453,6 +836,28 @@
               "tip": "De tu pedido Myprotein. Listo en 30 segundos.",
               "steps": [
                 "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Queso cottage",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 25,
+                  "unit": "g"
+                },
+                {
+                  "name": "Tortitas de arroz",
+                  "qty": 2,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Manzana",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -469,6 +874,23 @@
               "steps": [
                 "Cuece los huevos en agua hirviendo 8-9 minutos; enfríalos y pélalos.",
                 "Escurre el atún y sirve con los crackers de arroz."
+              ],
+              "ingredients": [
+                {
+                  "name": "Huevos",
+                  "qty": 2,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Atún en lata natural",
+                  "qty": 1,
+                  "unit": "lata"
+                },
+                {
+                  "name": "Crackers de arroz",
+                  "qty": 5,
+                  "unit": "ud"
+                }
               ]
             }
           ]
@@ -495,6 +917,28 @@
                 "Salpimienta la pechuga de pollo y hazla a la plancha en una sartén con un poco de aceite, 4-5 min por cada lado hasta que esté dorada y blanca por dentro.",
                 "Cuece el brócoli al vapor o en el microondas con un poco de agua, 4-5 min hasta que esté tierno.",
                 "Emplata todo junto y añade el AOVE en crudo por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Pechuga de pollo",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Arroz (en seco)",
+                  "qty": 125,
+                  "unit": "g"
+                },
+                {
+                  "name": "Brócoli",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 15,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -512,6 +956,33 @@
                 "Pon la patata entera con piel en agua fría a cocer; cuando hierva, cuenta 20-25 min hasta que esté blanda al pincharla con un tenedor.",
                 "Salpimienta el filete de ternera y hazlo a la plancha en una sartén caliente, 2-3 min por cada lado al gusto.",
                 "Saltea las espinacas con el ajo picado y el AOVE en una sartén a fuego medio 2-3 min hasta que se reduzcan."
+              ],
+              "ingredients": [
+                {
+                  "name": "Filete de ternera magra",
+                  "qty": 180,
+                  "unit": "g"
+                },
+                {
+                  "name": "Patata",
+                  "qty": 400,
+                  "unit": "g"
+                },
+                {
+                  "name": "Espinacas",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Ajo",
+                  "qty": 1,
+                  "unit": "diente"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 15,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -529,6 +1000,28 @@
                 "Precalienta el horno a 180°C. Coloca el salmón con eneldo y limón en una bandeja y hornea 15 minutos.",
                 "Cuece la quinoa en agua con sal (12-15 min) y escurre.",
                 "Cuece las judías verdes al vapor 8-10 min."
+              ],
+              "ingredients": [
+                {
+                  "name": "Salmón",
+                  "qty": 180,
+                  "unit": "g"
+                },
+                {
+                  "name": "Quinoa (en seco)",
+                  "qty": 60,
+                  "unit": "g"
+                },
+                {
+                  "name": "Judías verdes",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             }
           ]
@@ -554,6 +1047,33 @@
                 "Precalienta el horno a 200°C. Pincha el boniato con un tenedor y hornéalo entero 35-40 min hasta que esté blando (o pélalo y trocéalo para que tarde menos, unos 25 min).",
                 "Unta el filete de pavo con mostaza y hazlo a la plancha 3-4 min por cada lado.",
                 "Corta el tomate y el pepino para la ensalada, y alíñala con el AOVE."
+              ],
+              "ingredients": [
+                {
+                  "name": "Filete de pavo",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Boniato",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Tomate",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Pepino",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 15,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -571,6 +1091,28 @@
                 "Salpimienta la merluza y hazla a la plancha 2-3 min por cada lado con un chorrito de limón.",
                 "Escurre las lentejas de bote.",
                 "Cuece la verdura al vapor 8-10 min y alíñalo todo con el AOVE."
+              ],
+              "ingredients": [
+                {
+                  "name": "Merluza",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Lentejas cocidas",
+                  "qty": 1,
+                  "unit": "bote"
+                },
+                {
+                  "name": "Verdura variada",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -589,6 +1131,28 @@
                 "Bate los huevos y cuájalos en una sartén removiendo, como un revuelto.",
                 "Calienta la salsa de tomate con la albahaca en un cazo 2-3 min.",
                 "Mezcla la pasta con el tomate, sirve el huevo por encima y añade el AOVE."
+              ],
+              "ingredients": [
+                {
+                  "name": "Huevos",
+                  "qty": 4,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Pasta integral (en seco)",
+                  "qty": 30,
+                  "unit": "g"
+                },
+                {
+                  "name": "Salsa de tomate natural",
+                  "qty": 100,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             }
           ]
@@ -612,6 +1176,18 @@
               "tip": "La caseína tarda 6–8h en absorberse. Ideal justo antes de dormir.",
               "steps": [
                 "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Queso cottage",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 30,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -627,6 +1203,18 @@
               "tip": null,
               "steps": [
                 "No necesita cocina: sirve el skyr en un bol con las almendras por encima y canela al gusto."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Almendras",
+                  "qty": 25,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -643,6 +1231,23 @@
               "steps": [
                 "Pon el isolate, el skyr y la leche en el vaso de la batidora.",
                 "Bate 1 minuto hasta que quede espeso y sin grumos."
+              ],
+              "ingredients": [
+                {
+                  "name": "Isolate de proteína",
+                  "qty": 1,
+                  "unit": "cacito"
+                },
+                {
+                  "name": "Skyr natural",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 150,
+                  "unit": "ml"
+                }
               ]
             }
           ]
@@ -677,6 +1282,28 @@
                 "Bate los huevos y cuájalos en una sartén antiadherente removiendo con una espátula, 2-3 min a fuego medio, como un revuelto.",
                 "Mezcla la avena con la leche en un bol hasta que no queden grumos.",
                 "Pela y corta el plátano en rodajas y sirve todo junto."
+              ],
+              "ingredients": [
+                {
+                  "name": "Huevos",
+                  "qty": 4,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Harina de avena",
+                  "qty": 80,
+                  "unit": "g"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 250,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -694,6 +1321,33 @@
                 "Bate la avena, los huevos y la leche hasta tener una masa sin grumos.",
                 "Cocina en una sartén antiadherente sin aceite, 1-2 min por cada lado hasta que doren.",
                 "Sirve con el cottage, la miel y la canela por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Harina de avena",
+                  "qty": 80,
+                  "unit": "g"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 3,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 150,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Queso cottage",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Miel",
+                  "qty": 10,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -712,6 +1366,28 @@
                 "Bate los huevos y cuájalos en una sartén removiendo, como un revuelto.",
                 "Corta el aguacate en láminas.",
                 "Monta el bowl con el arroz, el huevo y el aguacate, y añade la salsa de soja y el sésamo por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Arroz (en seco)",
+                  "qty": 80,
+                  "unit": "g"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 3,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Aguacate",
+                  "qty": 0.5,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Salsa de soja",
+                  "qty": 15,
+                  "unit": "ml"
+                }
               ]
             }
           ]
@@ -736,6 +1412,23 @@
               "steps": [
                 "Pela el plátano.",
                 "Agita el isolate con la leche en un shaker o vaso hasta que no queden grumos, y come ambos juntos."
+              ],
+              "ingredients": [
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Isolate de proteína",
+                  "qty": 1,
+                  "unit": "cacito"
+                },
+                {
+                  "name": "Leche desnatada",
+                  "qty": 250,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -751,6 +1444,18 @@
               "tip": null,
               "steps": [
                 "No necesita cocina: pela y corta la fruta, y sírvela junto con el skyr."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Manzana",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -764,7 +1469,8 @@
               },
               "supl": null,
               "tip": null,
-              "steps": null
+              "steps": null,
+              "ingredients": []
             }
           ]
         },
@@ -790,6 +1496,28 @@
                 "Salpimienta la pechuga de pollo y hazla a la plancha en una sartén con un poco de aceite, 4-5 min por cada lado hasta que esté dorada y blanca por dentro.",
                 "Cuece el brócoli al vapor o en el microondas con un poco de agua, 4-5 min hasta que esté tierno.",
                 "Emplata todo junto y añade el AOVE en crudo por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Pechuga de pollo",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Arroz (en seco)",
+                  "qty": 125,
+                  "unit": "g"
+                },
+                {
+                  "name": "Brócoli",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 15,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -806,6 +1534,28 @@
               "steps": [
                 "Precalienta el horno a 200°C. Corta los pimientos en tiras y hornéalos junto a la patata troceada 25-30 min hasta que estén tiernos.",
                 "Salpimienta la ternera y hazla a la plancha 2-3 min por cada lado."
+              ],
+              "ingredients": [
+                {
+                  "name": "Filete de ternera magra",
+                  "qty": 180,
+                  "unit": "g"
+                },
+                {
+                  "name": "Patata",
+                  "qty": 250,
+                  "unit": "g"
+                },
+                {
+                  "name": "Pimiento",
+                  "qty": 2,
+                  "unit": "ud"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -823,6 +1573,28 @@
                 "Precalienta el horno a 180°C y hornea el salmón 15 minutos.",
                 "Cuece la quinoa en agua con sal (12-15 min) y escurre.",
                 "Saltea las espinacas con el ajo picado y el AOVE 2-3 min."
+              ],
+              "ingredients": [
+                {
+                  "name": "Salmón",
+                  "qty": 180,
+                  "unit": "g"
+                },
+                {
+                  "name": "Quinoa (en seco)",
+                  "qty": 60,
+                  "unit": "g"
+                },
+                {
+                  "name": "Espinacas",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             }
           ]
@@ -846,6 +1618,28 @@
               "tip": "Prepara este tupper antes de entrar al turno, nunca al momento.",
               "steps": [
                 "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Nueces",
+                  "qty": 30,
+                  "unit": "g"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Muesli sin azúcar",
+                  "qty": 20,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -862,6 +1656,23 @@
               "steps": [
                 "Cuece los huevos en agua hirviendo 8-9 minutos; enfríalos y pélalos.",
                 "Escurre el atún. Corta el aguacate justo antes de comer y rocíalo con zumo de limón para que no se oxide."
+              ],
+              "ingredients": [
+                {
+                  "name": "Huevos",
+                  "qty": 3,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Atún en lata natural",
+                  "qty": 1,
+                  "unit": "lata"
+                },
+                {
+                  "name": "Aguacate",
+                  "qty": 0.5,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -877,6 +1688,18 @@
               "tip": "Proteína lenta + grasa = saciedad larga sin pico de insulina.",
               "steps": [
                 "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Queso cottage",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 30,
+                  "unit": "g"
+                }
               ]
             }
           ]
@@ -900,6 +1723,13 @@
               "tip": "Solo si tienes hambre real. No comas por costumbre.",
               "steps": [
                 "Vierte el agua fría en un shaker, añade el cacito de isolate y agita bien hasta que no queden grumos."
+              ],
+              "ingredients": [
+                {
+                  "name": "Isolate de proteína",
+                  "qty": 1,
+                  "unit": "cacito"
+                }
               ]
             },
             {
@@ -915,6 +1745,13 @@
               "tip": null,
               "steps": [
                 "Cuece los huevos en agua hirviendo 8-9 minutos; enfríalos bajo el grifo y pélalos."
+              ],
+              "ingredients": [
+                {
+                  "name": "Huevos",
+                  "qty": 2,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -928,7 +1765,14 @@
               },
               "supl": null,
               "tip": "Solo si ya tomaste suficiente proteína en la toma anterior.",
-              "steps": null
+              "steps": null,
+              "ingredients": [
+                {
+                  "name": "Almendras",
+                  "qty": 25,
+                  "unit": "g"
+                }
+              ]
             }
           ]
         },
@@ -951,6 +1795,18 @@
               "tip": "No comas nada copioso. La digestión pesada empeora la calidad del sueño diurno.",
               "steps": [
                 "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Queso cottage",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 30,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -966,6 +1822,18 @@
               "tip": null,
               "steps": [
                 "No necesita cocina: sirve el skyr en un bol con las almendras por encima y canela al gusto."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Almendras",
+                  "qty": 25,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -982,6 +1850,18 @@
               "steps": [
                 "Bate las claras con el huevo entero, sal y pimienta.",
                 "Vierte en una sartén antiadherente sin aceite a fuego medio y cuaja 2-3 min por cada lado, dándole la vuelta con cuidado con una espátula."
+              ],
+              "ingredients": [
+                {
+                  "name": "Claras de huevo",
+                  "qty": 4,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             }
           ]
@@ -1016,6 +1896,33 @@
                 "Bate los huevos y cuájalos en una sartén antiadherente removiendo con una espátula, 2-3 min a fuego medio.",
                 "Mezcla la avena con la leche en un bol hasta que no queden grumos.",
                 "Pela el plátano y lava los frutos rojos; sírvelos por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Huevos",
+                  "qty": 4,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Harina de avena",
+                  "qty": 80,
+                  "unit": "g"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 250,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Frutos rojos",
+                  "qty": 50,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -1033,6 +1940,38 @@
                 "Bate la avena, los huevos y la leche hasta tener una masa sin grumos.",
                 "Cocina en una sartén antiadherente sin aceite, 1-2 min por cada lado hasta que doren.",
                 "Sirve con el skyr, los frutos rojos y la miel por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Harina de avena",
+                  "qty": 80,
+                  "unit": "g"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 4,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 150,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Skyr natural",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Frutos rojos",
+                  "qty": 50,
+                  "unit": "g"
+                },
+                {
+                  "name": "Miel",
+                  "qty": 10,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -1051,6 +1990,33 @@
                 "Bate los huevos y cuájalos en una sartén removiendo, como un revuelto.",
                 "Corta el aguacate en láminas y el tomate en rodajas.",
                 "Monta las tostadas con el salmón ahumado, el aguacate, el tomate y el huevo."
+              ],
+              "ingredients": [
+                {
+                  "name": "Pan integral (rebanada)",
+                  "qty": 3,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Salmón ahumado",
+                  "qty": 100,
+                  "unit": "g"
+                },
+                {
+                  "name": "Aguacate",
+                  "qty": 0.5,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Huevos",
+                  "qty": 3,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Tomate",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             }
           ]
@@ -1077,6 +2043,28 @@
                 "Salpimienta la pechuga de pollo y hazla a la plancha 4-5 min por cada lado hasta que esté dorada y blanca por dentro.",
                 "Cuece la verdura mixta al vapor 5-6 min hasta que esté tierna.",
                 "Emplata todo junto y añade el AOVE en crudo por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Pechuga de pollo",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Arroz (en seco)",
+                  "qty": 80,
+                  "unit": "g"
+                },
+                {
+                  "name": "Verdura variada",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -1094,6 +2082,38 @@
                 "Pon la patata entera con piel en agua fría a cocer; cuando hierva, cuenta 20-25 min hasta que esté blanda.",
                 "Salpimienta la ternera y hazla a la plancha 2-3 min por cada lado.",
                 "Corta la lechuga, el tomate y el pepino para la ensalada, y alíñala con el AOVE y el vinagre."
+              ],
+              "ingredients": [
+                {
+                  "name": "Filete de ternera magra",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Patata",
+                  "qty": 300,
+                  "unit": "g"
+                },
+                {
+                  "name": "Lechuga",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Tomate",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Pepino",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 15,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -1112,6 +2132,38 @@
                 "Escurre el atún de las latas.",
                 "Corta el aguacate, el tomate y el pepino.",
                 "Monta el bowl con todo junto y alíñalo con la salsa de soja y el zumo de limón."
+              ],
+              "ingredients": [
+                {
+                  "name": "Atún en lata natural",
+                  "qty": 2,
+                  "unit": "lata"
+                },
+                {
+                  "name": "Arroz (en seco)",
+                  "qty": 80,
+                  "unit": "g"
+                },
+                {
+                  "name": "Aguacate",
+                  "qty": 0.5,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Tomate",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Pepino",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Salsa de soja",
+                  "qty": 15,
+                  "unit": "ml"
+                }
               ]
             }
           ]
@@ -1135,6 +2187,23 @@
               "tip": "Proteína + carbos de calidad. Perfecto para la tarde.",
               "steps": [
                 "No necesita cocina: pon el skyr en un bol, añade la mantequilla de cacahuete y el plátano cortado en rodajas por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 30,
+                  "unit": "g"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                }
               ]
             },
             {
@@ -1151,6 +2220,28 @@
               "steps": [
                 "Remoja la avena en la leche 20 minutos en la nevera (o la noche anterior) hasta que se ablande.",
                 "Mezcla la avena remojada con el cottage y añade los frutos rojos por encima."
+              ],
+              "ingredients": [
+                {
+                  "name": "Queso cottage",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Harina de avena",
+                  "qty": 50,
+                  "unit": "g"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 100,
+                  "unit": "ml"
+                },
+                {
+                  "name": "Frutos rojos",
+                  "qty": 50,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -1167,6 +2258,28 @@
               "steps": [
                 "Tuesta el pan en la tostadora.",
                 "Escurre el atún y repártelo por encima de las tostadas junto con el tomate en rodajas y el AOVE."
+              ],
+              "ingredients": [
+                {
+                  "name": "Pan integral (rebanada)",
+                  "qty": 3,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Atún en lata natural",
+                  "qty": 2,
+                  "unit": "lata"
+                },
+                {
+                  "name": "Tomate",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             }
           ]
@@ -1192,6 +2305,33 @@
                 "Precalienta el horno a 180°C y hornea el salmón 15 minutos.",
                 "Cuece la patata entera con piel en agua hirviendo 20-25 min.",
                 "Saltea las espinacas con el ajo y el AOVE 2-3 min."
+              ],
+              "ingredients": [
+                {
+                  "name": "Salmón",
+                  "qty": 180,
+                  "unit": "g"
+                },
+                {
+                  "name": "Patata",
+                  "qty": 250,
+                  "unit": "g"
+                },
+                {
+                  "name": "Espinacas",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Ajo",
+                  "qty": 1,
+                  "unit": "diente"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -1209,6 +2349,28 @@
                 "Salpimienta la merluza y hazla a la plancha 2-3 min por cada lado con un chorrito de limón.",
                 "Escurre las lentejas de bote.",
                 "Cuece la verdura al vapor 8-10 min y alíñalo todo con el AOVE."
+              ],
+              "ingredients": [
+                {
+                  "name": "Merluza",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Lentejas cocidas",
+                  "qty": 1,
+                  "unit": "bote"
+                },
+                {
+                  "name": "Verdura variada",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             },
             {
@@ -1226,6 +2388,33 @@
                 "Unta el pavo con mostaza y hazlo a la plancha 3-4 min por cada lado.",
                 "Cuece la quinoa en agua con sal (12-15 min) y escurre.",
                 "Corta el aguacate y los tomates cherry, y alíñalo todo con el AOVE."
+              ],
+              "ingredients": [
+                {
+                  "name": "Filete de pavo",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Quinoa (en seco)",
+                  "qty": 60,
+                  "unit": "g"
+                },
+                {
+                  "name": "Aguacate",
+                  "qty": 0.5,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Tomate cherry",
+                  "qty": 100,
+                  "unit": "g"
+                },
+                {
+                  "name": "AOVE",
+                  "qty": 10,
+                  "unit": "ml"
+                }
               ]
             }
           ]
@@ -1249,6 +2438,18 @@
               "tip": "Caseína toda la noche. El más efectivo antes de dormir.",
               "steps": [
                 "No necesita cocina: pon el queso cottage en un bol, añade la mantequilla de cacahuete por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Queso cottage",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Mantequilla de cacahuete",
+                  "qty": 30,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -1264,6 +2465,28 @@
               "tip": null,
               "steps": [
                 "No necesita cocina: sirve el skyr en un bol, añade los frutos secos por encima y espolvorea canela."
+              ],
+              "ingredients": [
+                {
+                  "name": "Skyr natural",
+                  "qty": 200,
+                  "unit": "g"
+                },
+                {
+                  "name": "Nueces",
+                  "qty": 30,
+                  "unit": "g"
+                },
+                {
+                  "name": "Plátano",
+                  "qty": 1,
+                  "unit": "ud"
+                },
+                {
+                  "name": "Muesli sin azúcar",
+                  "qty": 20,
+                  "unit": "g"
+                }
               ]
             },
             {
@@ -1280,6 +2503,23 @@
               "steps": [
                 "Pon el isolate, el skyr y la leche en el vaso de la batidora.",
                 "Bate 1 minuto hasta que quede espeso y sin grumos."
+              ],
+              "ingredients": [
+                {
+                  "name": "Isolate de proteína",
+                  "qty": 1,
+                  "unit": "cacito"
+                },
+                {
+                  "name": "Skyr natural",
+                  "qty": 150,
+                  "unit": "g"
+                },
+                {
+                  "name": "Leche semidesnatada",
+                  "qty": 150,
+                  "unit": "ml"
+                }
               ]
             }
           ]

@@ -11,6 +11,14 @@ export interface CyclePhase {
   style: string;
 }
 
+export type IngredientUnit = 'g' | 'ml' | 'ud' | 'cacito' | 'diente' | 'lata' | 'bote';
+
+export interface Ingredient {
+  name: string;
+  qty: number;
+  unit: IngredientUnit;
+}
+
 export interface Variant {
   title: string;
   desc: string;
@@ -18,6 +26,7 @@ export interface Variant {
   supl: string | null;
   tip: string | null;
   steps: string[] | null;
+  ingredients: Ingredient[];
 }
 
 export interface Meal {

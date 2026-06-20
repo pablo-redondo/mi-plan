@@ -4,16 +4,16 @@ import type { PlanData } from './types/plan';
 import { BottomNav, type SectionKey } from './components/BottomNav';
 import { Nutricion } from './sections/Nutricion';
 import { Gym } from './sections/Gym';
-import { Suplementos } from './sections/Suplementos';
-import { Reglas } from './sections/Reglas';
+import { Info } from './sections/Info';
+import { Compra } from './sections/Compra';
 
 const data = plan as unknown as PlanData;
 
 const SECTIONS: Record<SectionKey, React.ComponentType> = {
   nutricion: Nutricion,
   gym: Gym,
-  suplementos: Suplementos,
-  reglas: Reglas,
+  info: Info,
+  compra: Compra,
 };
 
 function App() {
