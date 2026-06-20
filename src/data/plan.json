@@ -540,55 +540,6 @@
           ]
         },
         {
-          "id": "m-c4",
-          "time": "~16:45 · Gym (entra ahora, 90 min después de comer)",
-          "name": "Entrenas ahora",
-          "numStyle": "background:var(--amber-bg);color:var(--amber);",
-          "variants": [
-            {
-              "title": "Ya entrenas, no hay toma aquí",
-              "desc": "Con la comida 3 bien hecha a las 15:15, tienes energía de sobra para entrenar. No necesitas comer nada antes de entrar al gym.",
-              "macros": {
-                "prot": "0g",
-                "carbs": "0g",
-                "fat": "0g",
-                "kcal": "0"
-              },
-              "supl": null,
-              "tip": "Si la comida 3 fue completa, ve directo. Sin excusas.",
-              "steps": null
-            },
-            {
-              "title": "Batido isolate si la C3 fue escasa",
-              "desc": "1 cacito isolate (27g) con 250ml agua · Solo si por alguna razón la comida 3 fue muy pequeña o la saltaste",
-              "macros": {
-                "prot": "23g",
-                "carbs": "3g",
-                "fat": "1g",
-                "kcal": "113"
-              },
-              "supl": null,
-              "tip": "Excepción, no la norma.",
-              "steps": [
-                "Vierte el agua en un shaker o vaso, añade el cacito de isolate y agita bien hasta que no queden grumos."
-              ]
-            },
-            {
-              "title": "Plátano si llevas más de 3h sin comer",
-              "desc": "1 plátano mediano (~120g) · Solo si han pasado más de 3h desde la comida 3 por algún imprevisto",
-              "macros": {
-                "prot": "1g",
-                "carbs": "27g",
-                "fat": "0g",
-                "kcal": "112"
-              },
-              "supl": null,
-              "tip": "En circunstancias normales, esto no hace falta.",
-              "steps": null
-            }
-          ]
-        },
-        {
           "id": "m-c5",
           "time": "~19:00 · Al llegar del gym (post-entreno)",
           "name": "Cena post-gym",
