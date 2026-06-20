@@ -139,7 +139,7 @@ function MealVariantPicker({
           <button
             key={i}
             onClick={() => onPick(i)}
-            className={`flex-1 py-2 px-1.5 rounded border text-[11px] font-mono font-semibold text-center transition-colors ${
+            className={`flex-1 min-w-0 py-2 px-1.5 rounded border text-[11px] font-mono font-semibold text-center transition-colors ${
               selected === i ? 'bg-accent-dim text-accent border-accent/25' : 'bg-surface2 text-sub border-border'
             }`}
           >
