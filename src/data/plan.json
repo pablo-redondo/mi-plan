@@ -1,0 +1,1577 @@
+{
+  "header": {
+    "sub": "Pablo · 80kg · 193cm · 30a · Recomposición",
+    "badge": "Push/Pull/Legs"
+  },
+  "macros": [
+    {
+      "label": "Calorías",
+      "val": "2.680",
+      "unit": "kcal/día",
+      "accent": true
+    },
+    {
+      "label": "Proteína",
+      "val": "168g",
+      "unit": "2,1g/kg · siempre",
+      "accent": true
+    },
+    {
+      "label": "Carbos",
+      "val": "268g",
+      "unit": "por día",
+      "accent": false
+    },
+    {
+      "label": "Grasas",
+      "val": "80g",
+      "unit": "por día",
+      "accent": false
+    }
+  ],
+  "cyclePhases": [
+    {
+      "label": "T",
+      "sub": "7 días<br>Lu–Dom",
+      "style": "background:var(--pink-bg);color:var(--pink);"
+    },
+    {
+      "label": "Libre",
+      "sub": "7 días",
+      "style": "background:var(--green-bg);color:var(--green);"
+    },
+    {
+      "label": "N",
+      "sub": "7 días<br>Dom–Dom",
+      "style": "background:var(--purple-bg);color:var(--purple);"
+    },
+    {
+      "label": "Libre",
+      "sub": "5 días<br>Lu–Vi",
+      "style": "background:var(--green-bg);color:var(--green);"
+    },
+    {
+      "label": "M",
+      "sub": "6 días<br>Sáb–Jue",
+      "style": "background:var(--amber-bg);color:var(--amber);"
+    },
+    {
+      "label": "Libre",
+      "sub": "3 días<br>Vi–Dom",
+      "style": "background:var(--green-bg);color:var(--green);"
+    }
+  ],
+  "cycleTitle": "Ciclo completo · ~5 semanas antes de reiniciarse",
+  "shifts": {
+    "t": {
+      "badgeStyle": "background:var(--pink-bg);color:var(--pink);",
+      "badgeText": "🌇 Semana de tarde · Lu–Dom · 15–23h",
+      "alertClass": "alert-amber",
+      "alertText": "Mañana libre hasta las 15h. Entrena a las 10:00–11:30. Tienes tiempo de sobra para desayunar, entrenar y comer antes del turno.",
+      "meals": [
+        {
+          "id": "t-c1",
+          "time": "~08:00 · Al despertar",
+          "name": "Desayuno pre-entreno",
+          "numStyle": "background:var(--blue-bg);color:var(--blue);",
+          "variants": [
+            {
+              "title": "Avena + huevos + plátano",
+              "desc": "80g harina de avena con 250ml leche semidesnatada · 3 huevos revueltos en sartén antiadherente con sal y pimentón · 1 plátano mediano (~120g)",
+              "macros": {
+                "prot": "42g",
+                "carbs": "72g",
+                "fat": "16g",
+                "kcal": "590"
+              },
+              "supl": null,
+              "tip": "Deja 60–90 min antes de entrenar para digerir."
+            },
+            {
+              "title": "Overnight oats + huevos",
+              "desc": "80g harina de avena + 200ml leche + 1 cda mantequilla cacahuete (30g) · Preparado la noche anterior en tupper · 3 huevos duros aparte",
+              "macros": {
+                "prot": "44g",
+                "carbs": "68g",
+                "fat": "18g",
+                "kcal": "604"
+              },
+              "supl": null,
+              "tip": "Preparas en 2 min la noche antes. Sin cocinar por la mañana."
+            },
+            {
+              "title": "Pancakes protéicos",
+              "desc": "80g harina de avena + 3 huevos + 120ml leche · Batido y a la sartén sin aceite · 150g skyr por encima + puñado frutos rojos",
+              "macros": {
+                "prot": "46g",
+                "carbs": "65g",
+                "fat": "16g",
+                "kcal": "596"
+              },
+              "supl": null,
+              "tip": "La avena molida sale igual que la harina de avena que pediste."
+            }
+          ]
+        },
+        {
+          "id": "t-c2",
+          "time": "~12:00 · Post-entreno inmediato",
+          "name": "Comida post-gym",
+          "numStyle": "background:var(--green-bg);color:var(--green);",
+          "variants": [
+            {
+              "title": "Pollo + arroz + brócoli",
+              "desc": "200g pechuga de pollo a la plancha con ajo, limón y pimentón · 200g arroz blanco cocido (70g en seco) · 200g brócoli al vapor con AOVE (10ml)",
+              "macros": {
+                "prot": "54g",
+                "carbs": "58g",
+                "fat": "13g",
+                "kcal": "565"
+              },
+              "supl": null,
+              "tip": "Esta es la comida más importante del día: justo después del gym."
+            },
+            {
+              "title": "Ternera + patata + espinacas",
+              "desc": "180g filete de ternera magra a la plancha · 250g patata cocida con piel · 150g espinacas salteadas con 1 diente ajo y 10ml AOVE",
+              "macros": {
+                "prot": "50g",
+                "carbs": "56g",
+                "fat": "14g",
+                "kcal": "554"
+              },
+              "supl": null,
+              "tip": "La patata cocida con piel retiene más nutrientes. Cuécela en agua sin sal."
+            },
+            {
+              "title": "Salmón + quinoa + verdura",
+              "desc": "180g salmón al horno (180°C, 15 min) con eneldo y limón · 150g quinoa cocida (60g en seco) · 150g judías verdes al vapor",
+              "macros": {
+                "prot": "48g",
+                "carbs": "54g",
+                "fat": "20g",
+                "kcal": "580"
+              },
+              "supl": null,
+              "tip": "El salmón aporta omega-3. Ideal los días de entreno pesado."
+            }
+          ]
+        },
+        {
+          "id": "t-c3",
+          "time": "~14:00 · Pre-turno (1h antes de entrar)",
+          "name": "Comida pre-turno",
+          "numStyle": "background:var(--green-bg);color:var(--green);",
+          "variants": [
+            {
+              "title": "Garbanzos + atún + tomate",
+              "desc": "200g garbanzos cocidos (bote escurrido) · 1 lata atún natural (80g escurrido) · 1 tomate mediano + ½ pepino + cebolla morada · zumo 1 limón + 10ml AOVE",
+              "macros": {
+                "prot": "38g",
+                "carbs": "44g",
+                "fat": "10g",
+                "kcal": "420"
+              },
+              "supl": null,
+              "tip": "Energía sostenida para 8h de turno. Digestión lenta, sin bajón."
+            },
+            {
+              "title": "Lentejas con pollo desmenuzado",
+              "desc": "200g lentejas cocidas (bote) · 120g pechuga de pollo cocida y desmenuzada · 1 zanahoria + 1 tomate natural · comino + pimentón + 10ml AOVE",
+              "macros": {
+                "prot": "42g",
+                "carbs": "46g",
+                "fat": "10g",
+                "kcal": "442"
+              },
+              "supl": null,
+              "tip": "Prepáralo en batch el domingo: 5 tuppers listos para toda la semana."
+            },
+            {
+              "title": "Arroz salteado con huevo y verdura",
+              "desc": "200g arroz cocido (70g en seco) · 3 huevos revueltos · 100g guisantes + 80g maíz · 15ml salsa soja baja en sal · 5ml aceite de sésamo",
+              "macros": {
+                "prot": "32g",
+                "carbs": "62g",
+                "fat": "16g",
+                "kcal": "516"
+              },
+              "supl": null,
+              "tip": "Prepáralo con arroz del día anterior. En 5 minutos listo."
+            }
+          ]
+        },
+        {
+          "id": "t-c4",
+          "time": "~19:00 · Pausa en el trabajo",
+          "name": "Tupper de media tarde",
+          "numStyle": "background:var(--amber-bg);color:var(--amber);",
+          "variants": [
+            {
+              "title": "Skyr + frutos secos",
+              "desc": "200g skyr natural sin azúcar · 30g nueces peladas · canela al gusto",
+              "macros": {
+                "prot": "26g",
+                "carbs": "12g",
+                "fat": "16g",
+                "kcal": "292"
+              },
+              "supl": null,
+              "tip": "El skyr aguanta 3–4h fuera del frío sin problema."
+            },
+            {
+              "title": "Queso cottage + mantequilla cacahuete",
+              "desc": "200g queso cottage 0% · 30g mantequilla de cacahuete (1 cda sopera) · canela",
+              "macros": {
+                "prot": "30g",
+                "carbs": "8g",
+                "fat": "12g",
+                "kcal": "264"
+              },
+              "supl": null,
+              "tip": "De tu pedido Myprotein. Listo en 30 segundos."
+            },
+            {
+              "title": "Huevos duros + atún",
+              "desc": "3 huevos duros (cocidos la noche anterior) · 1 lata atún natural (80g) · 5 crackers de arroz",
+              "macros": {
+                "prot": "40g",
+                "carbs": "20g",
+                "fat": "14g",
+                "kcal": "364"
+              },
+              "supl": null,
+              "tip": "Sin micro, sin frío. El tupper más práctico para el trabajo."
+            }
+          ]
+        },
+        {
+          "id": "t-c5",
+          "time": "~23:00 · Al llegar a casa",
+          "name": "Cena antes de dormir",
+          "numStyle": "background:var(--purple-bg);color:var(--purple);",
+          "variants": [
+            {
+              "title": "Cottage + mantequilla cacahuete",
+              "desc": "200g queso cottage · 30g mantequilla de cacahuete · canela. Proteína lenta (caseína) toda la noche.",
+              "macros": {
+                "prot": "28g",
+                "carbs": "6g",
+                "fat": "12g",
+                "kcal": "244"
+              },
+              "supl": null,
+              "tip": "La caseína tarda 6–8h en absorberse. Ideal justo antes de dormir."
+            },
+            {
+              "title": "Skyr + almendras",
+              "desc": "200g skyr natural · 25g almendras crudas · canela",
+              "macros": {
+                "prot": "24g",
+                "carbs": "13g",
+                "fat": "12g",
+                "kcal": "252"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Tortilla de claras",
+              "desc": "4 claras de huevo + 1 huevo entero · sartén antiadherente sin aceite · sal, pimienta y orégano",
+              "macros": {
+                "prot": "22g",
+                "carbs": "1g",
+                "fat": "6g",
+                "kcal": "146"
+              },
+              "supl": null,
+              "tip": "Muy ligero. No interrumpe el sueño."
+            }
+          ]
+        }
+      ],
+      "freeBlocks": []
+    },
+    "m": {
+      "badgeStyle": "background:var(--amber-bg);color:var(--amber);",
+      "badgeText": "🌅 Semana de mañana · Sáb–Jue · 07–15h",
+      "alertClass": "alert-blue",
+      "alertText": "Te levantas a las 06:00, desayunas a las 06:10 y sales a las 07:00 andando. Sales a las 15:00, comes en casa, gym a las 16:45.",
+      "meals": [
+        {
+          "id": "m-c1",
+          "time": "~06:10 · Desayuno en casa (sale a las 07:00)",
+          "name": "Desayuno",
+          "numStyle": "background:var(--blue-bg);color:var(--blue);",
+          "variants": [
+            {
+              "title": "Batido rápido de avena",
+              "desc": "80g harina de avena + 1 cacito isolate (27g) + 300ml leche semidesnatada + 1 plátano · Todo al vaso batidor, 2 minutos y listo.",
+              "macros": {
+                "prot": "52g",
+                "carbs": "74g",
+                "fat": "12g",
+                "kcal": "612"
+              },
+              "supl": null,
+              "tip": "Tienes 50 min tranquilos. Bates todo en 2 min y desayunas sin prisa."
+            },
+            {
+              "title": "Overnight oats (preparado la noche antes)",
+              "desc": "80g harina de avena + 200ml leche + 30g mantequilla cacahuete · Lo mezclas en un tupper la noche anterior y lo dejas en la nevera · 2 huevos duros aparte",
+              "macros": {
+                "prot": "48g",
+                "carbs": "68g",
+                "fat": "20g",
+                "kcal": "648"
+              },
+              "supl": null,
+              "tip": "Lo preparas en 2 min la noche anterior. Por la mañana solo abres la nevera y comes."
+            },
+            {
+              "title": "Tostadas con pavo y huevos",
+              "desc": "3 rebanadas de pan integral · 3 huevos revueltos (5 min en sartén) · 100g pavo en lonchas",
+              "macros": {
+                "prot": "46g",
+                "carbs": "52g",
+                "fat": "16g",
+                "kcal": "540"
+              },
+              "supl": null,
+              "tip": null
+            }
+          ]
+        },
+        {
+          "id": "m-c2",
+          "time": "~10:00 · Pausa en el trabajo",
+          "name": "Media mañana",
+          "numStyle": "background:var(--green-bg);color:var(--green);",
+          "variants": [
+            {
+              "title": "Skyr + frutos secos",
+              "desc": "200g skyr natural sin azúcar · 30g nueces peladas · canela al gusto. Tupper cerrado, aguanta 4h sin frío.",
+              "macros": {
+                "prot": "26g",
+                "carbs": "12g",
+                "fat": "16g",
+                "kcal": "292"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Queso cottage + mantequilla cacahuete",
+              "desc": "200g queso cottage · 30g mantequilla de cacahuete (1 cda sopera) · canela",
+              "macros": {
+                "prot": "30g",
+                "carbs": "8g",
+                "fat": "12g",
+                "kcal": "264"
+              },
+              "supl": null,
+              "tip": "De tu pedido Myprotein. Listo en 30 segundos."
+            },
+            {
+              "title": "Huevos duros + atún + crackers",
+              "desc": "2 huevos duros (cocidos la noche anterior) · 1 lata atún natural (80g escurrido) · 5 crackers de arroz",
+              "macros": {
+                "prot": "36g",
+                "carbs": "20g",
+                "fat": "12g",
+                "kcal": "332"
+              },
+              "supl": null,
+              "tip": "Sin micro ni frío. El tupper más práctico para el trabajo."
+            }
+          ]
+        },
+        {
+          "id": "m-c3",
+          "time": "~15:15 · Al llegar a casa (COME ANTES DEL GYM)",
+          "name": "Comida pre-gym",
+          "numStyle": "background:var(--green-bg);color:var(--green);",
+          "variants": [
+            {
+              "title": "Pollo + arroz + brócoli",
+              "desc": "200g pechuga de pollo a la plancha con ajo, limón y pimentón · 200g arroz blanco cocido (70g en seco) · 200g brócoli al vapor · 10ml AOVE",
+              "macros": {
+                "prot": "54g",
+                "carbs": "58g",
+                "fat": "13g",
+                "kcal": "565"
+              },
+              "supl": null,
+              "tip": "Come bien. A las 16:45 vas al gym con el depósito lleno."
+            },
+            {
+              "title": "Ternera + patata + espinacas",
+              "desc": "180g filete de ternera magra a la plancha · 250g patata cocida con piel · 150g espinacas salteadas con 1 diente de ajo y 10ml AOVE",
+              "macros": {
+                "prot": "50g",
+                "carbs": "56g",
+                "fat": "14g",
+                "kcal": "554"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Salmón + quinoa + judías verdes",
+              "desc": "180g salmón al horno (180°C 15 min) con eneldo y limón · 150g quinoa cocida (60g en seco) · 150g judías verdes al vapor · 10ml AOVE",
+              "macros": {
+                "prot": "48g",
+                "carbs": "54g",
+                "fat": "22g",
+                "kcal": "602"
+              },
+              "supl": null,
+              "tip": "Omega-3 del salmón ideal para días de entreno."
+            }
+          ]
+        },
+        {
+          "id": "m-c4",
+          "time": "~16:45 · Gym (entra ahora, 90 min después de comer)",
+          "name": "Entrenas ahora",
+          "numStyle": "background:var(--amber-bg);color:var(--amber);",
+          "variants": [
+            {
+              "title": "Ya entrenas, no hay toma aquí",
+              "desc": "Con la comida 3 bien hecha a las 15:15, tienes energía de sobra para entrenar. No necesitas comer nada antes de entrar al gym.",
+              "macros": {
+                "prot": "0g",
+                "carbs": "0g",
+                "fat": "0g",
+                "kcal": "0"
+              },
+              "supl": null,
+              "tip": "Si la comida 3 fue completa, ve directo. Sin excusas."
+            },
+            {
+              "title": "Batido isolate si la C3 fue escasa",
+              "desc": "1 cacito isolate (27g) con 250ml agua · Solo si por alguna razón la comida 3 fue muy pequeña o la saltaste",
+              "macros": {
+                "prot": "23g",
+                "carbs": "3g",
+                "fat": "1g",
+                "kcal": "113"
+              },
+              "supl": null,
+              "tip": "Excepción, no la norma."
+            },
+            {
+              "title": "Plátano si llevas más de 3h sin comer",
+              "desc": "1 plátano mediano (~120g) · Solo si han pasado más de 3h desde la comida 3 por algún imprevisto",
+              "macros": {
+                "prot": "1g",
+                "carbs": "27g",
+                "fat": "0g",
+                "kcal": "112"
+              },
+              "supl": null,
+              "tip": "En circunstancias normales, esto no hace falta."
+            }
+          ]
+        },
+        {
+          "id": "m-c5",
+          "time": "~19:00 · Al llegar del gym (post-entreno)",
+          "name": "Cena post-gym",
+          "numStyle": "background:var(--purple-bg);color:var(--purple);",
+          "variants": [
+            {
+              "title": "Pavo + boniato + ensalada",
+              "desc": "200g filete de pavo a la plancha con mostaza · 200g boniato asado al horno · ensalada grande con tomate, pepino y 15ml AOVE",
+              "macros": {
+                "prot": "48g",
+                "carbs": "44g",
+                "fat": "12g",
+                "kcal": "470"
+              },
+              "supl": null,
+              "tip": "El boniato tiene índice glucémico más bajo que la patata. Buena opción post-entreno."
+            },
+            {
+              "title": "Merluza + lentejas + verdura",
+              "desc": "200g merluza a la plancha con limón · 200g lentejas cocidas (bote escurrido) · 150g verdura al vapor · 10ml AOVE",
+              "macros": {
+                "prot": "48g",
+                "carbs": "44g",
+                "fat": "12g",
+                "kcal": "470"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Huevos + pasta integral + tomate",
+              "desc": "4 huevos revueltos · 80g pasta integral cocida (30g en seco) · salsa de tomate natural con albahaca · 10ml AOVE",
+              "macros": {
+                "prot": "36g",
+                "carbs": "42g",
+                "fat": "20g",
+                "kcal": "492"
+              },
+              "supl": null,
+              "tip": "Rápido de preparar cuando llegas cansado del gym."
+            }
+          ]
+        },
+        {
+          "id": "m-c6",
+          "time": "~22:30 · Antes de dormir",
+          "name": "Toma nocturna",
+          "numStyle": "background:var(--purple-bg);color:var(--purple);",
+          "variants": [
+            {
+              "title": "Cottage + mantequilla de cacahuete",
+              "desc": "200g queso cottage · 30g mantequilla de cacahuete · canela. Caseína de absorción lenta toda la noche.",
+              "macros": {
+                "prot": "28g",
+                "carbs": "6g",
+                "fat": "12g",
+                "kcal": "244"
+              },
+              "supl": null,
+              "tip": "La caseína tarda 6–8h en absorberse. Ideal justo antes de dormir."
+            },
+            {
+              "title": "Skyr + almendras",
+              "desc": "200g skyr natural · 25g almendras crudas · canela",
+              "macros": {
+                "prot": "24g",
+                "carbs": "13g",
+                "fat": "12g",
+                "kcal": "252"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Batido caseína casero",
+              "desc": "1 cacito isolate (27g) + 150g skyr + 150ml leche · Batido espeso. ~38g proteína de una vez.",
+              "macros": {
+                "prot": "38g",
+                "carbs": "12g",
+                "fat": "6g",
+                "kcal": "254"
+              },
+              "supl": null,
+              "tip": "Combina isolate + skyr para un batido más denso y saciante."
+            }
+          ]
+        }
+      ],
+      "freeBlocks": []
+    },
+    "n": {
+      "badgeStyle": "background:var(--purple-bg);color:var(--purple);",
+      "badgeText": "🌙 Semana de noche · Dom–Dom · 23–07h",
+      "alertClass": "alert-purple",
+      "alertText": "Carbos altos de tarde, proteína+grasa de noche. Entrena a las 18:00 antes del turno. Nunca al salir a las 07:00.",
+      "meals": [
+        {
+          "id": "n-c1",
+          "time": "~15:30 · Al despertar",
+          "name": "Desayuno real",
+          "numStyle": "background:var(--blue-bg);color:var(--blue);",
+          "variants": [
+            {
+              "title": "Huevos + avena + plátano",
+              "desc": "4 huevos revueltos · 80g harina de avena con 250ml leche · 1 plátano mediano. Carbos sin restricción, es tu primera comida del día.",
+              "macros": {
+                "prot": "44g",
+                "carbs": "72g",
+                "fat": "18g",
+                "kcal": "628"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Pancakes de avena + cottage",
+              "desc": "80g harina de avena + 3 huevos + 150ml leche · A la sartén sin aceite · 150g queso cottage por encima + 1 cda miel (10g) + canela",
+              "macros": {
+                "prot": "46g",
+                "carbs": "68g",
+                "fat": "16g",
+                "kcal": "612"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Bowl arroz + huevo + aguacate",
+              "desc": "220g arroz cocido (80g en seco) · 3 huevos revueltos · ½ aguacate (~80g) · 15ml salsa soja · sésamo",
+              "macros": {
+                "prot": "34g",
+                "carbs": "68g",
+                "fat": "20g",
+                "kcal": "588"
+              },
+              "supl": null,
+              "tip": null
+            }
+          ]
+        },
+        {
+          "id": "n-c2",
+          "time": "~18:00 · Pre-entreno (gym ahora)",
+          "name": "Snack pre-gym",
+          "numStyle": "background:var(--green-bg);color:var(--green);",
+          "variants": [
+            {
+              "title": "Plátano + batido isolate",
+              "desc": "1 plátano mediano · 1 cacito isolate (27g) con 250ml leche desnatada · Si han pasado 2h+ desde comida 1",
+              "macros": {
+                "prot": "26g",
+                "carbs": "32g",
+                "fat": "3g",
+                "kcal": "260"
+              },
+              "supl": null,
+              "tip": "Ligero. No entrenes con el estómago lleno."
+            },
+            {
+              "title": "Skyr + fruta",
+              "desc": "150g skyr · 1 manzana o naranja · Ligero para no sentirte pesado en el gym",
+              "macros": {
+                "prot": "18g",
+                "carbs": "26g",
+                "fat": "0g",
+                "kcal": "176"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Nada si la C1 fue hace menos de 2h",
+              "desc": "Si despertaste tarde y comiste a las 16:30, entra al gym directo. No necesitas comer antes.",
+              "macros": {
+                "prot": "0g",
+                "carbs": "0g",
+                "fat": "0g",
+                "kcal": "0"
+              },
+              "supl": null,
+              "tip": null
+            }
+          ]
+        },
+        {
+          "id": "n-c3",
+          "time": "~20:00 · Post-entreno (antes de entrar al turno)",
+          "name": "Comida principal",
+          "numStyle": "background:var(--green-bg);color:var(--green);",
+          "variants": [
+            {
+              "title": "Pollo + arroz + brócoli",
+              "desc": "200g pechuga de pollo · 220g arroz cocido (80g en seco) · 200g brócoli · 10ml AOVE. Última carga fuerte de carbos antes del turno.",
+              "macros": {
+                "prot": "54g",
+                "carbs": "62g",
+                "fat": "12g",
+                "kcal": "580"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Ternera + patata + pimientos",
+              "desc": "180g ternera magra · 250g patata asada · 1 pimiento rojo + 1 verde al horno · 10ml AOVE",
+              "macros": {
+                "prot": "50g",
+                "carbs": "58g",
+                "fat": "14g",
+                "kcal": "562"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Salmón + quinoa + espinacas",
+              "desc": "180g salmón al horno · 150g quinoa cocida (60g seco) · 150g espinacas salteadas con ajo · 10ml AOVE",
+              "macros": {
+                "prot": "48g",
+                "carbs": "54g",
+                "fat": "22g",
+                "kcal": "598"
+              },
+              "supl": null,
+              "tip": null
+            }
+          ]
+        },
+        {
+          "id": "n-c4",
+          "time": "~00:30 · Media noche en el trabajo",
+          "name": "Tupper nocturno",
+          "numStyle": "background:var(--amber-bg);color:var(--amber);",
+          "variants": [
+            {
+              "title": "Skyr + frutos secos",
+              "desc": "200g skyr natural · 30g nueces · canela. Sin carbos pesados. Digestión ligera de noche.",
+              "macros": {
+                "prot": "26g",
+                "carbs": "12g",
+                "fat": "16g",
+                "kcal": "292"
+              },
+              "supl": null,
+              "tip": "Prepara este tupper antes de entrar al turno, nunca al momento."
+            },
+            {
+              "title": "Huevos duros + atún + aguacate",
+              "desc": "3 huevos duros (preparados antes del turno) · 1 lata atún natural (80g) · ½ aguacate (~80g) con zumo de limón",
+              "macros": {
+                "prot": "36g",
+                "carbs": "4g",
+                "fat": "22g",
+                "kcal": "360"
+              },
+              "supl": null,
+              "tip": "Sin micro. El aguacate áñádelo en el momento de comer para que no oxide."
+            },
+            {
+              "title": "Cottage + mantequilla cacahuete",
+              "desc": "200g queso cottage · 30g mantequilla de cacahuete · 10g semillas de chía",
+              "macros": {
+                "prot": "30g",
+                "carbs": "8g",
+                "fat": "14g",
+                "kcal": "278"
+              },
+              "supl": null,
+              "tip": "Proteína lenta + grasa = saciedad larga sin pico de insulina."
+            }
+          ]
+        },
+        {
+          "id": "n-c5",
+          "time": "~03:30 · Solo si hay hambre real",
+          "name": "Snack opcional de madrugada",
+          "numStyle": "background:var(--amber-bg);color:var(--amber);",
+          "variants": [
+            {
+              "title": "Batido isolate",
+              "desc": "1 cacito isolate (27g) con 250ml agua fría. Rápido, sin digestión pesada.",
+              "macros": {
+                "prot": "23g",
+                "carbs": "3g",
+                "fat": "1g",
+                "kcal": "113"
+              },
+              "supl": null,
+              "tip": "Solo si tienes hambre real. No comas por costumbre."
+            },
+            {
+              "title": "2 huevos duros",
+              "desc": "2 huevos duros preparados antes de entrar. Sin micro, sin preparo.",
+              "macros": {
+                "prot": "12g",
+                "carbs": "1g",
+                "fat": "10g",
+                "kcal": "142"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "25g frutos secos",
+              "desc": "25g nueces o almendras sin sal.",
+              "macros": {
+                "prot": "5g",
+                "carbs": "4g",
+                "fat": "14g",
+                "kcal": "162"
+              },
+              "supl": null,
+              "tip": "Solo si ya tomaste suficiente proteína en la toma anterior."
+            }
+          ]
+        },
+        {
+          "id": "n-c6",
+          "time": "~07:30 · Al llegar a casa (antes de dormir)",
+          "name": "Toma pre-sueño",
+          "numStyle": "background:var(--blue-bg);color:var(--blue);",
+          "variants": [
+            {
+              "title": "Cottage + mantequilla cacahuete",
+              "desc": "200g queso cottage · 30g mantequilla de cacahuete · canela. Ligero. Duerme cuanto antes después.",
+              "macros": {
+                "prot": "28g",
+                "carbs": "6g",
+                "fat": "12g",
+                "kcal": "244"
+              },
+              "supl": null,
+              "tip": "No comas nada copioso. La digestión pesada empeora la calidad del sueño diurno."
+            },
+            {
+              "title": "Skyr + almendras",
+              "desc": "200g skyr · 20g almendras · canela. Listo en 30 segundos.",
+              "macros": {
+                "prot": "24g",
+                "carbs": "12g",
+                "fat": "9g",
+                "kcal": "222"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Tortilla de claras",
+              "desc": "4 claras + 1 huevo entero · sartén antiadherente sin aceite · sal y pimienta.",
+              "macros": {
+                "prot": "22g",
+                "carbs": "1g",
+                "fat": "6g",
+                "kcal": "146"
+              },
+              "supl": null,
+              "tip": "Muy ligero, no interrumpe el sueño."
+            }
+          ]
+        }
+      ],
+      "freeBlocks": []
+    },
+    "l": {
+      "badgeStyle": "background:var(--green-bg);color:var(--green);",
+      "badgeText": "⚡ Días libres · Tu ventana de oro",
+      "alertClass": "alert-accent",
+      "alertText": "Con horario normal y sueño recuperado, el cuerpo asimila mejor los nutrientes. Aquí es donde más músculo puedes ganar del ciclo.",
+      "meals": [
+        {
+          "id": "l-c1",
+          "time": "~08:30–09:00 · Al despertar",
+          "name": "Desayuno",
+          "numStyle": "background:var(--blue-bg);color:var(--blue);",
+          "variants": [
+            {
+              "title": "Huevos + avena + fruta",
+              "desc": "4 huevos revueltos · 80g harina de avena con 250ml leche · 1 plátano + puñado frutos rojos",
+              "macros": {
+                "prot": "46g",
+                "carbs": "74g",
+                "fat": "18g",
+                "kcal": "642"
+              },
+              "supl": null,
+              "tip": "Los días libres desayuna sin prisa. Disfruta el proceso."
+            },
+            {
+              "title": "Pancakes + skyr + frutos rojos",
+              "desc": "80g harina de avena + 4 huevos + 150ml leche · A la sartén sin aceite · 150g skyr por encima · frutos rojos + 1 cda miel (10g)",
+              "macros": {
+                "prot": "48g",
+                "carbs": "68g",
+                "fat": "16g",
+                "kcal": "616"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Tostadas + salmón ahumado + aguacate",
+              "desc": "3 rebanadas pan integral · 100g salmón ahumado · ½ aguacate (~80g) · 3 huevos revueltos · tomate en rodajas",
+              "macros": {
+                "prot": "46g",
+                "carbs": "52g",
+                "fat": "24g",
+                "kcal": "608"
+              },
+              "supl": null,
+              "tip": "El desayuno premium de los días libres."
+            }
+          ]
+        },
+        {
+          "id": "l-c2",
+          "time": "~12:30 · Mediodía (post-gym si entrenas a las 10:00)",
+          "name": "Comida principal",
+          "numStyle": "background:var(--green-bg);color:var(--green);",
+          "variants": [
+            {
+              "title": "Pollo + arroz + verdura variada",
+              "desc": "200g pechuga de pollo · 220g arroz cocido (80g en seco) · 200g verdura mixta (brócoli + judías + zanahoria) · 10ml AOVE",
+              "macros": {
+                "prot": "56g",
+                "carbs": "62g",
+                "fat": "13g",
+                "kcal": "593"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Ternera + patata + ensalada",
+              "desc": "200g filete ternera magra · 300g patata cocida con piel · ensalada grande (lechuga + tomate + pepino) · 15ml AOVE + vinagre",
+              "macros": {
+                "prot": "54g",
+                "carbs": "62g",
+                "fat": "17g",
+                "kcal": "629"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Bowl atún + arroz + aguacate",
+              "desc": "2 latas atún natural (160g) · 220g arroz cocido · ½ aguacate · tomate + pepino · 15ml soja + zumo limón",
+              "macros": {
+                "prot": "52g",
+                "carbs": "62g",
+                "fat": "18g",
+                "kcal": "622"
+              },
+              "supl": null,
+              "tip": "Sin cocinar casi nada. Listo en 5 min con arroz precocinado."
+            }
+          ]
+        },
+        {
+          "id": "l-c3",
+          "time": "~16:30 · Merienda",
+          "name": "Media tarde",
+          "numStyle": "background:var(--green-bg);color:var(--green);",
+          "variants": [
+            {
+              "title": "Skyr + mantequilla cacahuete + plátano",
+              "desc": "200g skyr · 30g mantequilla de cacahuete · 1 plátano en rodajas. De tu pedido Myprotein.",
+              "macros": {
+                "prot": "28g",
+                "carbs": "40g",
+                "fat": "12g",
+                "kcal": "380"
+              },
+              "supl": null,
+              "tip": "Proteína + carbos de calidad. Perfecto para la tarde."
+            },
+            {
+              "title": "Cottage + avena fría + frutos rojos",
+              "desc": "200g queso cottage · 50g harina de avena remojada en 100ml leche (20 min) · puñado frutos rojos",
+              "macros": {
+                "prot": "30g",
+                "carbs": "34g",
+                "fat": "10g",
+                "kcal": "346"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Tostadas + atún + tomate",
+              "desc": "3 rebanadas pan integral · 2 latas atún natural (160g) · tomate en rodajas + 10ml AOVE",
+              "macros": {
+                "prot": "44g",
+                "carbs": "44g",
+                "fat": "12g",
+                "kcal": "460"
+              },
+              "supl": null,
+              "tip": null
+            }
+          ]
+        },
+        {
+          "id": "l-c4",
+          "time": "~20:00 · Cena",
+          "name": "Cena",
+          "numStyle": "background:var(--amber-bg);color:var(--amber);",
+          "variants": [
+            {
+              "title": "Salmón + patata + espinacas",
+              "desc": "180g salmón al horno (180°C, 15 min) · 250g patata cocida · 150g espinacas salteadas con 1 ajo y 10ml AOVE",
+              "macros": {
+                "prot": "46g",
+                "carbs": "50g",
+                "fat": "22g",
+                "kcal": "578"
+              },
+              "supl": null,
+              "tip": "Los días libres puedes cocinar con más calma. Aprovecha."
+            },
+            {
+              "title": "Merluza + lentejas + verdura",
+              "desc": "200g merluza a la plancha · 200g lentejas cocidas (bote) · 150g verdura al vapor · 10ml AOVE",
+              "macros": {
+                "prot": "46g",
+                "carbs": "44g",
+                "fat": "12g",
+                "kcal": "466"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Pavo + quinoa + aguacate",
+              "desc": "200g pavo a la plancha con mostaza · 150g quinoa cocida (60g en seco) · ½ aguacate · tomate cherry + 10ml AOVE",
+              "macros": {
+                "prot": "50g",
+                "carbs": "46g",
+                "fat": "20g",
+                "kcal": "552"
+              },
+              "supl": null,
+              "tip": null
+            }
+          ]
+        },
+        {
+          "id": "l-c5",
+          "time": "~22:30 · Antes de dormir",
+          "name": "Toma nocturna",
+          "numStyle": "background:var(--purple-bg);color:var(--purple);",
+          "variants": [
+            {
+              "title": "Cottage + mantequilla cacahuete",
+              "desc": "200g queso cottage · 30g mantequilla de cacahuete · canela",
+              "macros": {
+                "prot": "28g",
+                "carbs": "6g",
+                "fat": "12g",
+                "kcal": "244"
+              },
+              "supl": null,
+              "tip": "Caseína toda la noche. El más efectivo antes de dormir."
+            },
+            {
+              "title": "Skyr + frutos secos",
+              "desc": "200g skyr · 25g nueces · canela",
+              "macros": {
+                "prot": "25g",
+                "carbs": "12g",
+                "fat": "14g",
+                "kcal": "270"
+              },
+              "supl": null,
+              "tip": null
+            },
+            {
+              "title": "Batido caseína casero",
+              "desc": "1 cacito isolate (27g) + 150g skyr + 150ml leche · Batido espeso. ~38g proteína.",
+              "macros": {
+                "prot": "38g",
+                "carbs": "12g",
+                "fat": "6g",
+                "kcal": "254"
+              },
+              "supl": null,
+              "tip": "Combina isolate + skyr para un batido más denso y saciante."
+            }
+          ]
+        }
+      ],
+      "freeBlocks": [
+        {
+          "tag": "Libre post-noche · 5 días exactos (Lu–Vi)",
+          "title": "Reajuste rápido del sueño",
+          "icon": "💥",
+          "iconStyle": "background:var(--green-bg);color:var(--green);",
+          "rows": [
+            {
+              "icon": "🌙",
+              "iconStyle": "background:var(--purple-bg);",
+              "html": "<strong style=\"color:var(--text);\">Día 1 (lunes):</strong> Sales del turno a las 07:00. Come ligero, duerme sin alarma. Este día no entrenes."
+            },
+            {
+              "icon": "🌅",
+              "iconStyle": "background:var(--amber-bg);",
+              "html": "<strong style=\"color:var(--text);\">Día 2–3 (ma–mié):</strong> Intenta dormir antes de las 01:00. Empieza a entrenar desde el martes si la energía lo permite."
+            },
+            {
+              "icon": "🏋️",
+              "iconStyle": "background:var(--blue-bg);",
+              "html": "<strong style=\"color:var(--text);\">Gym:</strong> Con 5 días tienes margen para 2–3 sesiones. No forces si el sueño sigue desfasado los primeros días."
+            },
+            {
+              "icon": "⏰",
+              "iconStyle": "background:var(--amber-bg);",
+              "html": "<strong style=\"color:var(--text);\">Objetivo:</strong> El sábado empiezas mañanas (07h). Para el jueves intenta estar durmiendo antes de las 00:00."
+            }
+          ]
+        },
+        {
+          "tag": "Libre entre tarde y noche · 7 días",
+          "title": "La mejor semana del ciclo",
+          "icon": "🟢",
+          "iconStyle": "background:var(--blue-bg);color:var(--blue);",
+          "rows": [
+            {
+              "icon": "🌟",
+              "iconStyle": "background:var(--accent-dim);",
+              "html": "<strong style=\"color:var(--text);\">La semana de oro.</strong> Vienes de tardes, el ritmo circadiano está perfecto. 7 días para entrenar, dormir y comer de libro."
+            },
+            {
+              "icon": "🏋️",
+              "iconStyle": "background:var(--blue-bg);",
+              "html": "<strong style=\"color:var(--text);\">Gym:</strong> 3 sesiones bien distribuidas. Lu–Mi–Vi o Ma–Ju–Sá. Descansa bien entre sesiones."
+            },
+            {
+              "icon": "📸",
+              "iconStyle": "background:var(--amber-bg);",
+              "html": "<strong style=\"color:var(--text);\">Mide aquí:</strong> Saca fotos de progreso y pésate en esta semana. El cuerpo está estable y la comparativa es fiable."
+            },
+            {
+              "icon": "🍕",
+              "iconStyle": "background:var(--green-bg);",
+              "html": "<strong style=\"color:var(--text);\">Nutrición:</strong> Plan de día libre a tope. 5 comidas en horario diurno. Estos 7 días son cuando más músculo ganas."
+            }
+          ]
+        },
+        {
+          "tag": "Libre entre mañana y tarde · 3 días (Vi–Dom)",
+          "title": "Puente corto",
+          "icon": "⚡",
+          "iconStyle": "background:var(--red-bg);color:var(--red);",
+          "rows": [
+            {
+              "icon": "⚡",
+              "iconStyle": "background:var(--red-bg);",
+              "html": "<strong style=\"color:var(--text);\">Solo 3 días.</strong> No cambies el ritmo, el lunes empiezas tardes (15h) así que el horario actual te viene perfecto."
+            },
+            {
+              "icon": "🏋️",
+              "iconStyle": "background:var(--blue-bg);",
+              "html": "<strong style=\"color:var(--text);\">Gym:</strong> Mete 1–2 sesiones si la semana de mañanas fue activa. Si no, usa estos días para recuperar."
+            },
+            {
+              "icon": "🍕",
+              "iconStyle": "background:var(--green-bg);",
+              "html": "<strong style=\"color:var(--text);\">Nutrición:</strong> Sigue el plan de día libre. No es momento de restricción ni de excesos."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "gym": {
+    "intro": "Push/Pull/Legs · 3 días/semana. Con tu técnica ya formada, más volumen por grupo que el Full Body.",
+    "schedule": [
+      {
+        "key": "🌇 Tarde (15–23h)",
+        "val": "Gym ~10:00 post-desayuno",
+        "valStyle": "color:var(--green);"
+      },
+      {
+        "key": "🌅 Mañana (07–15h)",
+        "val": "Gym ~15:30 al salir",
+        "valStyle": "color:var(--blue);"
+      },
+      {
+        "key": "🌙 Noche (23–07h)",
+        "val": "Gym ~18:00 pre-turno",
+        "valStyle": "color:var(--purple);"
+      },
+      {
+        "key": "⚡ Libres",
+        "val": "Lu–Mi–Vi ó Ma–Ju–Sá",
+        "valStyle": "color:var(--accent);"
+      }
+    ],
+    "days": {
+      "gA": {
+        "badge": "PUSH",
+        "badgeStyle": "background:var(--blue-bg);color:var(--blue);",
+        "title": "Pecho · Hombro · Tríceps",
+        "duration": "⏱ ~60–75 min",
+        "rest": "💤 90s compuestos · 60s aislamientos",
+        "exercises": [
+          {
+            "name": "Press banca plano con barra",
+            "clave": true,
+            "sets": "■ 4 series",
+            "reps": "○ 5–7 reps",
+            "note": "Ejercicio estrella. Ve primero con energía fresca. Escápulas retraídas."
+          },
+          {
+            "name": "Press banca inclinado con mancuernas",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 8–10 reps",
+            "note": "Inclinación 30–45°. Parte alta del pecho."
+          },
+          {
+            "name": "Press militar con barra (de pie)",
+            "clave": true,
+            "sets": "■ 4 series",
+            "reps": "○ 6–8 reps",
+            "note": "Núcleo activado, sin arquear la espalda."
+          },
+          {
+            "name": "Elevaciones laterales con mancuernas",
+            "clave": false,
+            "sets": "■ 4 series",
+            "reps": "○ 12–15 reps",
+            "note": "Peso ligero, no hagas trampa con el cuerpo."
+          },
+          {
+            "name": "Fondos en paralelas",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 8–12 reps",
+            "note": "Si superas 12 fácil, añade lastre."
+          },
+          {
+            "name": "Tríceps en polea con cuerda",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 12–15 reps",
+            "note": null
+          },
+          {
+            "name": "Plancha abdominal",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 40–60s",
+            "note": null
+          }
+        ]
+      },
+      "gB": {
+        "badge": "PULL",
+        "badgeStyle": "background:var(--green-bg);color:var(--green);",
+        "title": "Espalda · Bíceps · Rear Delt",
+        "duration": "⏱ ~65–75 min",
+        "rest": "💤 90s compuestos · 60s aislamientos",
+        "exercises": [
+          {
+            "name": "Dominadas",
+            "clave": true,
+            "sets": "■ 4 series",
+            "reps": "○ 6–10 reps",
+            "note": "Si no llegas a 6 usa el jalón. Si superas 10 añade lastre."
+          },
+          {
+            "name": "Remo con barra pronado",
+            "clave": true,
+            "sets": "■ 4 series",
+            "reps": "○ 6–8 reps",
+            "note": "Espalda recta a 45°, tirón hasta el ombligo."
+          },
+          {
+            "name": "Remo en polea baja agarre neutro",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 10–12 reps",
+            "note": "Retrae escápulas antes de tirar. Pausa 1s al final."
+          },
+          {
+            "name": "Face pulls en polea alta",
+            "clave": true,
+            "sets": "■ 3 series",
+            "reps": "○ 15–20 reps",
+            "note": "Nunca saltes este. Salud del hombro a largo plazo."
+          },
+          {
+            "name": "Curl bíceps con barra",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 8–10 reps",
+            "note": null
+          },
+          {
+            "name": "Curl martillo con mancuernas",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 10–12 reps",
+            "note": null
+          },
+          {
+            "name": "Ab wheel",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 8–12 reps",
+            "note": null
+          }
+        ]
+      },
+      "gC": {
+        "badge": "LEGS",
+        "badgeStyle": "background:var(--purple-bg);color:var(--purple);",
+        "title": "Cuádriceps · Femoral · Glúteo",
+        "duration": "⏱ ~70–80 min",
+        "rest": "💤 120s compuestos · 75s aislamientos",
+        "exercises": [
+          {
+            "name": "Sentadilla con barra trasera",
+            "clave": true,
+            "sets": "■ 4 series",
+            "reps": "○ 5–7 reps",
+            "note": "El más importante del plan. Técnica antes que peso."
+          },
+          {
+            "name": "Peso muerto rumano",
+            "clave": true,
+            "sets": "■ 4 series",
+            "reps": "○ 8–10 reps",
+            "note": "Baja hasta sentir el estiramiento. Espalda neutra."
+          },
+          {
+            "name": "Prensa de piernas",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 10–12 reps",
+            "note": null
+          },
+          {
+            "name": "Zancadas andando con mancuernas",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 10 pasos c/lado",
+            "note": null
+          },
+          {
+            "name": "Extensión de cuádriceps",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 12–15 reps",
+            "note": null
+          },
+          {
+            "name": "Curl femoral tumbado",
+            "clave": false,
+            "sets": "■ 3 series",
+            "reps": "○ 12–15 reps",
+            "note": null
+          },
+          {
+            "name": "Elevación de pantorrillas",
+            "clave": false,
+            "sets": "■ 4 series",
+            "reps": "○ 15–20 reps",
+            "note": null
+          }
+        ]
+      }
+    },
+    "phases": [
+      {
+        "tag": "Sem 1–2",
+        "title": "Calibración",
+        "desc": "Busca tu peso de trabajo. Técnica perfecta. Sin ir al fallo. Anota cada carga en el Diario."
+      },
+      {
+        "tag": "Sem 3–6",
+        "title": "Sobrecarga progresiva",
+        "desc": "Sube 2,5–5kg cuando completes todas las reps con buena técnica."
+      },
+      {
+        "tag": "Sem 7–10",
+        "title": "Intensidad alta",
+        "desc": "Series al fallo en aislamientos. Añade serie extra a compuestos si recuperas bien."
+      },
+      {
+        "tag": "Mes 3+",
+        "title": "Evaluación",
+        "desc": "Revisa fuerzas, medidas y fotos. Posible 4º día si la adherencia es sólida."
+      }
+    ]
+  },
+  "supplements": [
+    {
+      "icon": "💚",
+      "iconStyle": "background:var(--green-bg);",
+      "name": "Creatina monohidrato",
+      "brand": "Impact · 250g · 73 raciones",
+      "rows": [
+        {
+          "key": "Dosis diaria",
+          "val": "5g todos los días sin excepción"
+        },
+        {
+          "key": "Cuándo",
+          "val": "Con el desayuno, mezclada en la avena"
+        },
+        {
+          "key": "Duración bote",
+          "val": "~73 días (~2.5 meses)"
+        },
+        {
+          "key": "Efecto visible",
+          "val": "2–4 semanas de toma constante"
+        },
+        {
+          "key": "Evidencia científica",
+          "val": "Máxima (Grado A)"
+        }
+      ]
+    },
+    {
+      "icon": "🌾",
+      "iconStyle": "background:var(--amber-bg);",
+      "name": "Harina de avena 100%",
+      "brand": "Sin sabor · 1kg",
+      "rows": [
+        {
+          "key": "Ración",
+          "val": "60–80g por toma"
+        },
+        {
+          "key": "Cuándo",
+          "val": "Desayuno o pre-entreno"
+        },
+        {
+          "key": "Calorías (80g)",
+          "val": "~290 kcal"
+        },
+        {
+          "key": "Carbos (80g)",
+          "val": "~54g"
+        },
+        {
+          "key": "Duración",
+          "val": "~12–15 días"
+        },
+        {
+          "key": "Usos",
+          "val": "Avena caliente, overnight oats, pancakes, batidos"
+        }
+      ]
+    },
+    {
+      "icon": "🥛",
+      "iconStyle": "background:var(--blue-bg);",
+      "name": "Impact Whey Isolate",
+      "brand": "Chocolate blanco · 405g · 15 raciones",
+      "rows": [
+        {
+          "key": "Ración",
+          "val": "27g (1 cacito)"
+        },
+        {
+          "key": "Proteína/ración",
+          "val": "~23g"
+        },
+        {
+          "key": "Cuándo",
+          "val": "Post-entreno o cuando falta proteína"
+        },
+        {
+          "key": "Máximo al día",
+          "val": "1–2 batidos"
+        },
+        {
+          "key": "Lactosa",
+          "val": "Prácticamente 0"
+        },
+        {
+          "key": "Próxima compra",
+          "val": "Formato 1kg o 2,5kg (mucho más rentable)"
+        }
+      ]
+    },
+    {
+      "icon": "🥜",
+      "iconStyle": "background:var(--amber-bg);",
+      "name": "Mantequilla de cacahuete",
+      "brand": "Original Suave · 1kg · 100% natural",
+      "rows": [
+        {
+          "key": "Uso principal",
+          "val": "Cottage nocturno, avena, batidos, fruta"
+        },
+        {
+          "key": "Ración",
+          "val": "1 cda sopera (~30g)"
+        },
+        {
+          "key": "Calorías (30g)",
+          "val": "~180 kcal"
+        },
+        {
+          "key": "Proteína (30g)",
+          "val": "~7g"
+        },
+        {
+          "key": "Conservación",
+          "val": "Nevera tras abrir · 6 meses"
+        },
+        {
+          "key": "Nota",
+          "val": "El aceite se separa arriba, es normal. Remueve antes de usar."
+        }
+      ]
+    },
+    {
+      "icon": "🟡",
+      "iconStyle": "background:var(--green-bg);",
+      "name": "Vitamina D3 + K2",
+      "brand": "Myvitamins · Cápsulas",
+      "rows": [
+        {
+          "key": "Dosis",
+          "val": "1 cápsula al día con comida"
+        },
+        {
+          "key": "Cuándo",
+          "val": "Con el desayuno (se absorbe mejor con grasa)"
+        },
+        {
+          "key": "Por qué D3+K2",
+          "val": "La K2 dirige el calcio activado por la D3 a huesos y músculos"
+        },
+        {
+          "key": "Especialmente importante",
+          "val": "Turnos de noche y Galicia (últimamente no es Italia en sol)"
+        }
+      ]
+    }
+  ],
+  "suplRules": [
+    {
+      "icon": "☀️",
+      "ok": true,
+      "no": false,
+      "iconStyle": "",
+      "html": "<strong>Desayuno:</strong> 80g avena + 5g creatina + huevos + D3/K2"
+    },
+    {
+      "icon": "🏋️",
+      "ok": true,
+      "no": false,
+      "iconStyle": "",
+      "html": "<strong>Post-gym:</strong> batido isolate si no llegas a 168g proteína"
+    },
+    {
+      "icon": "🌙",
+      "ok": true,
+      "no": false,
+      "iconStyle": "",
+      "html": "<strong>Antes de dormir:</strong> skyr o cottage (comida real)"
+    },
+    {
+      "icon": "❌",
+      "ok": false,
+      "no": true,
+      "iconStyle": "",
+      "html": "<strong>No comprar:</strong> BCAA, quemadores, pre-entrenos. Dinero tirado."
+    }
+  ],
+  "reglas": {
+    "inamovibles": {
+      "icon": "✓",
+      "ok": true,
+      "no": false,
+      "iconStyle": "",
+      "html": "<strong>168g proteína/día.</strong> Da igual el turno. Es el número más importante del plan."
+    },
+    "progreso": {
+      "icon": "✓",
+      "ok": true,
+      "no": false,
+      "iconStyle": "",
+      "html": "<strong>Carbos altos de día, bajos de noche</strong> en turno nocturno. En el resto sin restricción."
+    },
+    "tuppers": {
+      "icon": "✓",
+      "ok": true,
+      "no": false,
+      "iconStyle": "",
+      "html": "<strong>Sobrecarga progresiva.</strong> Si no subes peso con el tiempo, no hay músculo nuevo."
+    }
+  }
+}
