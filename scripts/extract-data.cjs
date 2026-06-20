@@ -116,18 +116,26 @@ function parseSupplements() {
 }
 
 function parseRuleCards(scopeSelector) {
-  return $(scopeSelector).map((_, card) => {
-    const $card = $(card);
-    return $card.find('.rule').map((_, r) => {
-      const $r = $(r);
-      const icon = text($r.find('.rule-icon'));
-      const ok = $r.find('.rule-icon').hasClass('rule-ok');
-      const no = $r.find('.rule-icon').hasClass('rule-no');
-      const iconStyle = $r.find('.rule-icon').attr('style') || '';
-      const html = $r.find('> div').last().html();
-      return { icon, ok, no, iconStyle, html };
-    }).get();
-  }).get();
+  // Use .toArray() + native .map(), not cheerio's .map().get() — cheerio's
+  // map auto-flattens (jQuery-style) when the callback returns an array,
+  // which would collapse this into one flat list instead of one array per card.
+  return $(scopeSelector)
+    .toArray()
+    .map((card) => {
+      const $card = $(card);
+      return $card
+        .find('.rule')
+        .toArray()
+        .map((r) => {
+          const $r = $(r);
+          const icon = text($r.find('.rule-icon'));
+          const ok = $r.find('.rule-icon').hasClass('rule-ok');
+          const no = $r.find('.rule-icon').hasClass('rule-no');
+          const iconStyle = $r.find('.rule-icon').attr('style') || '';
+          const html = $r.find('> div').last().html();
+          return { icon, ok, no, iconStyle, html };
+        });
+    });
 }
 
 const data = {

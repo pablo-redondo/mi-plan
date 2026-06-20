@@ -1748,56 +1748,169 @@
     }
   ],
   "suplRules": [
-    {
-      "icon": "☀️",
-      "ok": true,
-      "no": false,
-      "iconStyle": "",
-      "html": "<strong>Desayuno:</strong> 80g avena + 5g creatina + huevos + D3/K2"
-    },
-    {
-      "icon": "🏋️",
-      "ok": true,
-      "no": false,
-      "iconStyle": "",
-      "html": "<strong>Post-gym:</strong> batido isolate si no llegas a 168g proteína"
-    },
-    {
-      "icon": "🌙",
-      "ok": true,
-      "no": false,
-      "iconStyle": "",
-      "html": "<strong>Antes de dormir:</strong> skyr o cottage (comida real)"
-    },
-    {
-      "icon": "❌",
-      "ok": false,
-      "no": true,
-      "iconStyle": "",
-      "html": "<strong>No comprar:</strong> BCAA, quemadores, pre-entrenos. Dinero tirado."
-    }
+    [
+      {
+        "icon": "☀️",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Desayuno:</strong> 80g avena + 5g creatina + huevos + D3/K2"
+      },
+      {
+        "icon": "🏋️",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Post-gym:</strong> batido isolate si no llegas a 168g proteína"
+      },
+      {
+        "icon": "🌙",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Antes de dormir:</strong> skyr o cottage (comida real)"
+      },
+      {
+        "icon": "❌",
+        "ok": false,
+        "no": true,
+        "iconStyle": "",
+        "html": "<strong>No comprar:</strong> BCAA, quemadores, pre-entrenos. Dinero tirado."
+      }
+    ]
   ],
   "reglas": {
-    "inamovibles": {
-      "icon": "✓",
-      "ok": true,
-      "no": false,
-      "iconStyle": "",
-      "html": "<strong>168g proteína/día.</strong> Da igual el turno. Es el número más importante del plan."
-    },
-    "progreso": {
-      "icon": "✓",
-      "ok": true,
-      "no": false,
-      "iconStyle": "",
-      "html": "<strong>Carbos altos de día, bajos de noche</strong> en turno nocturno. En el resto sin restricción."
-    },
-    "tuppers": {
-      "icon": "✓",
-      "ok": true,
-      "no": false,
-      "iconStyle": "",
-      "html": "<strong>Sobrecarga progresiva.</strong> Si no subes peso con el tiempo, no hay músculo nuevo."
-    }
+    "inamovibles": [
+      {
+        "icon": "✓",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>168g proteína/día.</strong> Da igual el turno. Es el número más importante del plan."
+      },
+      {
+        "icon": "✓",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Carbos altos de día, bajos de noche</strong> en turno nocturno. En el resto sin restricción."
+      },
+      {
+        "icon": "✓",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Sobrecarga progresiva.</strong> Si no subes peso con el tiempo, no hay músculo nuevo."
+      },
+      {
+        "icon": "✓",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Tupper preparado antes del turno de noche.</strong> Con hambre a las 03:00 no tomas buenas decisiones."
+      },
+      {
+        "icon": "✓",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>7–8h de sueño mínimo.</strong> Sin sueño el cortisol se dispara y bloquea la quema de grasa."
+      },
+      {
+        "icon": "✓",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Aprovecha los días libres.</strong> Son tu ventana de oro para ganar músculo. Come bien y entrena."
+      },
+      {
+        "icon": "✗",
+        "ok": false,
+        "no": true,
+        "iconStyle": "",
+        "html": "<strong>No al fallo muscular</strong> las primeras 2 semanas. Calibra cargas primero."
+      },
+      {
+        "icon": "✗",
+        "ok": false,
+        "no": true,
+        "iconStyle": "",
+        "html": "<strong>No entrenes al salir del turno de noche.</strong> El cortisol ya está alto. Contraproducente."
+      },
+      {
+        "icon": "✗",
+        "ok": false,
+        "no": true,
+        "iconStyle": "",
+        "html": "<strong>Sin cafeína después de las 02:00</strong> en turno de noche."
+      }
+    ],
+    "progreso": [
+      {
+        "icon": "⚖️",
+        "ok": false,
+        "no": false,
+        "iconStyle": "background:var(--blue-bg);",
+        "html": "<strong>Peso:</strong> cada semana, mismo día, misma hora, en ayunas. No te obsesiones con ±0,5kg."
+      },
+      {
+        "icon": "📏",
+        "ok": false,
+        "no": false,
+        "iconStyle": "background:var(--blue-bg);",
+        "html": "<strong>Cintura:</strong> perímetro una vez al mes. Mejor indicador del \"flan abdominal\"."
+      },
+      {
+        "icon": "🏋️",
+        "ok": false,
+        "no": false,
+        "iconStyle": "background:var(--blue-bg);",
+        "html": "<strong>Cargas:</strong> anota tus pesos. Si suben, estás ganando músculo. Simple."
+      },
+      {
+        "icon": "📸",
+        "ok": false,
+        "no": false,
+        "iconStyle": "background:var(--blue-bg);",
+        "html": "<strong>Fotos:</strong> cada 4 semanas en días libres, misma luz, misma hora."
+      }
+    ],
+    "tuppers": [
+      {
+        "icon": "🍱",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Bowl pollo + arroz + brócoli.</strong> Batch 4 raciones. 4 días nevera. ~52g prot."
+      },
+      {
+        "icon": "🍱",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Lentejas con pollo y verduras.</strong> Batch 5 raciones. 4 días nevera. ~42g prot."
+      },
+      {
+        "icon": "🥚",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Huevos duros + atún + aguacate.</strong> Sin micro. Listo en 2 min. ~34g prot."
+      },
+      {
+        "icon": "🥛",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Skyr + frutos secos.</strong> Tupper de medianoche ideal. Sin carbos. ~26g prot."
+      },
+      {
+        "icon": "🥜",
+        "ok": true,
+        "no": false,
+        "iconStyle": "",
+        "html": "<strong>Cottage + mantequilla cacahuete.</strong> De tu pedido. Sin cocinar. ~28g prot."
+      }
+    ]
   }
 }
