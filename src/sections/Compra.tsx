@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import plan from '../data/plan.json';
 import type { Meal, PlanData, ShiftKey } from '../types/plan';
 import { SectionLabel } from '../components/SectionLabel';
-import { aggregateIngredients, formatQty } from '../lib/shoppingList';
+import { aggregateIngredients, formatQty, packageFor } from '../lib/shoppingList';
 
 const data = plan as unknown as PlanData;
 
@@ -182,15 +182,27 @@ function ShoppingList({
           <div className="px-3.5 py-2 bg-surface2 border-b border-border text-[11px] font-mono font-semibold text-sub uppercase tracking-wide">
             {category}
           </div>
-          {items.map((ing, i) => (
-            <div
-              key={i}
-              className="flex items-center justify-between px-3.5 py-2.5 border-b border-border last:border-b-0 text-[13px]"
-            >
-              <span className="text-text">{ing.name}</span>
-              <span className="font-mono font-semibold text-accent tabular-nums">{formatQty(ing)}</span>
-            </div>
-          ))}
+          {items.map((ing, i) => {
+            const pkg = packageFor(ing);
+            return (
+              <div
+                key={i}
+                className="flex items-center justify-between px-3.5 py-2.5 border-b border-border last:border-b-0 text-[13px]"
+              >
+                <span className="text-text">{ing.name}</span>
+                {pkg ? (
+                  <span className="text-right">
+                    <span className="block font-mono font-semibold text-accent tabular-nums">
+                      {pkg.count} {pkg.label}
+                    </span>
+                    <span className="block text-[10px] text-sub tabular-nums">≈{pkg.raw}</span>
+                  </span>
+                ) : (
+                  <span className="font-mono font-semibold text-accent tabular-nums">{formatQty(ing)}</span>
+                )}
+              </div>
+            );
+          })}
         </div>
       ))}
     </div>
