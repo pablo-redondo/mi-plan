@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { DayKey, ExerciseLog, Feel, Session } from '../types/diary';
 import { EXERCISES, maxKg } from '../types/diary';
-import { useSessions } from '../hooks/useSessions';
+import { parseSessionsExport, useSessions } from '../hooks/useSessions';
 import { generateBroskiMessage } from '../lib/broski';
 
 const FEEL_OPTIONS: { feel: Feel; emoji: string; label: string }[] = [
@@ -22,7 +22,8 @@ function emptyDraft(day: DayKey): Draft {
 }
 
 export function SessionLogger() {
-  const { sessions, saveSession, deleteSession, getLastExerciseLog, getPrevSessionFor } = useSessions();
+  const { sessions, saveSession, deleteSession, importSessions, getLastExerciseLog, getPrevSessionFor } =
+    useSessions();
   const [day, setDay] = useState<DayKey>('PUSH');
   const [draft, setDraft] = useState<Draft>(() => emptyDraft('PUSH'));
   const [broskiMsg, setBroskiMsg] = useState<string | null>(null);
@@ -213,31 +214,36 @@ export function SessionLogger() {
         </div>
       )}
 
-      <SessionHistory sessions={sessions} onDelete={deleteSession} />
+      <SessionHistory sessions={sessions} onDelete={deleteSession} onImport={importSessions} />
     </div>
   );
 }
 
-function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete: (idx: number) => void }) {
+function SessionHistory({
+  sessions,
+  onDelete,
+  onImport,
+}: {
+  sessions: Session[];
+  onDelete: (idx: number) => void;
+  onImport: (sessions: Session[]) => void;
+}) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const feelEmoji = { easy: '😊', good: '💪', hard: '🔥' } as const;
 
-  if (sessions.length === 0) {
-    return (
-      <>
-        <div className="text-[11px] font-semibold text-sub uppercase tracking-wider mt-5 mb-2.5">Historial</div>
+  return (
+    <>
+      <div className="flex items-center justify-between mt-5 mb-2.5">
+        <div className="text-[11px] font-semibold text-sub uppercase tracking-wider">Historial</div>
+        <HistoryBackup sessions={sessions} onImport={onImport} />
+      </div>
+      {sessions.length === 0 && (
         <div className="text-center py-8 px-4 text-sub text-[13px]">
           Aún no hay sesiones guardadas.
           <br />
           💪 ¡Haz tu primer entreno!
         </div>
-      </>
-    );
-  }
-
-  return (
-    <>
-      <div className="text-[11px] font-semibold text-sub uppercase tracking-wider mt-5 mb-2.5">Historial</div>
+      )}
       {sessions.map((s, idx) => {
         const d = new Date(s.date);
         const dateStr = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}h`;
@@ -316,5 +322,53 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
         );
       })}
     </>
+  );
+}
+
+function HistoryBackup({ sessions, onImport }: { sessions: Session[]; onImport: (sessions: Session[]) => void }) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  function exportSessions() {
+    const blob = new Blob([JSON.stringify(sessions, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `mi-plan-diario-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const imported = parseSessionsExport(await file.text());
+      onImport(imported);
+      alert(`Importadas ${imported.length} sesiones.`);
+    } catch {
+      alert('No se pudo importar el archivo. ¿Seguro que es un export de Mi Plan?');
+    }
+  }
+
+  return (
+    <div className="flex gap-1.5">
+      <button
+        type="button"
+        onClick={exportSessions}
+        disabled={sessions.length === 0}
+        className="text-[11px] font-mono font-semibold px-2 py-1 rounded border border-border bg-surface2 text-sub disabled:opacity-30 disabled:cursor-not-allowed"
+      >
+        ⬇ Exportar
+      </button>
+      <button
+        type="button"
+        onClick={() => fileInputRef.current?.click()}
+        className="text-[11px] font-mono font-semibold px-2 py-1 rounded border border-border bg-surface2 text-sub"
+      >
+        ⬆ Importar
+      </button>
+      <input ref={fileInputRef} type="file" accept="application/json" className="hidden" onChange={handleFileChange} />
+    </div>
   );
 }

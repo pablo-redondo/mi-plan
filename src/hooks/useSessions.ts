@@ -22,12 +22,32 @@ function persist(sessions: Session[]) {
   }
 }
 
+function isSession(value: unknown): value is Session {
+  if (typeof value !== 'object' || value === null) return false;
+  const v = value as Record<string, unknown>;
+  return (
+    (v.day === 'PUSH' || v.day === 'PULL' || v.day === 'LEGS') &&
+    typeof v.date === 'string' &&
+    Array.isArray(v.exercises)
+  );
+}
+
 export function useSessions() {
   const [sessions, setSessions] = useState<Session[]>(readSessions);
 
   const saveSession = useCallback((session: Session) => {
     setSessions((prev) => {
       const next = [session, ...prev];
+      persist(next);
+      return next;
+    });
+  }, []);
+
+  const importSessions = useCallback((imported: Session[]) => {
+    setSessions((prev) => {
+      const byKey = new Map(prev.map((s) => [`${s.day}__${s.date}`, s]));
+      for (const s of imported) byKey.set(`${s.day}__${s.date}`, s);
+      const next = [...byKey.values()].sort((a, b) => b.date.localeCompare(a.date));
       persist(next);
       return next;
     });
@@ -63,7 +83,16 @@ export function useSessions() {
     [sessions],
   );
 
-  return { sessions, saveSession, deleteSession, getLastExerciseLog, getPrevSessionFor };
+  return { sessions, saveSession, deleteSession, importSessions, getLastExerciseLog, getPrevSessionFor };
+}
+
+/** Throws if `text` isn't a valid sessions export, so callers can show an error. */
+export function parseSessionsExport(text: string): Session[] {
+  const data: unknown = JSON.parse(text);
+  if (!Array.isArray(data) || !data.every(isSession)) {
+    throw new Error('El archivo no contiene un diario de sesiones válido.');
+  }
+  return data;
 }
 
 export function exerciseDefsFor(day: DayKey, all: Record<DayKey, ExerciseDef[]>) {
