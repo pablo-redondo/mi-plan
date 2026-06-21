@@ -9,12 +9,14 @@ pnpm install
 pnpm dev       # dev server (Vite)
 pnpm build     # tsc -b (type-check) && vite build — build fails on type errors
 pnpm lint      # eslint .
+pnpm test      # vitest run — unit tests for src/lib and src/hooks
 pnpm preview   # serve the production build locally
 ```
 
-There is no test suite in this project.
-
 To type-check without building: `pnpm exec tsc -b --noEmit`.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, test and build on every
+push to `master` and on PRs.
 
 ## Architecture
 
@@ -80,3 +82,19 @@ matches the original app).
 previous session for the same day, for kg deltas) into a plain-text summary
 the user copies and pastes into Claude.ai by hand — there is no AI API
 integration in this app.
+
+**Diary backup**: the diary (`SessionLogger.tsx` → `HistoryBackup`) can
+export all sessions as a JSON file download and re-import them via
+`useSessions().importSessions`, deduped by `day+date` and re-sorted newest
+first. `parseSessionsExport` in `useSessions.ts` validates the shape before
+accepting a file, so a malformed/foreign JSON file fails with an alert
+instead of corrupting `localStorage`. This exists because `localStorage` is
+the *only* persistence — there's no backend, so losing it loses the whole
+training history.
+
+**PWA**: configured via `vite-plugin-pwa` in `vite.config.ts` (manifest,
+service worker, autoUpdate). Icons live in `public/` (`icon-192.png`,
+`icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`) and were
+generated from a 2-shape SVG matching the in-app header mark (rotated lime
+square on `--color-bg`) — regenerate them the same way if the brand mark
+changes, don't hand-edit the PNGs.

@@ -8,7 +8,11 @@ Reescritura en React + TypeScript de un prototipo HTML/JS vanilla de una sola p�
 
 - Vite + React 19 + TypeScript
 - Tailwind CSS v4 (vía `@tailwindcss/vite`, sin `tailwind.config.js`)
-- `localStorage` para persistir el diario de sesiones (sin backend)
+- `localStorage` para persistir el diario de sesiones (sin backend), con
+  exportación/importación a JSON desde la pestaña Gym → Diario
+- PWA instalable (manifest + service worker vía `vite-plugin-pwa`)
+- Vitest + Testing Library para la lógica de `src/lib` y `src/hooks`
+- CI en GitHub Actions (lint + test + build en cada push/PR)
 
 ## Desarrollo
 
@@ -17,6 +21,7 @@ pnpm install
 pnpm dev       # servidor de desarrollo
 pnpm build     # type-check + build de producción
 pnpm lint      # eslint
+pnpm test      # vitest
 pnpm preview   # sirve el build de producción
 ```
 
