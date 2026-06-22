@@ -28,14 +28,12 @@ function App() {
     // reliably stop on the document body.
     <div className="h-dvh flex flex-col overflow-hidden">
       <header className="relative shrink-0 px-[18px] pt-[calc(20px+env(safe-area-inset-top))] pb-4 bg-bg z-50">
-        <div className="flex items-end justify-between">
-          <div>
-            <div className="font-display text-lg leading-none tracking-tight flex items-center gap-2">
-              <span className="w-2.5 h-2.5 bg-accent inline-block -rotate-3" />
-              MI PLAN
-            </div>
-            <div className="text-xs text-sub mt-1.5 font-mono">{data.header.sub}</div>
+        <div className="flex flex-col items-center text-center gap-1.5">
+          <div className="font-display text-lg leading-none tracking-tight flex items-center gap-2">
+            <span className="w-2.5 h-2.5 bg-accent inline-block -rotate-3" />
+            MI PLAN
           </div>
+          <div className="text-xs text-sub font-mono">{data.header.sub}</div>
           <div className="text-[11px] font-mono font-semibold px-2.5 py-1 bg-accent-dim text-accent border border-accent/30">
             {data.header.badge}
           </div>
