@@ -22,7 +22,7 @@ export function Compra() {
   const [choice, setChoice] = useState<VariantChoice>({});
   const [showList, setShowList] = useState(false);
 
-  const meals = shift ? data.shifts[shift].meals : [];
+  const meals = useMemo(() => (shift ? data.shifts[shift].meals : []), [shift]);
 
   function selectShift(key: ShiftKey) {
     setShift(key);
