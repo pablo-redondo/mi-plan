@@ -81,9 +81,9 @@ function parseExercise($ex) {
   const clave = $ex.find('.ex-badge').length > 0;
   const meta = $ex.find('.ex-meta2 span').map((_, s) => text($(s))).get();
   const note = $ex.find('.ex-note').length ? text($ex.find('.ex-note')) : null;
-  // `type` (compound/isolation) isn't in the source HTML — run
-  // scripts/fix-gym-data.cjs after this to classify exercises and split
-  // the combined "90s compuestos · 60s aislamientos" rest string.
+  // `type` (compound/isolation) isn't in the source HTML and the combined
+  // "90s compuestos · 60s aislamientos" rest string needs splitting per
+  // exercise — both were done as a one-off pass directly on plan.json.
   return { name, clave, sets: stripIcon(meta[0] || ''), reps: stripIcon(meta[1] || ''), note };
 }
 
