@@ -3,7 +3,9 @@
 App personal de nutrición, gimnasio y diario de entrenos — adaptada a turnos
 de trabajo rotativos (tarde / mañana / noche / libre).
 
-**Demo en vivo:** [mi-plan-zeta.vercel.app](https://mi-plan-zeta.vercel.app)
+[![ci](https://github.com/pablo-redondo/mi-plan/actions/workflows/ci.yml/badge.svg)](https://github.com/pablo-redondo/mi-plan/actions/workflows/ci.yml)
+
+**Demo:** [mi-plan.pablo-redondo.dev](https://mi-plan.pablo-redondo.dev)
 
 <p align="center">
   <img src="docs/screenshots/nutricion.png" width="220" alt="Sección Nutrición: macros del día y comidas según el turno" />
@@ -25,7 +27,7 @@ difícil de mantener.
 
 Es una app personal, en uso real, no un ejercicio de portfolio construido
 desde cero — lo cual trae sus propios problemas de diseño: los datos y las
-reglas de negocio son reales y specíficas, no genéricas.
+reglas de negocio son reales y específicas, no genéricas.
 
 ## Qué hace
 
@@ -85,7 +87,7 @@ del HTML original y quedaba recargada.
 - PWA instalable (manifest + service worker vía `vite-plugin-pwa`)
 - Vitest + Testing Library para la lógica de `src/lib` y `src/hooks`
 - CI en GitHub Actions (lint + test + build en cada push/PR)
-- Desplegado en Vercel
+- Desplegado en Cloudflare Workers como archivos estáticos
 
 ## Desarrollo
 
