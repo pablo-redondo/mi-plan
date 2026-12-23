@@ -346,12 +346,12 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
             <button
               type="button"
               aria-expanded={open}
-              className="flex min-h-[60px] w-full items-center gap-3 py-2 text-left -outline-offset-2"
+              className="flex min-h-[60px] w-full items-center gap-3 desk:gap-1.5 roomy:gap-3 py-2 text-left -outline-offset-2"
               onClick={() => setOpenIdx(open ? null : idx)}
             >
               <span className={`display w-[60px] shrink-0 text-[17px] ${open ? 'text-accent' : ''}`}>{s.day}</span>
               <span className="min-w-0 flex-1 text-[14px] leading-snug text-sub">
-                <span className="num block text-[15px] text-text">{dateStr}</span>
+                <span className="num block text-[15px] whitespace-nowrap text-text desk:text-[14px] roomy:text-[15px]">{dateStr}</span>
                 {totalSeries} {totalSeries === 1 ? 'serie' : 'series'}
               </span>
               <Icon
