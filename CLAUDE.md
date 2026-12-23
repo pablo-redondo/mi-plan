@@ -31,14 +31,18 @@ from `src/sections/`. `MainNav.tsx` drives the switch. There is no URL-based
 routing — section state is not deep-linkable. `<main>` is keyed by section so
 each one opens scrolled to the top.
 
-**Responsive layout**: three layouts, defined as custom variants in
-`src/index.css` rather than Tailwind's default breakpoints. Default is phone
-(one column, floating bottom nav); `split:` (≥700px) puts the hero panel
-beside the content via `SplitLayout`; `rail:` (≥1080px, or landscape phones)
-swaps header + bottom nav for a side rail, and `wide:` is the rail with room
-for labels. `tall:` gates the sticky hero. Inside cards use container queries
-(`@container`, `@lg:`…), since a card's width depends on the layout, not the
-viewport. Check changes at 320, 393, 768, 852×393 and 1440.
+**Responsive layout**: every section fills the screen exactly instead of
+scrolling. `<main>` only scrolls as a fallback on ~320px screens. Layouts are
+custom variants in `src/index.css` rather than Tailwind's default breakpoints,
+and depend on height as well as width: default is phone, `tab:` portrait
+tablet, `land:` landscape phone, `desk:` desktop; `rail:` = land + desk (side
+nav), and `short:`/`wide:`/`roomy:` refine them. Later variants win, so their
+order in the file matters. Details (recipes, a day's exercises) open in a pane
+beside the list on `desk:` and in a `Sheet` elsewhere; `useIsDesk` repeats the
+`desk:` query, keep them in step. Give new blocks `min-h-0 flex-1` and let
+their rows share the height. Inside cards use container queries (`@container`,
+`@md:`…). Check changes at 320×568, 393×660, 393×852, 768×1024, 852×393,
+1024×768, 1366×650 and 1440×900.
 
 **Plan content is static data, not hardcoded JSX**: all nutrition/gym/rules
 copy lives in `src/data/plan.json`, typed by `src/types/plan.ts`. Section
