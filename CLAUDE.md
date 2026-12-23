@@ -25,24 +25,33 @@ nutrition/gym/diary plan. It is a rewrite of a single-file HTML/vanilla-JS
 prototype (`../rutina/plan_pablo_v9.html`, outside this repo) into typed React
 components.
 
-**Section navigation**: `App.tsx` holds the active section (`nutricion` |
-`gym` | `info` | `compra`) in `useState` and renders the matching component
-from `src/sections/`. `MainNav.tsx` drives the switch. There is no URL-based
-routing — section state is not deep-linkable. `<main>` is keyed by section so
-each one opens scrolled to the top.
+**Section navigation**: every screen has a hash address (`#/gym/diario`),
+defined in `src/lib/route.ts` (tested). `MainNav` and `Segmented` are plain
+links; `src/hooks/useRoute.ts` listens to `hashchange` and `App.tsx` renders
+the matching component from `src/sections/`, passing the view down. Add new
+screens to `VIEWS`, not to local state. `<main>` is keyed by section so each
+one opens scrolled to the top.
+
+**View transitions**: `useRoute` changes screens inside
+`document.startViewTransition` (instant when unsupported or with reduced
+motion). Named parts, in `src/index.css`: `hero` (the `Panel`, which morphs
+between sections), `page` (`<main>`) and `bottom-bar`. Only one `Panel` may be
+visible per screen — a duplicate name makes the browser skip the transition.
+`Sheet` waits for its exit transition before unmounting, so close it through
+its own `close()` rather than unmounting it when possible.
 
 **Responsive layout**: every section fills the screen exactly instead of
 scrolling. `<main>` only scrolls as a fallback on ~320px screens. Layouts are
 custom variants in `src/index.css` rather than Tailwind's default breakpoints,
 and depend on height as well as width: default is phone, `tab:` portrait
-tablet, `land:` landscape phone, `desk:` desktop; `short:`/`roomy:` refine
-them. Later variants win, so their order in the file matters. The nav sits at
+tablet, `land:` landscape phone, `desk:` desktop; `short:`/`roomy:`/`low:`
+refine them. Later variants win, so their order in the file matters. The nav sits at
 the bottom everywhere but `land:` (on desktop it shares that bar with the brand
 and profile; there is no header or side rail — it wasted space).
 `big-screen-zoom` scales everything up on large monitors. Desktop shows as much
 as possible at once (recipe pane, the three gym days, all supplements); smaller
-layouts open details in a `Sheet`. `useIsDesk` repeats the `desk:` query, keep
-them in step. Give new blocks `min-h-0 flex-1` and let
+layouts open details in a `Sheet`. `src/hooks/useMediaQuery.ts` repeats the
+`tab:` and `desk:` queries, keep them in step. Give new blocks `min-h-0 flex-1` and let
 their rows share the height. Inside cards use container queries (`@container`,
 `@md:`…). Check changes at 320×568, 393×660, 393×852, 768×1024, 852×393,
 1024×768, 1366×650 and 1440×900.
@@ -111,6 +120,15 @@ ever used side by side. Writes go through `persist()`, which swallows
 `localStorage` errors (private browsing, quota) without crashing; the
 in-memory React state still updates either way.
 
+**Example diary**: with no sessions, the diary offers `src/lib/demo.ts` data.
+It lives only in `useSessions` state (`isDemo`), is never persisted or
+exported, and ends on the first real save or import. New exercises need an
+entry in its `LOADS`.
+
+**Shopping persistence**: `src/hooks/useShoppingPlan.ts` keeps shift, days,
+chosen dishes and crossed-off items in `localStorage` (`mi_plan_compra`),
+validated on read. Any change to the plan clears what was crossed off.
+
 **Exercise definitions vs. logged sets**: `src/types/diary.ts` defines the
 fixed exercise list per day (`EXERCISES: Record<DayKey, ExerciseDef[]>`,
 `DayKey` = `PUSH` | `PULL` | `LEGS`) — this is static and intentionally has
@@ -131,6 +149,9 @@ accepting a file, so a malformed/foreign JSON file fails with an alert
 instead of corrupting `localStorage`. This exists because `localStorage` is
 the *only* persistence — there's no backend, so losing it loses the whole
 training history.
+
+**Social preview**: `public/og.png` (1200×630) is a render of the day dial on
+the lime panel, referenced from `index.html` and kept out of the precache.
 
 **PWA**: configured via `vite-plugin-pwa` in `vite.config.ts` (manifest,
 service worker, autoUpdate). Icons live in `public/` (`icon-192.png`,

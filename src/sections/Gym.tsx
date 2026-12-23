@@ -11,8 +11,9 @@ import { Panel } from '../components/Panel';
 import { Segmented } from '../components/Segmented';
 import { SessionLogger } from '../components/SessionLogger';
 import { Sheet } from '../components/Sheet';
-import { useIsDesk } from '../hooks/useIsDesk';
+import { useHasColumns, useIsDesk } from '../hooks/useMediaQuery';
 import { useSessions } from '../hooks/useSessions';
+import { routeHref, type View } from '../lib/route';
 import { SHIFTS } from '../lib/shifts';
 import { stripEmoji } from '../lib/text';
 import { nextTrainingDay } from '../lib/training';
@@ -24,10 +25,7 @@ const DAYS: Record<DayKey, GymDay> = {
   LEGS: data.gym.days.gC,
 };
 
-type View = 'rutina' | 'calendario' | 'diario';
-
-export function Gym() {
-  const [view, setView] = useState<View>('rutina');
+export function Gym({ view }: { view: View<'gym'> }) {
   const diary = useSessions();
   const next = nextTrainingDay(diary.sessions);
 
@@ -35,23 +33,22 @@ export function Gym() {
     <Segmented
       label="Vista de gym"
       value={view}
-      onChange={setView}
       options={[
-        { key: 'rutina', label: 'Rutina' },
-        { key: 'calendario', label: 'Calendario' },
-        { key: 'diario', label: 'Diario' },
+        { key: 'rutina', label: 'Rutina', href: routeHref('gym') },
+        { key: 'calendario', label: 'Calendario', href: routeHref('gym', 'calendario') },
+        { key: 'diario', label: 'Diario', href: routeHref('gym', 'diario') },
       ]}
     />
   );
 
   if (view === 'diario') return <SessionLogger initialDay={next} diary={diary} tabs={tabs} />;
   if (view === 'calendario') return <Calendar tabs={tabs} />;
-  return <Routine next={next} tabs={tabs} onLog={() => setView('diario')} />;
+  return <Routine next={next} tabs={tabs} />;
 }
 
-function Routine({ next, tabs, onLog }: { next: DayKey; tabs: React.ReactNode; onLog: () => void }) {
+function Routine({ next, tabs }: { next: DayKey; tabs: React.ReactNode }) {
   const [picked, setPicked] = useState<DayKey | null>(null);
-  const isDesk = useIsDesk();
+  const hasColumns = useHasColumns();
   const day = DAYS[next];
 
   return (
@@ -59,8 +56,8 @@ function Routine({ next, tabs, onLog }: { next: DayKey; tabs: React.ReactNode; o
       <div className="flex min-h-0 flex-[5] flex-col gap-2.5 desk:gap-4">
         {tabs}
         <Panel className="@container flex min-h-[200px] flex-1 flex-col p-4 desk:p-6">
-          <div className="min-h-0 flex-1 tab:relative land:relative desk:relative">
-            <Barbell className="slide-in absolute top-4 right-[-34px] h-[124px] overflow-hidden tab:-top-[18%] tab:h-[118%] tab:max-h-[340px] tab:overflow-visible land:-top-[18%] land:h-[118%] land:overflow-visible desk:overflow-visible desk:top-0 desk:h-full desk:max-h-none desk:w-[calc(100%+34px)]" />
+          <div className="min-h-0 flex-1 land:relative desk:relative">
+            <Barbell className="slide-in absolute top-4 right-[-34px] h-[124px] overflow-hidden tab:top-5 tab:h-[calc(100%-112px)] tab:max-w-[62%] tab:overflow-visible land:-top-[18%] land:h-[118%] land:overflow-visible desk:overflow-visible desk:top-0 desk:h-full desk:max-h-none desk:w-[calc(100%+34px)]" />
           </div>
           <div className="relative shrink-0 pt-3">
             <p className="text-[15px] font-semibold">Tu próximo entreno</p>
@@ -69,32 +66,31 @@ function Routine({ next, tabs, onLog }: { next: DayKey; tabs: React.ReactNode; o
             <p className="text-[14px]">
               {day.exercises.length} ejercicios · {day.duration}
             </p>
-            <button
-              type="button"
-              onClick={onLog}
+            <a
+              href={routeHref('gym', 'diario')}
               className="mt-3 flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-onpanel px-5 text-[16px] font-bold text-panel transition-transform active:scale-[0.98] desk:mt-5"
             >
               Apuntar sesión
               <Icon name="arrow" className="size-5" />
-            </button>
+            </a>
           </div>
         </Panel>
       </div>
 
-      {isDesk ? (
-        <div className="grid min-h-0 grid-cols-3 gap-3">
+      {hasColumns ? (
+        <div className="grid min-h-0 flex-[6] grid-cols-3 gap-2.5 desk:gap-3">
           {(Object.keys(DAYS) as DayKey[]).map((key) => (
             <DayColumn key={key} day={DAYS[key]} isNext={key === next} onOpen={() => setPicked(key)} />
           ))}
         </div>
       ) : (
-        <div className="grid min-h-0 min-w-0 flex-[4] gap-2 tab:grid-cols-3">
+        <div className="grid min-h-0 min-w-0 flex-[4] gap-2">
           {(Object.keys(DAYS) as DayKey[]).map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setPicked(key)}
-                className="flex min-h-[60px] items-center gap-3 rounded-card bg-surface px-4 py-2.5 text-left transition-colors hover:bg-surface2 tab:items-start"
+                className="flex min-h-[60px] items-center gap-3 rounded-card bg-surface px-4 py-2.5 text-left transition-colors hover:bg-surface2"
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
@@ -105,12 +101,6 @@ function Routine({ next, tabs, onLog }: { next: DayKey; tabs: React.ReactNode; o
                   </span>
                   <span className="mt-1 block text-[14px] leading-tight text-sub">
                     {DAYS[key].title}
-                  </span>
-                  {/* Tablets have room to preview the day. */}
-                  <span className="mt-3 hidden flex-col gap-1.5 text-[14px] leading-tight tab:flex">
-                    {DAYS[key].exercises.map((ex) => (
-                      <span key={ex.name}>{ex.name}</span>
-                    ))}
                   </span>
                 </span>
                 <Icon name="chevron" className="size-5 -rotate-90 text-sub" />

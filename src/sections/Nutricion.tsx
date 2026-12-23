@@ -9,7 +9,7 @@ import { MealDetail } from '../components/MealDetail';
 import { Panel } from '../components/Panel';
 import { Sheet } from '../components/Sheet';
 import { ShiftTabs } from '../components/ShiftTabs';
-import { useIsDesk } from '../hooks/useIsDesk';
+import { useIsDesk } from '../hooks/useMediaQuery';
 import { useNow } from '../hooks/useNow';
 import { useShift } from '../hooks/useShift';
 import { mealStates, minutesOfDay, parseTime, splitMealTime } from '../lib/clock';
@@ -157,6 +157,9 @@ export function Nutricion() {
         <Sheet title={shiftName} onClose={() => setSelection(null)}>
           <p className="text-[15px] font-semibold text-accent">{shiftDetails.join(' · ')}</p>
           <p className="mt-2 text-[16px] leading-relaxed text-sub">{alertText}</p>
+          <p className="mt-4 text-[14px] text-sub">
+            {data.header.sub} · {data.header.badge}
+          </p>
           {freeBlocks.map((block, i) => (
             <section key={i} className="mt-6">
               <h3 className="text-[18px] font-bold">{block.title}</h3>

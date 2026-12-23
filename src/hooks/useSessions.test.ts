@@ -33,6 +33,19 @@ describe('useSessions', () => {
     expect(result.current.sessions[0].date).toBe('2026-06-21T10:00:00.000Z');
   });
 
+  it('never writes the example data, and saving something real ends it', () => {
+    const { result } = renderHook(() => useSessions());
+    act(() => result.current.startDemo());
+    expect(result.current.isDemo).toBe(true);
+    expect(result.current.sessions.length).toBeGreaterThan(1);
+    expect(localStorage.getItem('pablo_sessions')).toBeNull();
+
+    act(() => result.current.saveSession(session()));
+    expect(result.current.isDemo).toBe(false);
+    expect(result.current.sessions).toHaveLength(1);
+    expect(JSON.parse(localStorage.getItem('pablo_sessions')!)).toHaveLength(1);
+  });
+
   it('deletes a session by index', () => {
     const { result } = renderHook(() => useSessions());
     act(() => result.current.saveSession(session()));

@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { demoSessions } from '../lib/demo';
 import type { DayKey, ExerciseDef, Session } from '../types/diary';
 
 // Unversioned key kept for compatibility with the original plan_pablo_v9.html app.
@@ -33,9 +34,16 @@ function isSession(value: unknown): value is Session {
 }
 
 export function useSessions() {
-  const [sessions, setSessions] = useState<Session[]>(readSessions);
+  const [saved, setSessions] = useState<Session[]>(readSessions);
+  // Example data to look around with. It lives only here: anything real ends it.
+  const [demo, setDemo] = useState<Session[] | null>(null);
+  const sessions = demo ?? saved;
+
+  const startDemo = useCallback(() => setDemo(demoSessions(new Date())), []);
+  const endDemo = useCallback(() => setDemo(null), []);
 
   const saveSession = useCallback((session: Session) => {
+    setDemo(null);
     setSessions((prev) => {
       const next = [session, ...prev];
       persist(next);
@@ -44,6 +52,7 @@ export function useSessions() {
   }, []);
 
   const importSessions = useCallback((imported: Session[]) => {
+    setDemo(null);
     setSessions((prev) => {
       const byKey = new Map(prev.map((s) => [`${s.day}__${s.date}`, s]));
       for (const s of imported) byKey.set(`${s.day}__${s.date}`, s);
@@ -83,7 +92,17 @@ export function useSessions() {
     [sessions],
   );
 
-  return { sessions, saveSession, deleteSession, importSessions, getLastExerciseLog, getPrevSessionFor };
+  return {
+    sessions,
+    isDemo: demo !== null,
+    startDemo,
+    endDemo,
+    saveSession,
+    deleteSession,
+    importSessions,
+    getLastExerciseLog,
+    getPrevSessionFor,
+  };
 }
 
 /** Throws if `text` isn't a valid sessions export, so callers can show an error. */

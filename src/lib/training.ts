@@ -9,12 +9,17 @@ export function nextTrainingDay(sessions: Session[]): DayKey {
   return ROTATION[(ROTATION.indexOf(sessions[0].day) + 1) % ROTATION.length];
 }
 
+export type LoadPoint = { date: string; kg: number };
+
 /** Top weight of an exercise in its last `limit` sessions, oldest first. */
-export function topWeights(sessions: Session[], exId: string, limit = 8): number[] {
+export function exerciseHistory(sessions: Session[], exId: string, limit = 8): LoadPoint[] {
   return sessions
-    .flatMap((s) => s.exercises.filter((e) => e.id === exId && e.series.length > 0))
+    .flatMap((s) =>
+      s.exercises
+        .filter((e) => e.id === exId && e.series.length > 0)
+        .map((e) => ({ date: s.date, kg: maxKg(e.series) })),
+    )
     .slice(0, limit)
-    .map((e) => maxKg(e.series))
     .reverse();
 }
 
