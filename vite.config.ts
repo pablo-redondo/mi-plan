@@ -30,6 +30,8 @@ export default defineConfig({
       workbox: {
         // App shell + plan data + the self-hosted font, so the app looks the same offline.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Only social networks ask for it.
+        globIgnores: ['og.png'],
       },
     }),
   ],

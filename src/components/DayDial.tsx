@@ -118,7 +118,7 @@ export function DayDial({
           })}
 
           <div className="pointer-events-none absolute inset-0 m-auto flex h-fit w-[42%] flex-col items-center text-center leading-tight">
-            <span className="text-[max(12px,3.6cqw)] font-medium @max-[230px]:hidden">Próxima comida</span>
+            <span className="text-[max(12px,3.6cqw)] font-medium @max-[270px]:hidden">Próxima comida</span>
             <span className="num my-[1cqw] text-[15.5cqw] leading-[0.95]">{splitMealTime(nextMeal.time).hour}</span>
             <span className="text-[max(13px,4.1cqw)] font-bold text-balance">{nextMeal.name}</span>
             <span className="mt-[1cqw] text-[max(12px,3.6cqw)] @max-[230px]:hidden">

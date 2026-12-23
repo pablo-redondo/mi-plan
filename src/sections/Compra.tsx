@@ -6,24 +6,19 @@ import { Icon } from '../components/Icon';
 import { Panel } from '../components/Panel';
 import { Sheet } from '../components/Sheet';
 import { ShiftTabs } from '../components/ShiftTabs';
-import { useIsDesk } from '../hooks/useIsDesk';
+import { useIsDesk } from '../hooks/useMediaQuery';
 import { useShift } from '../hooks/useShift';
+import { useShoppingPlan, type ShoppingPlan } from '../hooks/useShoppingPlan';
 import { aggregateIngredients, formatQty, packageFor } from '../lib/shoppingList';
 
 const data = plan as unknown as PlanData;
 
-// variantChoice[mealId] = index of the chosen variant (0/1/2); missing = not decided yet
-type VariantChoice = Record<string, number | undefined>;
-
 export function Compra() {
   // Starts on the current shift, but next week's shopping may be for another one.
   const [currentShift] = useShift();
-  const [shift, setShift] = useState<ShiftKey>(currentShift);
-  const [days, setDays] = useState(7);
-  const [choice, setChoice] = useState<VariantChoice>({});
+  const [{ shift, days, choice, inBasket }, updatePlan] = useShoppingPlan(currentShift);
   const [showList, setShowList] = useState(false);
   const [picking, setPicking] = useState<number | null>(null);
-  const [inBasket, setInBasket] = useState<Record<string, boolean>>({});
   const isDesk = useIsDesk();
 
   const { meals } = data.shifts[shift];
@@ -39,25 +34,27 @@ export function Compra() {
   }, [meals, choice, days]);
 
   /** Any change to the plan makes the list, and what was ticked on it, out of date. */
-  function invalidateList() {
+  function changePlan(patch: Partial<ShoppingPlan>) {
     setShowList(false);
-    setInBasket({});
+    updatePlan({ ...patch, inBasket: {} });
   }
 
   function selectShift(key: ShiftKey) {
-    setShift(key);
-    setChoice({});
-    invalidateList();
+    changePlan({ shift: key, choice: {} });
   }
 
   function changeDays(next: number) {
-    setDays(Math.min(7, Math.max(1, next)));
-    invalidateList();
+    changePlan({ days: Math.min(7, Math.max(1, next)) });
   }
 
   function pickVariant(mealId: string, idx: number) {
-    setChoice((prev) => ({ ...prev, [mealId]: idx }));
-    invalidateList();
+    changePlan({ choice: { ...choice, [mealId]: idx } });
+  }
+
+  /** Decides for you, keeping whatever was already chosen. */
+  function fillMissing() {
+    const random = meals.map((m) => [m.id, choice[m.id] ?? Math.floor(Math.random() * m.variants.length)]);
+    changePlan({ choice: Object.fromEntries(random) });
   }
 
   /** In the sheet, choosing a dish moves on to the next meal still undecided. */
@@ -72,7 +69,7 @@ export function Compra() {
       aggregated={aggregated}
       days={days}
       inBasket={inBasket}
-      onToggle={(key) => setInBasket((prev) => ({ ...prev, [key]: !prev[key] }))}
+      onToggle={(key) => updatePlan({ inBasket: { ...inBasket, [key]: !inBasket[key] } })}
     />
   );
   const listOnDesk = isDesk && showList;
@@ -81,7 +78,7 @@ export function Compra() {
     <div className="flex h-full flex-col gap-2.5 land:grid land:grid-cols-2 land:gap-3 desk:grid desk:grid-cols-[clamp(320px,72dvh,38%)_minmax(0,1fr)] desk:gap-4">
       <Panel className="@container flex min-h-[236px] short:min-h-[208px] shrink-0 flex-col p-2.5 tab:flex-1 desk:p-3">
         <div className="relative min-h-[72px] flex-1 desk:flex desk:min-h-0 desk:flex-col">
-          <h1 className="display relative max-w-[8ch] px-2 pt-2 text-[24px] short:max-w-[10ch] short:text-[20px] @sm:text-[26px] desk:max-w-none desk:shrink-0 desk:text-[clamp(28px,11cqw,60px)]">
+          <h1 className="display relative max-w-[12ch] px-2 pt-2 text-[24px] short:text-[20px] @sm:text-[26px] desk:max-w-none desk:shrink-0 desk:text-[clamp(28px,11cqw,60px)]">
             La compra de la semana
           </h1>
           <GroceryBag className="absolute right-0 bottom-0 h-full max-h-[340px] max-w-[52%] desk:static desk:mx-auto desk:mt-4 desk:h-auto desk:max-h-none desk:min-h-0 desk:w-full desk:max-w-[92%] desk:flex-1" />
@@ -121,14 +118,16 @@ export function Compra() {
 
         <button
           type="button"
-          disabled={missing > 0}
-          onClick={() => setShowList(!listOnDesk)}
-          className={`flex min-h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-full px-5 text-[16px] font-bold transition-[transform,background-color,color] active:scale-[0.98] disabled:bg-surface2 disabled:text-sub ${
-            listOnDesk ? 'bg-surface2 text-text hover:bg-surface3' : 'bg-accent text-ink'
+          onClick={missing > 0 ? fillMissing : () => setShowList(!listOnDesk)}
+          className={`flex min-h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-full px-5 text-[16px] font-bold transition-[transform,background-color,color] active:scale-[0.98] ${
+            listOnDesk || missing > 0 ? 'bg-surface2 text-text hover:bg-surface3' : 'bg-accent text-ink'
           }`}
         >
           {missing > 0 ? (
-            `Te ${missing === 1 ? 'falta 1 comida' : `faltan ${missing} comidas`} por elegir`
+            <>
+              <Icon name="spark" className="size-5 text-accent" />
+              {missing === 1 ? 'Elegir por mí la que falta' : `Elegir por mí las ${missing} que faltan`}
+            </>
           ) : listOnDesk ? (
             'Cambiar platos'
           ) : (
