@@ -8,10 +8,14 @@ de trabajo rotativos (tarde / mañana / noche / libre).
 **Demo:** [mi-plan.pablo-redondo.dev](https://mi-plan.pablo-redondo.dev)
 
 <p align="center">
-  <img src="docs/screenshots/nutricion.png" width="220" alt="Sección Nutrición: macros del día y comidas según el turno" />
-  <img src="docs/screenshots/gym.png" width="220" alt="Sección Gym: rutina Push/Pull/Legs y progresión por fases" />
+  <img src="docs/screenshots/nutricion.png" width="220" alt="Sección Nutrición: reloj de 24 h con las comidas, el gym y el trabajo según el turno" />
+  <img src="docs/screenshots/gym.png" width="220" alt="Sección Gym: próximo entreno y rutina Push/Pull/Legs" />
   <img src="docs/screenshots/compra-lista.png" width="220" alt="Lista de la compra convertida a envases reales" />
   <img src="docs/screenshots/info.png" width="220" alt="Suplementos y reglas del plan" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/escritorio-noche.png" width="880" alt="Versión de escritorio en modo noche, con el turno nocturno" />
 </p>
 
 ## El problema
@@ -33,13 +37,15 @@ reglas de negocio son reales y específicas, no genéricas.
 
 - **Nutrición**: eliges el turno de la semana y la app filtra qué comidas
   aplican y a qué hora, con macros objetivo y opciones de menú intercambiables
-  por comida.
+  por comida. Un reloj de 24 h marca la próxima comida, el gym y el trabajo.
 - **Gym**: rutina Push/Pull/Legs con progresión por fases, más un **diario de
   entrenos** que registra series/reps/peso por sesión y calcula deltas de
-  carga respecto a la sesión anterior del mismo día.
+  carga respecto a la sesión anterior del mismo día. Propone qué día toca según
+  la última sesión y dibuja la evolución de cada ejercicio.
 - **Compra**: agrega los ingredientes de las comidas elegidas para toda la
   semana en una lista de la compra — convertida a **envases reales que se
-  compran en el súper** (ver más abajo), no a gramos sueltos.
+  compran en el súper** (ver más abajo), no a gramos sueltos. Los productos se
+  van tachando sobre la propia lista.
 - **Suplementos y reglas**: pauta de suplementación y reglas del plan.
 - Instalable como **PWA** en el móvil, funciona offline, y el diario tiene
   **backup manual** (exportar/importar JSON) porque toda la persistencia es
@@ -71,18 +77,30 @@ eso, se implementó exportación/importación a JSON con validación de forma
 (`parseSessionsExport`) — un archivo malformado falla con un aviso en vez de
 corromper el historial.
 
-**Tailwind v4 CSS-first, sin `tailwind.config.js`.** Theming vía `@theme` en
-`src/index.css`. Paleta de color deliberadamente restringida: el lime de
-acento es el único color usado para estado interactivo; todo lo demás
-(turnos, tipos de comida, PUSH/PULL/LEGS) se diferencia por tipografía e
-iconos, no por un color de fondo distinto por categoría — corrección
-consciente tras una primera pasada que aplicaba el "arcoíris" de categorías
-del HTML original y quedaba recargada.
+**Un reloj de 24 h en vez de una lista de horas.** El eje real del plan es el
+turno, así que la pantalla de inicio lo dibuja: comidas, trabajo y gym sobre
+una esfera de 24 h, con la hora actual y cuánto falta para la próxima comida.
+El "día" empieza en la primera comida, no a medianoche — en turno de noche, el
+tupper de las 00:30 va *después* de la comida principal de las 20:00. Esa lógica
+vive en `src/lib/clock.ts`, con tests.
+
+**Un solo color, y se apaga de noche.** El lima es el único color de marca;
+turnos, macros o PUSH/PULL/LEGS se distinguen por icono, tipografía o posición,
+no por un color cada uno — corrección consciente tras una primera pasada que
+aplicaba el "arcoíris" de categorías del HTML original y quedaba recargada. Los
+paneles grandes se invierten a fondo oscuro de 22:00 a 07:00: el turno de noche
+tiene comidas a las 00:30 y a las 03:30, y un panel lima a esas horas deslumbra.
+
+**Tres layouts, no uno estirado.** Barra inferior y una columna en móvil, panel
+fijo junto al contenido en tablet, y navegación lateral en escritorio y móvil
+apaisado. Todo CSS-first en `src/index.css` (Tailwind v4, sin
+`tailwind.config.js`).
 
 ## Stack
 
 - Vite + React 19 + TypeScript
 - Tailwind CSS v4 (`@tailwindcss/vite`, CSS-first, sin config de PostCSS)
+- Archivo variable autoalojada (`@fontsource-variable/archivo`), también offline
 - `localStorage` para el diario de sesiones, con export/import a JSON
 - PWA instalable (manifest + service worker vía `vite-plugin-pwa`)
 - Vitest + Testing Library para la lógica de `src/lib` y `src/hooks`
@@ -100,8 +118,9 @@ pnpm test      # vitest
 pnpm preview   # sirve el build de producción
 ```
 
-Más detalle de arquitectura (persistencia, modelo de datos, decisiones de
-theming) en [`CLAUDE.md`](./CLAUDE.md).
+Más detalle en [`docs/diseno.md`](./docs/diseno.md) (sistema de diseño y
+layouts) y [`CLAUDE.md`](./CLAUDE.md) (arquitectura, persistencia y modelo de
+datos).
 
 ## Qué aprendí construyéndola
 

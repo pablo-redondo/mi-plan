@@ -1,35 +1,104 @@
 @import "tailwindcss";
 
+/* One variable font for everything. Its width axis (62–125%) does the work a
+   second and third family would: expanded for titles, condensed for figures.
+   Self-hosted (latin subset only) so the PWA keeps its look offline. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2");
+}
+
 @theme {
-  --color-bg: #0f0f0f;
-  --color-surface: #1a1a1a;
-  --color-surface2: #242424;
-  --color-surface3: #2e2e2e;
-  --color-text: #f0f0ec;
-  --color-sub: #888888;
-  --color-sub2: #555555;
-  --color-border: #2a2a2a;
+  --color-bg: #0d0f0b;
+  --color-surface: #171a13;
+  --color-surface2: #21251b;
+  --color-surface3: #2e3327;
+  --color-text: #f4f6ec;
+  --color-sub: #a9b09c;
+  --color-sub2: #7e8672;
+  --color-border: #2b3024;
 
   --color-accent: #e8ff47;
   --color-accent-dim: rgba(232, 255, 71, 0.12);
   --color-accent-dim2: rgba(232, 255, 71, 0.06);
+  --color-ink: #12150c;
+  --color-paper: #f3f2e7;
 
   --color-blue: #4da6ff;
   --color-blue-bg: rgba(77, 166, 255, 0.1);
   --color-green: #3ecf8e;
-  --color-green-bg: rgba(62, 207, 142, 0.1);
+  --color-green-bg: rgba(62, 207, 142, 0.14);
   --color-amber: #f5a623;
   --color-amber-bg: rgba(245, 166, 35, 0.1);
   --color-purple: #a78bfa;
   --color-purple-bg: rgba(167, 139, 250, 0.1);
   --color-red: #f87171;
-  --color-red-bg: rgba(248, 113, 113, 0.1);
+  --color-red-bg: rgba(248, 113, 113, 0.14);
   --color-pink: #f472b6;
   --color-pink-bg: rgba(244, 114, 182, 0.1);
 
-  --font-sans: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: "Archivo Black", "Work Sans", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-card: 22px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The big hero panels: lime by day, dark with lime ink at night (22–07h), so
+   the app doesn't flash-bang anyone checking it mid night-shift. `data-night`
+   is set on the shell in App.tsx. */
+@theme inline {
+  --color-panel: var(--panel-bg);
+  --color-onpanel: var(--panel-ink);
+}
+
+/*
+ * Three layouts:
+ *  - default: phone, one column, floating bottom nav
+ *  - split:   hero panel beside the content (tablets, landscape phones, desktop)
+ *  - rail:    side navigation instead of header + bottom nav (desktop, and
+ *             landscape phones, where vertical space is what's scarce)
+ */
+@custom-variant split {
+  @media (min-width: 700px) {
+    @slot;
+  }
+}
+@custom-variant rail {
+  @media (min-width: 1080px), (min-width: 700px) and (max-height: 500px) {
+    @slot;
+  }
+}
+/* Rail with room for labels beside the icons. */
+@custom-variant wide {
+  @media (min-width: 1080px) and (min-height: 501px) {
+    @slot;
+  }
+}
+/* A sticky hero only makes sense when it fits in the viewport. */
+@custom-variant tall {
+  @media (min-width: 700px) and (min-height: 700px) {
+    @slot;
+  }
+}
+
+/* Expanded black: titles and section headings. */
+@utility display {
+  font-weight: 850;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+/* Condensed bold: every figure (kg, reps, kcal, hours). */
+@utility num {
+  font-weight: 750;
+  font-stretch: 84%;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
 }
 
 /*
@@ -62,15 +131,25 @@
   --pink-bg: var(--color-pink-bg);
 }
 
+[data-night] {
+  --panel-bg: var(--color-accent);
+  --panel-ink: var(--color-ink);
+}
+[data-night="true"] {
+  --panel-bg: #1e2415;
+  --panel-ink: var(--color-accent);
+}
+
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
 html {
   height: 100%;
+  color-scheme: dark;
   /* Stop iOS Safari's elastic rubber-band overscroll — pulling past the top
-     or bottom of the page revealed content behind the sticky header / fixed
-     bottom nav during the bounce. */
+     or bottom of the page revealed content behind the header / bottom nav
+     during the bounce. */
   overscroll-behavior-y: none;
 }
 
@@ -83,44 +162,123 @@ body {
   overscroll-behavior-y: none;
 }
 
-/* Grain overlay — flat dark surfaces get atmosphere instead of looking like
-   a default Tailwind dark theme. Fixed so it doesn't scroll with content. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* In the base layer so utilities can still override them. */
+@layer base {
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .bg-panel :focus-visible {
+    outline-color: var(--panel-ink);
+  }
+}
+
+/* Number inputs are typed into, not nudged: the spinners only steal width. */
+input[type="number"] {
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.scroller {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface3) transparent;
+}
+
+/* Copy that comes as HTML from plan.json. */
+.rich strong {
+  color: var(--color-text);
+  font-weight: 650;
+}
+
+/* Expand/collapse without measuring heights in JS. */
+.collapse-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.collapse-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.collapse-grid > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Torn-off bottom edge of the shopping receipt. */
+.receipt {
+  padding-bottom: 26px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .collapse-grid {
+    transition: grid-template-rows 0.35s var(--ease-out-expo);
+  }
+
   @keyframes rise-in {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(14px);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: 0.3;
+    }
+  }
+  @keyframes draw-arc {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes pulse-ring {
+    from {
+      opacity: 0.55;
+      transform: scale(1);
     }
     to {
-      opacity: 1;
-      transform: translateY(0);
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(60px);
     }
   }
 
   .stagger-in > * {
-    animation: rise-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: rise-in 0.5s var(--ease-out-expo) backwards;
   }
+  .stagger-in > *:nth-child(2) { animation-delay: 50ms; }
+  .stagger-in > *:nth-child(3) { animation-delay: 100ms; }
+  .stagger-in > *:nth-child(4) { animation-delay: 150ms; }
+  .stagger-in > *:nth-child(5) { animation-delay: 200ms; }
+  .stagger-in > *:nth-child(n + 6) { animation-delay: 250ms; }
 
-  .stagger-in > *:nth-child(1) { animation-delay: 0ms; }
-  .stagger-in > *:nth-child(2) { animation-delay: 40ms; }
-  .stagger-in > *:nth-child(3) { animation-delay: 80ms; }
-  .stagger-in > *:nth-child(4) { animation-delay: 120ms; }
-  .stagger-in > *:nth-child(5) { animation-delay: 160ms; }
-  .stagger-in > *:nth-child(6) { animation-delay: 200ms; }
-  .stagger-in > *:nth-child(n + 7) { animation-delay: 240ms; }
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+  .pop-in {
+    animation: pop-in 0.5s var(--ease-out-expo) backwards;
+  }
+  .draw-arc {
+    stroke-dasharray: 1;
+    animation: draw-arc 0.9s var(--ease-out-expo) backwards;
+  }
+  .pulse-ring {
+    animation: pulse-ring 2s ease-out infinite;
+  }
+  .slide-in {
+    animation: slide-in 0.7s var(--ease-out-expo) backwards;
+  }
 }

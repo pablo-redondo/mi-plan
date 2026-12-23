@@ -26,9 +26,19 @@ prototype (`../rutina/plan_pablo_v9.html`, outside this repo) into typed React
 components.
 
 **Section navigation**: `App.tsx` holds the active section (`nutricion` |
-`gym` | `suplementos` | `reglas`) in `useState` and renders the matching
-component from `src/sections/`. `BottomNav.tsx` drives the switch. There is no
-URL-based routing — section state is not deep-linkable.
+`gym` | `info` | `compra`) in `useState` and renders the matching component
+from `src/sections/`. `MainNav.tsx` drives the switch. There is no URL-based
+routing — section state is not deep-linkable. `<main>` is keyed by section so
+each one opens scrolled to the top.
+
+**Responsive layout**: three layouts, defined as custom variants in
+`src/index.css` rather than Tailwind's default breakpoints. Default is phone
+(one column, floating bottom nav); `split:` (≥700px) puts the hero panel
+beside the content via `SplitLayout`; `rail:` (≥1080px, or landscape phones)
+swaps header + bottom nav for a side rail, and `wide:` is the rail with room
+for labels. `tall:` gates the sticky hero. Inside cards use container queries
+(`@container`, `@lg:`…), since a card's width depends on the layout, not the
+viewport. Check changes at 320, 393, 768, 852×393 and 1440.
 
 **Plan content is static data, not hardcoded JSX**: all nutrition/gym/rules
 copy lives in `src/data/plan.json`, typed by `src/types/plan.ts`. Section
@@ -47,22 +57,45 @@ them back up without re-reading why they were dropped.
 
 **Theming**: Tailwind v4, configured CSS-first in `src/index.css` via
 `@theme` (no `tailwind.config.js`, no PostCSS config — `@tailwindcss/vite` in
-`vite.config.ts` handles everything). Three font families: `font-display`
-(Archivo Black, headers/section labels), `font-mono` (JetBrains Mono — every
-number: macros, kg, reps, kcal, badges, all with `tabular-nums`), `font-sans`
-(Work Sans, body copy). Loaded via Google Fonts `<link>` in `index.html`.
+`vite.config.ts` handles everything). A single variable font, Archivo,
+self-hosted from `@fontsource-variable/archivo` (latin subset only, precached
+by the service worker so it works offline). Its width axis replaces separate
+families through two utilities: `display` (expanded black — titles) and `num`
+(condensed bold with `tabular-nums` — every number: macros, kg, reps, hours).
+
+The design system is written up for humans in `docs/diseno.md` — keep it in
+step when a token, layout or panel rule changes.
 
 **Color palette is intentionally restrained**: `--color-accent` (lime) is the
-only color used for interactive/active/emphasis state. `green`/`red` are used
-*only* for real semantic meaning — PR/progress up vs down, delete actions,
-copy-success feedback — never as decorative category coding. Everything else
-(meal-time-of-day, shift type, PUSH/PULL/LEGS, supplement icons, free-day
-blocks) renders in neutral `surface`/`border`/`sub` tones, differentiated by
-text/icon/typography, not by a different background color per category. This
-was a deliberate fix after an earlier pass over-applied the original HTML's
-per-category rainbow (blue/green/amber/purple/pink) everywhere, which read as
-busy/unprofessional — if you're tempted to give a new category its own color,
-don't; use mono type, an icon, or an accent-only treatment instead.
+only brand color. It carries interactive/active state *and* the big hero
+`Panel` that opens each section. `green`/`red` are used *only* for real
+semantic meaning — progress up vs down, do/don't rules, delete actions,
+copy-success — never as decorative category coding. Shifts, PUSH/PULL/LEGS,
+macros and supplements are told apart by icon, type, position or lightness,
+not by a hue per category. This was a deliberate fix after an earlier pass
+over-applied the original HTML's per-category rainbow
+(blue/green/amber/purple/pink) everywhere, which read as busy/unprofessional —
+if you're tempted to give a new category its own color, don't.
+
+**Hero panels and night mode**: everything inside a `Panel` is drawn with two
+inks, `panel` (ground) and `onpanel` (ink) — SVG art included. From 22:00 to
+07:00 `App.tsx` sets `data-night="true"` and the pair flips from black-on-lime
+to lime-on-dark, so the app isn't blinding during night shifts. Never hardcode
+lime or black inside a panel.
+
+**Day dial**: `DayDial.tsx` draws the selected shift on a 24h face (meals,
+work, gym, current time, next meal). Meal hours are parsed from each meal's
+`time` string; work and gym hours come from `shifts.*.clock` in `plan.json`.
+All the maths is in `src/lib/clock.ts` (tested), including that the "day"
+starts at the first meal rather than midnight. If a schedule changes, update
+`clock` together with the copy that mentions it. The chosen shift is
+remembered in `localStorage` (`mi_plan_shift`).
+
+**Icons**: `Icon.tsx` is the only icon set. The UI doesn't show emoji;
+`plan.json` still contains them, and `PlanIcon.tsx` maps each one to an icon
+(an unmapped emoji renders as-is, so add new ones there). The Broski message
+is the exception — it's plain text for pasting elsewhere. Illustrations live
+in `src/components/art/`.
 
 **Diary persistence**: `src/hooks/useSessions.ts` reads/writes workout
 sessions to `localStorage` under the key `pablo_sessions` — kept unversioned
