@@ -35,11 +35,14 @@ each one opens scrolled to the top.
 scrolling. `<main>` only scrolls as a fallback on ~320px screens. Layouts are
 custom variants in `src/index.css` rather than Tailwind's default breakpoints,
 and depend on height as well as width: default is phone, `tab:` portrait
-tablet, `land:` landscape phone, `desk:` desktop; `rail:` = land + desk (side
-nav), and `short:`/`wide:`/`roomy:` refine them. Later variants win, so their
-order in the file matters. Details (recipes, a day's exercises) open in a pane
-beside the list on `desk:` and in a `Sheet` elsewhere; `useIsDesk` repeats the
-`desk:` query, keep them in step. Give new blocks `min-h-0 flex-1` and let
+tablet, `land:` landscape phone, `desk:` desktop; `short:`/`roomy:` refine
+them. Later variants win, so their order in the file matters. The nav sits at
+the bottom everywhere but `land:` (on desktop it shares that bar with the brand
+and profile; there is no header or side rail — it wasted space).
+`big-screen-zoom` scales everything up on large monitors. Desktop shows as much
+as possible at once (recipe pane, the three gym days, all supplements); smaller
+layouts open details in a `Sheet`. `useIsDesk` repeats the `desk:` query, keep
+them in step. Give new blocks `min-h-0 flex-1` and let
 their rows share the height. Inside cards use container queries (`@container`,
 `@md:`…). Check changes at 320×568, 393×660, 393×852, 768×1024, 852×393,
 1024×768, 1366×650 and 1440×900.

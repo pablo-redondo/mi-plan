@@ -1,3 +1,4 @@
+import { splitReps } from '../lib/training';
 import type { Exercise, GymDay } from '../types/plan';
 
 /** A day's exercises as rows that share out the height available. */
@@ -37,8 +38,7 @@ function Rest({ label, value, filled = false }: { label: string; value: string; 
 }
 
 function ExerciseRow({ ex }: { ex: Exercise }) {
-  // "5–7 reps" → big "5–7", small "reps". "40–60s" → "40–60" / "s".
-  const [, amount = ex.reps, unit = ''] = ex.reps.match(/^([\d–-]+)\s*(.*)$/) ?? [];
+  const { amount, unit } = splitReps(ex.reps);
 
   return (
     <li className="flex flex-1 items-center gap-4 border-b border-surface3 py-2 last:border-b-0">
@@ -59,7 +59,7 @@ function ExerciseRow({ ex }: { ex: Exercise }) {
           <span className="px-1 text-sub2">×</span>
           {amount}
         </div>
-        <div className="text-[13px] leading-tight text-sub">{unit === 's' ? 'segundos' : unit}</div>
+        <div className="text-[13px] leading-tight text-sub">{unit}</div>
       </div>
     </li>
   );
