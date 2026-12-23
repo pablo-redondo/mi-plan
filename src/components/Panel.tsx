@@ -10,13 +10,3 @@ export function Panel({ children, className = '' }: { children: ReactNode; class
     </div>
   );
 }
-
-/** Hero panel beside the content from tablet up; stacked on phones. */
-export function SplitLayout({ aside, children }: { aside: ReactNode; children: ReactNode }) {
-  return (
-    <div className="split:grid split:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] split:items-start split:gap-6 wide:grid-cols-[min(430px,44%)_minmax(0,1fr)] wide:gap-8">
-      <div className="mb-6 tall:sticky tall:top-1 tall:wide:top-8 split:mb-0">{aside}</div>
-      <div className="min-w-0">{children}</div>
-    </div>
-  );
-}

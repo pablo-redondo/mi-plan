@@ -3,39 +3,37 @@ import type { Macro } from '../types/plan';
 const KCAL_PER_GRAM = [4, 4, 9]; // protein, carbs, fat
 const FILLS = ['bg-accent', 'bg-text', 'bg-sub2'];
 
-/** Daily target: calories as the headline, then what the three macros weigh in energy. */
+/** Daily target in one strip: calories, what each macro weighs in energy, and the grams. */
 export function MacroSummary({ macros }: { macros: Macro[] }) {
   const [kcal, ...grams] = macros;
   return (
-    <div className="mb-3 rounded-card bg-surface p-5">
-      <div className="flex flex-wrap items-baseline gap-x-2.5">
-        <span className="display text-[52px] tabular-nums">{kcal.val}</span>
-        <span className="text-[16px] font-medium text-sub">{kcal.unit}</span>
+    <section aria-label="Objetivo del día" className="shrink-0 rounded-card bg-surface px-4 py-3 short:py-2">
+      <div className="flex items-end justify-between gap-4">
+        <div className="shrink-0">
+          <div className="display text-[24px] tabular-nums min-[360px]:text-[28px] short:text-[22px] roomy:text-[34px]">{kcal.val}</div>
+          <div className="mt-0.5 text-[13px] text-sub">{kcal.unit}</div>
+        </div>
+        <dl className="flex gap-3 min-[360px]:gap-4 roomy:gap-5">
+          {grams.map((m, i) => (
+            <div key={m.label} title={m.unit}>
+              <dd className="num text-[18px] min-[360px]:text-[20px] roomy:text-[24px] leading-tight">{m.val}</dd>
+              <dt className="flex items-center gap-1 text-[13px] text-sub">
+                <span aria-hidden="true" className={`size-2 rounded-[2px] ${FILLS[i]}`} />
+                {m.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
       </div>
-
-      <div className="mt-4 flex h-3.5 gap-[3px]" aria-hidden="true">
+      <div className="mt-2.5 flex h-2 short:hidden gap-[3px]" aria-hidden="true">
         {grams.map((m, i) => (
           <div
             key={m.label}
-            title={`${m.label}: ${m.val}`}
             className={`first:rounded-l-full last:rounded-r-full ${FILLS[i]}`}
             style={{ flexGrow: parseInt(m.val, 10) * KCAL_PER_GRAM[i], flexBasis: 0 }}
           />
         ))}
       </div>
-
-      <dl className="mt-4 grid grid-cols-3 gap-3">
-        {grams.map((m, i) => (
-          <div key={m.label}>
-            <dt className="flex items-center gap-1.5 text-[14px] text-sub">
-              <span aria-hidden="true" className={`size-2.5 rounded-[3px] ${FILLS[i]}`} />
-              {m.label}
-            </dt>
-            <dd className="num mt-0.5 text-[28px] leading-tight">{m.val}</dd>
-            <dd className="text-[13px] leading-snug text-sub">{m.unit}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    </section>
   );
 }

@@ -91,10 +91,10 @@ aplicaba el "arcoíris" de categorías del HTML original y quedaba recargada. Lo
 paneles grandes se invierten a fondo oscuro de 22:00 a 07:00: el turno de noche
 tiene comidas a las 00:30 y a las 03:30, y un panel lima a esas horas deslumbra.
 
-**Tres layouts, no uno estirado.** Barra inferior y una columna en móvil, panel
-fijo junto al contenido en tablet, y navegación lateral en escritorio y móvil
-apaisado. Todo CSS-first en `src/index.css` (Tailwind v4, sin
-`tailwind.config.js`).
+**Cada sección cabe en la pantalla.** Nada de páginas largas: los bloques se
+reparten el alto disponible y el detalle se abre al lado en ordenador o en una
+hoja en el móvil. El diseño cambia según el ancho y también el alto. Todo
+CSS-first en `src/index.css` (Tailwind v4, sin `tailwind.config.js`).
 
 ## Stack
 
