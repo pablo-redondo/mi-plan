@@ -63,6 +63,9 @@ by the service worker so it works offline). Its width axis replaces separate
 families through two utilities: `display` (expanded black — titles) and `num`
 (condensed bold with `tabular-nums` — every number: macros, kg, reps, hours).
 
+The design system is written up for humans in `docs/diseno.md` — keep it in
+step when a token, layout or panel rule changes.
+
 **Color palette is intentionally restrained**: `--color-accent` (lime) is the
 only brand color. It carries interactive/active state *and* the big hero
 `Panel` that opens each section. `green`/`red` are used *only* for real
