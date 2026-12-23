@@ -1,136 +1,166 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import plan from '../data/plan.json';
 import type { Meal, PlanData, ShiftKey } from '../types/plan';
 import { GroceryBag } from '../components/art/GroceryBag';
 import { Icon } from '../components/Icon';
-import { Panel, SplitLayout } from '../components/Panel';
-import { SectionLabel } from '../components/SectionLabel';
+import { Panel } from '../components/Panel';
+import { Sheet } from '../components/Sheet';
 import { ShiftTabs } from '../components/ShiftTabs';
+import { useIsDesk } from '../hooks/useIsDesk';
+import { useShift } from '../hooks/useShift';
 import { aggregateIngredients, formatQty, packageFor } from '../lib/shoppingList';
 
 const data = plan as unknown as PlanData;
 
-const HOW_IT_WORKS = [
-  'Marca el turno de esta semana y cuántos días dura.',
-  'Elige un plato para cada comida del día.',
-  'Te sale la lista en envases de súper, lista para ir tachando.',
-];
-
-// variantChoice[mealId] = index of the chosen variant (0/1/2), or null = not decided yet
-type VariantChoice = Record<string, number | null>;
+// variantChoice[mealId] = index of the chosen variant (0/1/2); missing = not decided yet
+type VariantChoice = Record<string, number | undefined>;
 
 export function Compra() {
-  const [shift, setShift] = useState<ShiftKey | null>(null);
+  // Starts on the current shift, but next week's shopping may be for another one.
+  const [currentShift] = useShift();
+  const [shift, setShift] = useState<ShiftKey>(currentShift);
   const [days, setDays] = useState(7);
   const [choice, setChoice] = useState<VariantChoice>({});
   const [showList, setShowList] = useState(false);
+  const [picking, setPicking] = useState<number | null>(null);
+  const [inBasket, setInBasket] = useState<Record<string, boolean>>({});
+  const isDesk = useIsDesk();
 
-  const meals = useMemo(() => (shift ? data.shifts[shift].meals : []), [shift]);
+  const { meals } = data.shifts[shift];
+  const missing = meals.filter((m) => choice[m.id] === undefined).length;
+
+  const aggregated = useMemo(() => {
+    const perMeal = meals.flatMap((m) => {
+      const idx = choice[m.id];
+      return idx === undefined ? [] : [m.variants[idx].ingredients];
+    });
+    // repeat each meal's ingredient list once per day selected
+    return aggregateIngredients(Array.from({ length: days }).flatMap(() => perMeal));
+  }, [meals, choice, days]);
+
+  /** Any change to the plan makes the list, and what was ticked on it, out of date. */
+  function invalidateList() {
+    setShowList(false);
+    setInBasket({});
+  }
 
   function selectShift(key: ShiftKey) {
     setShift(key);
     setChoice({});
-    setShowList(false);
+    invalidateList();
   }
 
   function changeDays(next: number) {
     setDays(Math.min(7, Math.max(1, next)));
-    setShowList(false);
+    invalidateList();
   }
 
   function pickVariant(mealId: string, idx: number) {
     setChoice((prev) => ({ ...prev, [mealId]: idx }));
-    setShowList(false);
+    invalidateList();
   }
 
-  const missing = meals.filter((m) => choice[m.id] == null).length;
+  /** In the sheet, choosing a dish moves on to the next meal still undecided. */
+  function pickAndAdvance(index: number, idx: number) {
+    pickVariant(meals[index].id, idx);
+    const pending = meals.findIndex((m, i) => i !== index && choice[m.id] === undefined);
+    setPicking(pending === -1 ? null : pending);
+  }
 
-  const aggregated = useMemo(() => {
-    if (!showList) return [];
-    const perMealIngredients = meals
-      .map((m) => {
-        const idx = choice[m.id];
-        if (idx == null) return null;
-        return m.variants[idx].ingredients;
-      })
-      .filter((x): x is NonNullable<typeof x> => x != null);
-
-    // repeat each meal's ingredient list once per day selected
-    const repeated = Array.from({ length: days }).flatMap(() => perMealIngredients);
-    return aggregateIngredients(repeated);
-  }, [showList, meals, choice, days]);
+  const list = (
+    <ShoppingList
+      aggregated={aggregated}
+      days={days}
+      inBasket={inBasket}
+      onToggle={(key) => setInBasket((prev) => ({ ...prev, [key]: !prev[key] }))}
+    />
+  );
+  const listOnDesk = isDesk && showList;
 
   return (
-    <SplitLayout
-      aside={
-        <Panel className="@container p-3">
-          <div className="relative h-[46cqw]">
-            <h1 className="display relative max-w-[8ch] px-2 pt-2 text-[8.8cqw]">La compra de la semana</h1>
-            <GroceryBag className="absolute -right-1 bottom-0 h-[47cqw]" />
-          </div>
-          <div className="relative border-t-[6px] border-onpanel pt-4">
-            <p className="mb-2 px-2 text-[15px] font-bold">¿Qué turno te toca?</p>
-            <ShiftTabs value={shift} onChange={selectShift} />
-            <div className="mt-4 flex items-center justify-between gap-3 px-2 pb-1">
-              <span className="text-[15px] leading-snug font-bold">Días en este turno esta semana</span>
-              <div className="flex shrink-0 items-center gap-1">
-                <StepButton icon="minus" label="Un día menos" disabled={days <= 1} onClick={() => changeDays(days - 1)} />
-                <output className="num w-10 text-center text-[34px] leading-none">{days}</output>
-                <StepButton icon="plus" label="Un día más" disabled={days >= 7} onClick={() => changeDays(days + 1)} />
-              </div>
+    <div className="flex h-full flex-col gap-2.5 land:grid land:grid-cols-2 land:gap-3 desk:grid desk:grid-cols-[clamp(320px,72dvh,38%)_minmax(0,1fr)] desk:gap-4">
+      <Panel className="@container flex min-h-[236px] short:min-h-[208px] shrink-0 flex-col p-2.5 tab:flex-1 desk:p-3">
+        <div className="relative min-h-[72px] flex-1 desk:flex desk:min-h-0 desk:flex-col">
+          <h1 className="display relative max-w-[8ch] px-2 pt-2 text-[24px] short:max-w-[10ch] short:text-[20px] @sm:text-[26px] desk:max-w-none desk:shrink-0 desk:text-[clamp(28px,11cqw,60px)]">
+            La compra de la semana
+          </h1>
+          <GroceryBag className="absolute right-0 bottom-0 h-full max-h-[340px] max-w-[52%] desk:static desk:mx-auto desk:mt-4 desk:h-auto desk:max-h-none desk:min-h-0 desk:w-full desk:max-w-[92%] desk:flex-1" />
+        </div>
+        <div className="relative shrink-0 border-t-[6px] border-onpanel pt-2.5">
+          <ShiftTabs value={shift} onChange={selectShift} />
+          <div className="mt-2 flex items-center justify-between gap-3 px-2">
+            <span className="text-[15px] leading-snug font-bold">Días en este turno</span>
+            <div className="flex shrink-0 items-center gap-1">
+              <StepButton icon="minus" label="Un día menos" disabled={days <= 1} onClick={() => changeDays(days - 1)} />
+              <output className="num w-10 text-center text-[32px] leading-none">{days}</output>
+              <StepButton icon="plus" label="Un día más" disabled={days >= 7} onClick={() => changeDays(days + 1)} />
             </div>
           </div>
-        </Panel>
-      }
-    >
-      {!shift && (
-        <div>
-          <SectionLabel>Cómo funciona</SectionLabel>
-          <ol className="flex flex-col gap-3 text-[16px] leading-relaxed text-sub">
-            {HOW_IT_WORKS.map((step, i) => (
-              <li key={i} className="flex items-start gap-4 rounded-card bg-surface p-4">
-                <span className="display w-8 shrink-0 text-center text-[34px] leading-[0.9] text-accent">{i + 1}</span>
-                {step}
-              </li>
-            ))}
-          </ol>
         </div>
-      )}
+      </Panel>
 
-      {shift && (
-        <>
-          <SectionLabel>Elige qué vas a cocinar</SectionLabel>
-          <div className="stagger-in" key={shift}>
-            {meals.map((meal) => (
-              <MealVariantPicker
-                key={meal.id}
-                meal={meal}
-                selected={choice[meal.id] ?? null}
-                onPick={(idx) => pickVariant(meal.id, idx)}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2.5 desk:gap-3">
+        {listOnDesk ? (
+          <div className="min-h-0 flex-1">{list}</div>
+        ) : (
+          <div key={shift} className="stagger-in flex min-h-0 flex-1 flex-col gap-2 desk:gap-3">
+            {meals.map((meal, i) =>
+              isDesk ? (
+                <MealRow
+                  key={meal.id}
+                  meal={meal}
+                  selected={choice[meal.id]}
+                  onPick={(idx) => pickVariant(meal.id, idx)}
+                />
+              ) : (
+                <MealSummary key={meal.id} meal={meal} selected={choice[meal.id]} onOpen={() => setPicking(i)} />
+              ),
+            )}
+          </div>
+        )}
+
+        <button
+          type="button"
+          disabled={missing > 0}
+          onClick={() => setShowList(!listOnDesk)}
+          className={`flex min-h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-full px-5 text-[16px] font-bold transition-[transform,background-color,color] active:scale-[0.98] disabled:bg-surface2 disabled:text-sub ${
+            listOnDesk ? 'bg-surface2 text-text hover:bg-surface3' : 'bg-accent text-ink'
+          }`}
+        >
+          {missing > 0 ? (
+            `Te ${missing === 1 ? 'falta 1 comida' : `faltan ${missing} comidas`} por elegir`
+          ) : listOnDesk ? (
+            'Cambiar platos'
+          ) : (
+            <>
+              <Icon name="basket" className="size-[22px]" />
+              Ver lista de la compra
+            </>
+          )}
+        </button>
+      </div>
+
+      {!isDesk && picking !== null && (
+        <Sheet title={meals[picking].name} onClose={() => setPicking(null)}>
+          <div className="flex flex-col gap-2">
+            {meals[picking].variants.map((v, idx) => (
+              <VariantButton
+                key={idx}
+                title={v.title}
+                detail={`${v.macros.kcal} kcal · ${v.macros.prot} de proteína`}
+                selected={choice[meals[picking].id] === idx}
+                onClick={() => pickAndAdvance(picking, idx)}
               />
             ))}
           </div>
-
-          <button
-            type="button"
-            disabled={missing > 0}
-            onClick={() => setShowList(true)}
-            className="mt-2 flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-5 text-[17px] font-bold text-ink transition-[transform,background-color,color] active:scale-[0.98] disabled:bg-surface2 disabled:text-sub"
-          >
-            {missing > 0 ? (
-              `Te ${missing === 1 ? 'falta 1 comida' : `faltan ${missing} comidas`} por elegir`
-            ) : (
-              <>
-                <Icon name="basket" className="size-[22px]" />
-                Generar lista de la compra
-              </>
-            )}
-          </button>
-        </>
+        </Sheet>
       )}
-
-      {showList && <ShoppingList aggregated={aggregated} days={days} />}
-    </SplitLayout>
+      {!isDesk && showList && (
+        <Sheet title="La compra" onClose={() => setShowList(false)}>
+          {list}
+        </Sheet>
+      )}
+    </div>
   );
 }
 
@@ -158,57 +188,105 @@ function StepButton({
   );
 }
 
-function MealVariantPicker({
+/** Desktop: the meal and its three dishes in one line. */
+function MealRow({
   meal,
   selected,
   onPick,
 }: {
   meal: Meal;
-  selected: number | null;
+  selected: number | undefined;
   onPick: (idx: number) => void;
 }) {
   return (
-    <section aria-label={meal.name} className="@container mb-3 rounded-card bg-surface p-3">
-      <h3 className="mb-2.5 px-1.5 pt-1 text-[17px] font-bold">{meal.name}</h3>
-      <div className="grid gap-1.5 @xl:grid-cols-3">
+    <section
+      aria-label={meal.name}
+      className="grid min-h-[68px] flex-1 grid-cols-[minmax(96px,1fr)_minmax(0,6fr)] items-stretch gap-2 rounded-card bg-surface p-2 pl-4"
+    >
+      <h2 className="self-center text-[15px] leading-tight font-bold">{meal.name}</h2>
+      <div className="grid grid-cols-3 gap-2">
         {meal.variants.map((v, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-pressed={selected === i}
-            onClick={() => onPick(i)}
-            className={`flex min-h-[52px] items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left text-[15px] leading-snug font-semibold transition-colors ${
-              selected === i ? 'bg-accent text-ink' : 'bg-surface2 text-text hover:bg-surface3'
-            }`}
-          >
-            <span
-              className={`flex size-6 shrink-0 items-center justify-center rounded-full ${
-                selected === i ? 'bg-ink text-accent' : 'border-2 border-sub2'
-              }`}
-            >
-              {selected === i && <Icon name="check" className="size-3.5" />}
-            </span>
-            {v.title}
-          </button>
+          <VariantButton key={i} title={v.title} selected={selected === i} onClick={() => onPick(i)} />
         ))}
       </div>
     </section>
   );
 }
 
+/** Small screens: the meal and what's been chosen for it; the dishes open in a sheet. */
+function MealSummary({ meal, selected, onOpen }: { meal: Meal; selected: number | undefined; onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="flex min-h-[50px] flex-1 short:min-h-[46px] items-center gap-3 rounded-2xl bg-surface px-4 py-1 text-left hover:bg-surface2"
+    >
+      <Tick on={selected !== undefined} />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] leading-tight font-bold">{meal.name}</span>
+        <span className={`block truncate text-[14px] leading-snug ${selected === undefined ? 'text-sub' : 'text-accent'}`}>
+          {selected === undefined ? 'Elige un plato' : meal.variants[selected].title}
+        </span>
+      </span>
+      <Icon name="chevron" className="size-5 -rotate-90 text-sub" />
+    </button>
+  );
+}
+
+function Tick({ on }: { on: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex size-6 shrink-0 items-center justify-center rounded-full ${on ? 'bg-accent text-ink' : 'border-2 border-sub2'}`}
+    >
+      {on && <Icon name="check" className="size-3.5" />}
+    </span>
+  );
+}
+
+function VariantButton({
+  title,
+  detail,
+  selected,
+  onClick,
+}: {
+  title: string;
+  detail?: string;
+  selected: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onClick}
+      className={`flex min-h-[52px] min-w-0 items-center rounded-2xl px-3.5 py-1.5 text-left text-[15px] leading-tight font-semibold transition-colors desk:rounded-xl roomy:text-[17px] ${
+        selected ? 'bg-accent text-ink' : 'bg-surface2 text-text hover:bg-surface3'
+      }`}
+    >
+      <span>
+        {title}
+        {detail && <span className={`mt-1 block text-[14px] font-medium ${selected ? '' : 'text-sub'}`}>{detail}</span>}
+      </span>
+    </button>
+  );
+}
+
 /** The list as a till receipt; tap an item to cross it off in the supermarket. */
-function ShoppingList({ aggregated, days }: { aggregated: ReturnType<typeof aggregateIngredients>; days: number }) {
-  const [inBasket, setInBasket] = useState<Record<string, boolean>>({});
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    ref.current?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-  }, []);
-
+function ShoppingList({
+  aggregated,
+  days,
+  inBasket,
+  onToggle,
+}: {
+  aggregated: ReturnType<typeof aggregateIngredients>;
+  days: number;
+  inBasket: Record<string, boolean>;
+  onToggle: (key: string) => void;
+}) {
   if (aggregated.length === 0) {
     return (
-      <div className="mt-4 rounded-card bg-surface px-6 py-10 text-center text-[15px] text-sub">
+      <div className="rounded-card bg-surface px-6 py-10 text-center text-[15px] text-sub">
         Ninguna de las comidas elegidas necesita ingredientes para comprar.
       </div>
     );
@@ -223,9 +301,9 @@ function ShoppingList({ aggregated, days }: { aggregated: ReturnType<typeof aggr
   const doneCount = aggregated.filter((ing) => inBasket[ingredientKey(ing)]).length;
 
   return (
-    <div ref={ref} className="receipt @container mt-8 scroll-mt-3 rounded-t-card bg-paper px-5 pt-6 text-ink">
-      <div className="flex items-end justify-between gap-4 border-b-2 border-dashed border-ink/30 pb-4">
-        <h2 className="display text-[26px]">Lista de la compra</h2>
+    <div className="receipt @container scroller flex max-h-full flex-col overflow-y-auto rounded-t-card bg-paper px-5 pt-5 text-ink">
+      <div className="flex items-end justify-between gap-4 border-b-2 border-dashed border-ink/30 pb-3">
+        <h2 className="display text-[24px]">Lista de la compra</h2>
         <div className="shrink-0 text-right text-[14px] leading-snug">
           <div>{`${days} ${days === 1 ? 'día' : 'días'}`}</div>
           <div className="num text-[17px]">
@@ -233,9 +311,9 @@ function ShoppingList({ aggregated, days }: { aggregated: ReturnType<typeof aggr
           </div>
         </div>
       </div>
-      <div className="gap-x-10 @2xl:columns-2">
+      <div className="gap-x-8 @xl:columns-2 @4xl:columns-3">
         {[...groups.entries()].map(([category, items]) => (
-          <section key={category} className="break-inside-avoid pt-5">
+          <section key={category} className="break-inside-avoid pt-3">
             <h3 className="mb-1 text-[16px] font-extrabold">{category}</h3>
             {items.map((ing) => {
               const key = ingredientKey(ing);
@@ -246,8 +324,8 @@ function ShoppingList({ aggregated, days }: { aggregated: ReturnType<typeof aggr
                   key={key}
                   type="button"
                   aria-pressed={done}
-                  onClick={() => setInBasket((prev) => ({ ...prev, [key]: !prev[key] }))}
-                  className="flex min-h-[50px] w-full items-center gap-3 border-b border-ink/12 py-2 text-left text-[16px] -outline-offset-2 outline-ink"
+                  onClick={() => onToggle(key)}
+                  className="flex min-h-11 w-full items-center gap-3 border-b border-ink/12 py-1 text-left text-[15px] -outline-offset-2 outline-ink"
                 >
                   <span
                     className={`flex size-6 shrink-0 items-center justify-center rounded-md border-2 border-ink ${done ? 'bg-ink text-paper' : ''}`}
@@ -255,11 +333,11 @@ function ShoppingList({ aggregated, days }: { aggregated: ReturnType<typeof aggr
                     {done && <Icon name="check" className="size-4" />}
                   </span>
                   <span className={`min-w-0 flex-1 leading-snug ${done ? 'text-ink/60 line-through' : ''}`}>{ing.name}</span>
-                  <span className={`num shrink-0 text-right text-[17px] leading-tight ${done ? 'text-ink/60' : ''}`}>
+                  <span className={`num shrink-0 text-right text-[16px] leading-tight ${done ? 'text-ink/60' : ''}`}>
                     {pkg ? (
                       <>
                         {pkg.count} {pkg.label}
-                        <span className="block text-[14px] font-medium text-ink/70">≈{pkg.raw}</span>
+                        <span className="block text-[13px] font-medium text-ink/70">≈{pkg.raw}</span>
                       </>
                     ) : (
                       formatQty(ing)

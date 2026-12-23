@@ -14,7 +14,7 @@ export function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="relative mb-5 grid max-w-[430px] auto-cols-fr grid-flow-col rounded-full bg-surface2 p-1"
+      className="relative grid shrink-0 auto-cols-fr grid-flow-col rounded-full bg-surface2 p-1"
     >
       <span
         aria-hidden="true"
@@ -27,7 +27,7 @@ export function Segmented<T extends string>({
           type="button"
           aria-pressed={o.key === value}
           onClick={() => onChange(o.key)}
-          className={`relative min-h-11 rounded-full px-3 text-[15px] font-semibold transition-colors ${
+          className={`relative min-h-11 rounded-full px-2 text-[15px] land:px-1 land:text-[13px] font-semibold transition-colors ${
             o.key === value ? 'text-bg' : 'text-sub hover:text-text'
           }`}
         >
