@@ -15,7 +15,7 @@ plan de cada semana, era una pestaña más. El rediseño lo pone en el centro.
 `DayDial.tsx` dibuja el día completo en una esfera de 24 h, con las 12 arriba.
 
 - **Anillo exterior:** las comidas, numeradas. Hueca es pasada, rellena es
-  pendiente y la grande es la próxima. Tocar una la abre en la lista.
+  pendiente y la grande es la próxima. Tocar una abre su receta.
 - **Banda interior:** las horas de trabajo y la hora del gym.
 - **Aguja:** la hora actual. Se actualiza cada 30 segundos y al volver a la app.
 - **Centro:** la próxima comida y cuánto falta.
@@ -61,19 +61,36 @@ igual sin conexión.
 
 ## Layouts
 
-Son variantes propias, en `src/index.css`:
+**Cada sección cabe entera en la pantalla.** No hay página que recorrer: los
+bloques se reparten el alto disponible y lo que no cabe (una receta, los
+ejercicios de un día) se abre en su propio espacio. En ordenador ese espacio es
+un panel fijo al lado de la lista; en móvil y tablet, una hoja (`Sheet.tsx`).
+
+Son variantes propias, en `src/index.css`. Miran también el alto, porque de él
+depende lo que cabe:
 
 | Variante | Cuándo | Qué cambia |
 |---|---|---|
-| (base) | Móvil | Una columna y barra inferior flotante |
-| `split:` | Desde 700 px | Panel al lado del contenido |
-| `tall:` | Desde 700 × 700 px | El panel se queda fijo al hacer scroll |
-| `rail:` | Desde 1080 px, o móvil apaisado | Menú lateral en vez de cabecera y barra |
-| `wide:` | Desde 1080 px y más de 500 px de alto | Menú lateral con etiquetas al lado |
+| (base) | Móvil | Una columna y barra inferior |
+| `short:` | Móvil de menos de 740 px de alto | Sin cabecera y más compacto |
+| `tab:` | Tablet en vertical | Más columnas, detalles en hoja |
+| `land:` | Móvil apaisado | Dos columnas y menú lateral compacto |
+| `desk:` | Desde 1000 × 560 px | Detalles en un panel al lado |
+| `wide:` | Desde 1200 px | Menú lateral con etiquetas al lado |
+| `roomy:` | Desde 1280 × 800 px | Texto más grande |
+| `rail:` | `land` y `desk` | Menú lateral en vez de cabecera y barra |
+
+`useIsDesk.ts` repite la condición de `desk:` para decidir entre panel y hoja;
+si cambia una, cambia la otra.
+
+Solo se desplazan las hojas y los paneles con contenido largo. En pantallas
+de unos 320 px la sección también puede hacer scroll: es preferible a encoger
+la letra.
 
 Dentro de las tarjetas se usan container queries, porque su ancho depende del
-layout y no de la pantalla. Tamaños que conviene mirar tras un cambio: 320, 393,
-768, 852×393, 1100 y 1440 px.
+layout y no de la pantalla. Tamaños que conviene mirar tras un cambio: 320×568,
+393×660 (Safari con sus barras), 393×852, 768×1024, 852×393, 1024×768, 1366×650
+y 1440×900.
 
 ## Iconos, ilustraciones y movimiento
 

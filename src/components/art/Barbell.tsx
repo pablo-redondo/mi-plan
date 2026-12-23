@@ -8,7 +8,7 @@ const PLATES = [
 /** One loaded end of a barbell, drawn in the panel's ink and cropped by the panel's edge. */
 export function Barbell({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 330 230" className={`overflow-visible ${className}`} aria-hidden="true">
+    <svg viewBox="0 0 330 230" className={className} aria-hidden="true">
       <g fill="currentColor">
         <rect x="-220" y="108" width="330" height="14" />
         <rect x="100" y="98" width="16" height="34" rx="4" />
