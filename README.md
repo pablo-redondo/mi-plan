@@ -5,7 +5,14 @@ de trabajo rotativos (tarde / mañana / noche / libre).
 
 [![ci](https://github.com/pablo-redondo/mi-plan/actions/workflows/ci.yml/badge.svg)](https://github.com/pablo-redondo/mi-plan/actions/workflows/ci.yml)
 
-**Demo:** [mi-plan.pablo-redondo.dev](https://mi-plan.pablo-redondo.dev)
+**Demo:** [mi-plan.pablo-redondo.dev](https://mi-plan.pablo-redondo.dev). No hay que
+registrarse. Para verla con contenido, pulsa *Ver un ejemplo* en
+[Gym → Diario](https://mi-plan.pablo-redondo.dev/#/gym/diario) y *Elegir por mí* en
+[Compra](https://mi-plan.pablo-redondo.dev/#/compra).
+
+<p align="center">
+  <img src="docs/screenshots/transicion.webp" width="300" alt="Recorrido por las cuatro secciones: el panel lima se estira de la forma de una a la de la siguiente" />
+</p>
 
 <p align="center">
   <img src="docs/screenshots/nutricion.png" width="220" alt="Sección Nutrición: reloj de 24 h con las comidas, el gym y el trabajo según el turno" />
@@ -16,6 +23,10 @@ de trabajo rotativos (tarde / mañana / noche / libre).
 
 <p align="center">
   <img src="docs/screenshots/escritorio-noche.png" width="880" alt="Versión de escritorio en modo noche, con el turno nocturno" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/escritorio-diario.png" width="880" alt="Diario en escritorio: series de la sesión, gráfica de progresión del ejercicio e historial" />
 </p>
 
 ## El problema
@@ -41,11 +52,12 @@ reglas de negocio son reales y específicas, no genéricas.
 - **Gym**: rutina Push/Pull/Legs con progresión por fases, más un **diario de
   entrenos** que registra series/reps/peso por sesión y calcula deltas de
   carga respecto a la sesión anterior del mismo día. Propone qué día toca según
-  la última sesión y dibuja la evolución de cada ejercicio.
+  la última sesión y dibuja la progresión de cada ejercicio.
 - **Compra**: agrega los ingredientes de las comidas elegidas para toda la
   semana en una lista de la compra — convertida a **envases reales que se
   compran en el súper** (ver más abajo), no a gramos sueltos. Los productos se
-  van tachando sobre la propia lista.
+  van tachando sobre la propia lista, y todo sigue ahí si el móvil cierra la app
+  a mitad de compra. Si no apetece decidir, *Elegir por mí* rellena lo que falte.
 - **Suplementos y reglas**: pauta de suplementación y reglas del plan.
 - Instalable como **PWA** en el móvil, funciona offline, y el diario tiene
   **backup manual** (exportar/importar JSON) porque toda la persistencia es
@@ -96,12 +108,34 @@ reparten el alto disponible y el detalle se abre al lado en ordenador o en una
 hoja en el móvil. El diseño cambia según el ancho y también el alto. Todo
 CSS-first en `src/index.css` (Tailwind v4, sin `tailwind.config.js`).
 
+**Rutas y transiciones con lo que trae el navegador.** Cada pantalla tiene su
+dirección (`#/gym/diario`), así que funcionan el botón atrás, los favoritos y
+los enlaces compartidos, sin librería de rutas: son enlaces normales y un hook
+que escucha `hashchange` (`src/hooks/useRoute.ts`). El cambio va dentro de una
+*view transition*: el panel lima se estira de una sección a la siguiente y el
+resto se desplaza hacia el lado del menú al que vas. Si el navegador no las
+tiene o pides menos movimiento, el cambio es inmediato.
+
+**Un ejemplo que no ensucia los datos.** Sin sesiones, el diario es una pantalla
+vacía. *Ver un ejemplo* carga seis semanas inventadas (`src/lib/demo.ts`) que solo
+están en memoria y se marcan como ejemplo. Nunca se guardan ni se exportan, y
+desaparecen al apuntar una sesión real.
+
+**Accesible por defecto.** Se puede ampliar con los dedos, el texto llega al
+contraste AA, se navega con teclado, las animaciones respetan
+`prefers-reduced-motion` y lo seleccionado se sigue viendo en modo de alto
+contraste. El repaso se hizo con
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), la
+guía del equipo de Chrome; el detalle está en
+[`docs/diseno.md`](./docs/diseno.md#repaso-con-modern-web-guidance).
+
 ## Stack
 
 - Vite + React 19 + TypeScript
 - Tailwind CSS v4 (`@tailwindcss/vite`, CSS-first, sin config de PostCSS)
 - Archivo variable autoalojada (`@fontsource-variable/archivo`), también offline
-- `localStorage` para el diario de sesiones, con export/import a JSON
+- View Transitions, `<dialog>`, `@starting-style` y container queries, sin librerías de interfaz
+- `localStorage` para el diario (con export/import a JSON), el turno y la compra
 - PWA instalable (manifest + service worker vía `vite-plugin-pwa`)
 - Vitest + Testing Library para la lógica de `src/lib` y `src/hooks`
 - CI en GitHub Actions (lint + test + build en cada push/PR)

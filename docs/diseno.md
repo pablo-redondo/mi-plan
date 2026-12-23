@@ -76,15 +76,16 @@ depende lo que cabe:
 | `tab:` | Tablet en vertical | Más columnas, detalles en hoja |
 | `land:` | Móvil apaisado | Dos columnas y menú lateral |
 | `desk:` | Desde 1000 × 560 px | Todo a la vista: receta al lado, los tres días de gym y los cinco suplementos a la vez |
-| `roomy:` | Desde 1280 × 800 px | Texto más grande |
+| `roomy:` | Desde 1280 × 800 px | Texto más grande y gráfica en el diario |
+| `low:` | Portátil de 740 px de alto o menos | El nombre de cada suplemento va al lado del bote |
 
 El menú va siempre abajo, menos en el móvil apaisado, donde falta alto. En
 ordenador comparte barra con el logo y el perfil: así no hay cabecera ni
 columna lateral que quiten sitio. En monitores grandes `big-screen-zoom` agranda
 todo a la vez, para que el espacio extra no quede vacío.
 
-`useIsDesk.ts` repite la condición de `desk:` para decidir entre panel y hoja;
-si cambia una, cambia la otra.
+`useMediaQuery.ts` repite las condiciones de `tab:` y `desk:` para decidir entre
+panel y hoja, y si caben tres columnas; si cambia una, cambia la otra.
 
 Solo se desplazan las hojas y los paneles con contenido largo. En pantallas
 de unos 320 px la sección también puede hacer scroll: es preferible a encoger
@@ -101,6 +102,56 @@ y 1440×900.
   original y `PlanIcon.tsx` los traduce; uno sin traducir se ve como emoji.
 - Las ilustraciones (barra, botes, bolsa) son SVG en `src/components/art/`.
 - Las animaciones van dentro de `prefers-reduced-motion: no-preference`.
+
+### De una pantalla a otra
+
+El menú y las pestañas son enlaces (`#/gym/diario`). `useRoute.ts` escucha el
+cambio y lo hace dentro de una view transition con tres piezas con nombre:
+
+- `hero`: el `Panel`. Se estira de la forma de una sección a la de la siguiente.
+  Por eso **solo puede verse un `Panel` por pantalla**: con dos, el navegador
+  cancela la transición.
+- `page`: el resto del contenido. Entra por el lado hacia el que vas en el menú.
+- `bottom-bar`: el menú. Se queda quieto y solo se mueve su marcador.
+
+Las hojas entran desde abajo en el móvil y aparecen en el sitio desde tablet, y
+hacen el camino inverso al cerrarse. `Sheet.tsx` espera a que termine esa salida
+antes de desmontarse.
+
+## Diario
+
+Lo importante es si las cargas suben, así que la gráfica (`ProgressChart.tsx`)
+ocupa el alto que dejan las series en tablet y escritorio grande. En el resto
+queda en una línea pequeña junto al título. Solo llevan etiqueta la primera y la
+última sesión; las demás, al pasar por encima. El texto de cada caja es lo que se
+levantó la última vez.
+
+Sin sesiones se ofrece *Ver un ejemplo*. Son datos inventados que viven solo en
+memoria: no se guardan, no se exportan y desaparecen al apuntar algo real.
+
+## Repaso con Modern Web Guidance
+
+En diciembre de 2026 se revisaron todas las pantallas con
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), del
+equipo de Chrome, y con axe (WCAG 2.2 AA, sin fallos). Qué salió y qué se hizo:
+
+| Problema | Cambio |
+|---|---|
+| Atrás salía de la app y no se podía enlazar una pantalla | Direcciones con `#` y enlaces de verdad |
+| Cambios de sección bruscos | View transitions, con salida inmediata si no hay soporte |
+| Las hojas entraban animadas y se cerraban de golpe | `@starting-style` y `transition-behavior: allow-discrete` |
+| El zoom con los dedos estaba bloqueado | Quitado `user-scalable=no`; `touch-action` evita el doble toque |
+| El peso de la última vez, a 3,4:1 de contraste | Pasa a `sub`, 5,8:1 |
+| En alto contraste no se veía lo seleccionado | Estilos para `forced-colors` |
+| Palabras sueltas en la última línea | `text-wrap: balance` en títulos y `pretty` en textos |
+| Diario con casillas enormes y franjas blancas | Filas más bajas, sensación en tono discreto y gráfica |
+| Primera visita: diario vacío y compra bloqueada | *Ver un ejemplo* y *Elegir por mí* |
+| La compra se perdía al cambiar de sección | Se guarda en `mi_plan_compra` |
+| En tablet, barra de pesas cortada y tarjetas a medias | Barra entera y los tres días con series y repeticiones |
+| Al compartir el enlace no salía nada | Descripción, Open Graph e imagen `public/og.png` |
+
+Se dejó fuera `sibling-index()` para las entradas escalonadas: ahorra seis líneas
+y todavía no está en todos los navegadores.
 
 ## Datos del plan por revisar
 

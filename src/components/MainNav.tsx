@@ -1,6 +1,5 @@
+import { routeHref, type SectionKey } from '../lib/route';
 import { Icon, type IconName } from './Icon';
-
-export type SectionKey = 'nutricion' | 'gym' | 'info' | 'compra';
 
 const ITEMS: { key: SectionKey; label: string; icon: IconName }[] = [
   { key: 'nutricion', label: 'Nutrición', icon: 'utensils' },
@@ -10,7 +9,7 @@ const ITEMS: { key: SectionKey; label: string; icon: IconName }[] = [
 ];
 
 /** Pill at the bottom of the screen; on landscape phones, a list down the side. */
-export function MainNav({ active, onChange }: { active: SectionKey; onChange: (key: SectionKey) => void }) {
+export function MainNav({ active }: { active: SectionKey }) {
   const index = ITEMS.findIndex((i) => i.key === active);
   return (
     <nav
@@ -23,18 +22,17 @@ export function MainNav({ active, onChange }: { active: SectionKey; onChange: (k
         style={{ transform: `translateX(${index * 100}%)` }}
       />
       {ITEMS.map((item) => (
-        <button
+        <a
           key={item.key}
-          type="button"
+          href={routeHref(item.key)}
           aria-current={active === item.key ? 'page' : undefined}
-          onClick={() => onChange(item.key)}
           className={`relative flex min-h-[52px] short:min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-[20px] text-[12px] font-semibold transition-colors duration-200 desk:min-h-11 desk:flex-row desk:gap-2.5 desk:text-[15px] ${
             active === item.key ? 'text-ink land:bg-accent' : 'text-sub hover:text-text land:hover:bg-surface'
           }`}
         >
           <Icon name={item.icon} className="size-[22px]" />
           {item.label}
-        </button>
+        </a>
       ))}
     </nav>
   );

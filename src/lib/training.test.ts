@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { DayKey, Session } from '../types/diary';
-import { nextTrainingDay, splitReps, topWeights } from './training';
+import { nextTrainingDay, splitReps, exerciseHistory } from './training';
 
 const session = (day: DayKey, kgs: number[] = []): Session => ({
   day,
@@ -16,12 +16,13 @@ describe('nextTrainingDay', () => {
   });
 });
 
-describe('topWeights', () => {
+describe('exerciseHistory', () => {
   it('returns each session top weight, oldest first, capped to the limit', () => {
     const newestFirst = [session('PUSH', [80, 85]), session('PUSH', [80]), session('PUSH', [70])];
-    expect(topWeights(newestFirst, 'x')).toEqual([70, 80, 85]);
-    expect(topWeights(newestFirst, 'x', 2)).toEqual([80, 85]);
-    expect(topWeights(newestFirst, 'otro')).toEqual([]);
+    const kgs = (...args: Parameters<typeof exerciseHistory>) => exerciseHistory(...args).map((p) => p.kg);
+    expect(kgs(newestFirst, 'x')).toEqual([70, 80, 85]);
+    expect(kgs(newestFirst, 'x', 2)).toEqual([80, 85]);
+    expect(kgs(newestFirst, 'otro')).toEqual([]);
   });
 });
 
