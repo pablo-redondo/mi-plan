@@ -66,6 +66,7 @@
     "t": {
       "badgeStyle": "background:var(--pink-bg);color:var(--pink);",
       "badgeText": "🌇 Semana de tarde · Lu–Dom · 15–23h",
+      "clock": { "work": { "start": "15:00", "end": "23:00" }, "gym": "10:00" },
       "alertClass": "alert-amber",
       "alertText": "Mañana libre hasta las 15h. Entrena a las 10:00–11:30. Tienes tiempo de sobra para desayunar, entrenar y comer antes del turno.",
       "meals": [
@@ -644,6 +645,7 @@
     "m": {
       "badgeStyle": "background:var(--amber-bg);color:var(--amber);",
       "badgeText": "🌅 Semana de mañana · Sáb–Jue · 07–15h",
+      "clock": { "work": { "start": "07:00", "end": "15:00" }, "gym": "16:45" },
       "alertClass": "alert-blue",
       "alertText": "Te levantas a las 06:00, desayunas a las 06:10 y sales a las 07:00 andando. Sales a las 15:00, comes en casa, gym a las 16:45.",
       "meals": [
@@ -1254,6 +1256,7 @@
     "n": {
       "badgeStyle": "background:var(--purple-bg);color:var(--purple);",
       "badgeText": "🌙 Semana de noche · Dom–Dom · 23–07h",
+      "clock": { "work": { "start": "23:00", "end": "07:00" }, "gym": "18:00" },
       "alertClass": "alert-purple",
       "alertText": "Carbos altos de tarde, proteína+grasa de noche. Entrena a las 18:00 antes del turno. Nunca al salir a las 07:00.",
       "meals": [
@@ -1881,6 +1884,7 @@
     "l": {
       "badgeStyle": "background:var(--green-bg);color:var(--green);",
       "badgeText": "⚡ Días libres · Tu ventana de oro",
+      "clock": { "work": null, "gym": "10:00" },
       "alertClass": "alert-accent",
       "alertText": "Con horario normal y sueño recuperado, el cuerpo asimila mejor los nutrientes. Aquí es donde más músculo puedes ganar del ciclo.",
       "meals": [

@@ -1,16 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import plan from '../data/plan.json';
 import type { Meal, PlanData, ShiftKey } from '../types/plan';
+import { GroceryBag } from '../components/art/GroceryBag';
+import { Icon } from '../components/Icon';
+import { Panel, SplitLayout } from '../components/Panel';
 import { SectionLabel } from '../components/SectionLabel';
+import { ShiftTabs } from '../components/ShiftTabs';
 import { aggregateIngredients, formatQty, packageFor } from '../lib/shoppingList';
 
 const data = plan as unknown as PlanData;
 
-const SHIFT_TABS: { key: ShiftKey; icon: string; label: string }[] = [
-  { key: 't', icon: '🌇', label: 'Tarde' },
-  { key: 'm', icon: '🌅', label: 'Mañana' },
-  { key: 'n', icon: '🌙', label: 'Noche' },
-  { key: 'l', icon: '⚡', label: 'Libre' },
+const HOW_IT_WORKS = [
+  'Marca el turno de esta semana y cuántos días dura.',
+  'Elige un plato para cada comida del día.',
+  'Te sale la lista en envases de súper, lista para ir tachando.',
 ];
 
 // variantChoice[mealId] = index of the chosen variant (0/1/2), or null = not decided yet
@@ -30,12 +33,17 @@ export function Compra() {
     setShowList(false);
   }
 
+  function changeDays(next: number) {
+    setDays(Math.min(7, Math.max(1, next)));
+    setShowList(false);
+  }
+
   function pickVariant(mealId: string, idx: number) {
     setChoice((prev) => ({ ...prev, [mealId]: idx }));
     setShowList(false);
   }
 
-  const allChosen = meals.length > 0 && meals.every((m) => choice[m.id] != null && choice[m.id] !== undefined);
+  const missing = meals.filter((m) => choice[m.id] == null).length;
 
   const aggregated = useMemo(() => {
     if (!showList) return [];
@@ -53,72 +61,100 @@ export function Compra() {
   }, [showList, meals, choice, days]);
 
   return (
-    <div className="p-4">
-      <SectionLabel>¿Qué turno vas a hacer esta semana?</SectionLabel>
-      <div className="flex gap-1.5 mb-3.5 flex-wrap">
-        {SHIFT_TABS.map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => selectShift(tab.key)}
-            className={`flex-1 min-w-[60px] py-2.5 px-1.5 rounded border text-[11px] font-mono font-semibold text-center transition-colors ${
-              shift === tab.key ? 'border-accent bg-accent-dim text-accent' : 'border-border bg-surface2 text-sub'
-            }`}
-          >
-            <span className="block text-base mb-0.5 grayscale">{tab.icon}</span>
-            {tab.label.toUpperCase()}
-          </button>
-        ))}
-      </div>
+    <SplitLayout
+      aside={
+        <Panel className="@container p-3">
+          <div className="relative h-[46cqw]">
+            <h1 className="display relative max-w-[8ch] px-2 pt-2 text-[8.8cqw]">La compra de la semana</h1>
+            <GroceryBag className="absolute -right-1 bottom-0 h-[47cqw]" />
+          </div>
+          <div className="relative border-t-[6px] border-onpanel pt-4">
+            <p className="mb-2 px-2 text-[15px] font-bold">¿Qué turno te toca?</p>
+            <ShiftTabs value={shift} onChange={selectShift} />
+            <div className="mt-4 flex items-center justify-between gap-3 px-2 pb-1">
+              <span className="text-[15px] leading-snug font-bold">Días en este turno esta semana</span>
+              <div className="flex shrink-0 items-center gap-1">
+                <StepButton icon="minus" label="Un día menos" disabled={days <= 1} onClick={() => changeDays(days - 1)} />
+                <output className="num w-10 text-center text-[34px] leading-none">{days}</output>
+                <StepButton icon="plus" label="Un día más" disabled={days >= 7} onClick={() => changeDays(days + 1)} />
+              </div>
+            </div>
+          </div>
+        </Panel>
+      }
+    >
+      {!shift && (
+        <div>
+          <SectionLabel>Cómo funciona</SectionLabel>
+          <ol className="flex flex-col gap-3 text-[16px] leading-relaxed text-sub">
+            {HOW_IT_WORKS.map((step, i) => (
+              <li key={i} className="flex items-start gap-4 rounded-card bg-surface p-4">
+                <span className="display w-8 shrink-0 text-center text-[34px] leading-[0.9] text-accent">{i + 1}</span>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
 
       {shift && (
         <>
-          <div className="flex items-center justify-between bg-surface2 border border-border rounded-md px-3.5 py-3 mb-4">
-            <label htmlFor="days-input" className="text-[13px] text-sub">
-              Días en este turno esta semana
-            </label>
-            <input
-              id="days-input"
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={7}
-              value={days}
-              onChange={(e) => {
-                const v = parseInt(e.target.value, 10);
-                setDays(Number.isNaN(v) ? 1 : Math.min(7, Math.max(1, v)));
-                setShowList(false);
-              }}
-              className="w-16 bg-surface border border-border rounded px-2 py-1 text-center font-mono font-bold text-text focus-visible:outline-2 focus-visible:outline-accent"
-            />
+          <SectionLabel>Elige qué vas a cocinar</SectionLabel>
+          <div className="stagger-in" key={shift}>
+            {meals.map((meal) => (
+              <MealVariantPicker
+                key={meal.id}
+                meal={meal}
+                selected={choice[meal.id] ?? null}
+                onPick={(idx) => pickVariant(meal.id, idx)}
+              />
+            ))}
           </div>
 
-          <SectionLabel>Elige qué vas a cocinar en cada comida</SectionLabel>
-          {meals.map((meal) => (
-            <MealVariantPicker
-              key={meal.id}
-              meal={meal}
-              selected={choice[meal.id] ?? null}
-              onPick={(idx) => pickVariant(meal.id, idx)}
-            />
-          ))}
-
           <button
-            disabled={!allChosen}
+            type="button"
+            disabled={missing > 0}
             onClick={() => setShowList(true)}
-            className="w-full mt-2 py-3.5 rounded-[10px] bg-accent text-black text-sm font-bold tracking-wide disabled:opacity-30 disabled:cursor-not-allowed"
+            className="mt-2 flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-5 text-[17px] font-bold text-ink transition-[transform,background-color,color] active:scale-[0.98] disabled:bg-surface2 disabled:text-sub"
           >
-            🛒 Generar lista de la compra
+            {missing > 0 ? (
+              `Te ${missing === 1 ? 'falta 1 comida' : `faltan ${missing} comidas`} por elegir`
+            ) : (
+              <>
+                <Icon name="basket" className="size-[22px]" />
+                Generar lista de la compra
+              </>
+            )}
           </button>
-          {!allChosen && (
-            <div className="text-xs text-sub mt-2 text-center">Elige una opción para cada comida primero.</div>
-          )}
         </>
       )}
 
-      {showList && (
-        <ShoppingList aggregated={aggregated} days={days} />
-      )}
-    </div>
+      {showList && <ShoppingList aggregated={aggregated} days={days} />}
+    </SplitLayout>
+  );
+}
+
+function StepButton({
+  icon,
+  label,
+  disabled,
+  onClick,
+}: {
+  icon: 'plus' | 'minus';
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="flex size-11 items-center justify-center rounded-full bg-onpanel text-panel transition-transform active:scale-90 disabled:opacity-30"
+    >
+      <Icon name={icon} className="size-5" />
+    </button>
   );
 }
 
@@ -132,36 +168,47 @@ function MealVariantPicker({
   onPick: (idx: number) => void;
 }) {
   return (
-    <div className="bg-surface border border-border rounded-md p-3.5 mb-2">
-      <div className="text-[13px] font-semibold text-text mb-2">{meal.name}</div>
-      <div className="flex gap-1.5">
+    <section aria-label={meal.name} className="@container mb-3 rounded-card bg-surface p-3">
+      <h3 className="mb-2.5 px-1.5 pt-1 text-[17px] font-bold">{meal.name}</h3>
+      <div className="grid gap-1.5 @xl:grid-cols-3">
         {meal.variants.map((v, i) => (
           <button
             key={i}
+            type="button"
+            aria-pressed={selected === i}
             onClick={() => onPick(i)}
-            className={`flex-1 min-w-0 py-2 px-1.5 rounded border text-[11px] font-mono font-semibold text-center transition-colors ${
-              selected === i ? 'bg-accent-dim text-accent border-accent/25' : 'bg-surface2 text-sub border-border'
+            className={`flex min-h-[52px] items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left text-[15px] leading-snug font-semibold transition-colors ${
+              selected === i ? 'bg-accent text-ink' : 'bg-surface2 text-text hover:bg-surface3'
             }`}
           >
-            <span className="block">Op. {i + 1}</span>
-            <span className="font-normal text-[10px] block mt-0.5 truncate">{v.title}</span>
+            <span
+              className={`flex size-6 shrink-0 items-center justify-center rounded-full ${
+                selected === i ? 'bg-ink text-accent' : 'border-2 border-sub2'
+              }`}
+            >
+              {selected === i && <Icon name="check" className="size-3.5" />}
+            </span>
+            {v.title}
           </button>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
-function ShoppingList({
-  aggregated,
-  days,
-}: {
-  aggregated: ReturnType<typeof aggregateIngredients>;
-  days: number;
-}) {
+/** The list as a till receipt; tap an item to cross it off in the supermarket. */
+function ShoppingList({ aggregated, days }: { aggregated: ReturnType<typeof aggregateIngredients>; days: number }) {
+  const [inBasket, setInBasket] = useState<Record<string, boolean>>({});
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ref.current?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  }, []);
+
   if (aggregated.length === 0) {
     return (
-      <div className="text-center py-8 px-4 text-sub text-[13px] mt-2">
+      <div className="mt-4 rounded-card bg-surface px-6 py-10 text-center text-[15px] text-sub">
         Ninguna de las comidas elegidas necesita ingredientes para comprar.
       </div>
     );
@@ -173,38 +220,59 @@ function ShoppingList({
     list.push(ing);
     groups.set(ing.category, list);
   }
+  const doneCount = aggregated.filter((ing) => inBasket[ingredientKey(ing)]).length;
 
   return (
-    <div className="mt-2">
-      <SectionLabel>{`Lista de la compra · ${days} ${days === 1 ? 'día' : 'días'}`}</SectionLabel>
-      {[...groups.entries()].map(([category, items]) => (
-        <div key={category} className="bg-surface border border-border rounded-md mb-2 overflow-hidden">
-          <div className="px-3.5 py-2 bg-surface2 border-b border-border text-[11px] font-mono font-semibold text-sub uppercase tracking-wide">
-            {category}
+    <div ref={ref} className="receipt @container mt-8 scroll-mt-3 rounded-t-card bg-paper px-5 pt-6 text-ink">
+      <div className="flex items-end justify-between gap-4 border-b-2 border-dashed border-ink/30 pb-4">
+        <h2 className="display text-[26px]">Lista de la compra</h2>
+        <div className="shrink-0 text-right text-[14px] leading-snug">
+          <div>{`${days} ${days === 1 ? 'día' : 'días'}`}</div>
+          <div className="num text-[17px]">
+            {doneCount}/{aggregated.length}
           </div>
-          {items.map((ing, i) => {
-            const pkg = packageFor(ing);
-            return (
-              <div
-                key={i}
-                className="flex items-center justify-between px-3.5 py-2.5 border-b border-border last:border-b-0 text-[13px]"
-              >
-                <span className="text-text">{ing.name}</span>
-                {pkg ? (
-                  <span className="text-right">
-                    <span className="block font-mono font-semibold text-accent tabular-nums">
-                      {pkg.count} {pkg.label}
-                    </span>
-                    <span className="block text-[10px] text-sub tabular-nums">≈{pkg.raw}</span>
-                  </span>
-                ) : (
-                  <span className="font-mono font-semibold text-accent tabular-nums">{formatQty(ing)}</span>
-                )}
-              </div>
-            );
-          })}
         </div>
-      ))}
+      </div>
+      <div className="gap-x-10 @2xl:columns-2">
+        {[...groups.entries()].map(([category, items]) => (
+          <section key={category} className="break-inside-avoid pt-5">
+            <h3 className="mb-1 text-[16px] font-extrabold">{category}</h3>
+            {items.map((ing) => {
+              const key = ingredientKey(ing);
+              const pkg = packageFor(ing);
+              const done = inBasket[key] ?? false;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={done}
+                  onClick={() => setInBasket((prev) => ({ ...prev, [key]: !prev[key] }))}
+                  className="flex min-h-[50px] w-full items-center gap-3 border-b border-ink/12 py-2 text-left text-[16px] -outline-offset-2 outline-ink"
+                >
+                  <span
+                    className={`flex size-6 shrink-0 items-center justify-center rounded-md border-2 border-ink ${done ? 'bg-ink text-paper' : ''}`}
+                  >
+                    {done && <Icon name="check" className="size-4" />}
+                  </span>
+                  <span className={`min-w-0 flex-1 leading-snug ${done ? 'text-ink/60 line-through' : ''}`}>{ing.name}</span>
+                  <span className={`num shrink-0 text-right text-[17px] leading-tight ${done ? 'text-ink/60' : ''}`}>
+                    {pkg ? (
+                      <>
+                        {pkg.count} {pkg.label}
+                        <span className="block text-[14px] font-medium text-ink/70">≈{pkg.raw}</span>
+                      </>
+                    ) : (
+                      formatQty(ing)
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </section>
+        ))}
+      </div>
     </div>
   );
 }
+
+const ingredientKey = (ing: { name: string; unit: string }) => `${ing.name}__${ing.unit}`;

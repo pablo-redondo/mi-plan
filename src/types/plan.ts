@@ -51,9 +51,16 @@ export interface FreeBlock {
   rows: FreeRow[];
 }
 
+/** Fixed points of the day drawn on the 24h dial, as "HH:MM". */
+export interface ShiftClock {
+  work: { start: string; end: string } | null;
+  gym: string;
+}
+
 export interface ShiftPlan {
   badgeStyle: string;
   badgeText: string;
+  clock: ShiftClock;
   alertClass: string;
   alertText: string;
   meals: Meal[];

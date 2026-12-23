@@ -16,10 +16,10 @@ export default defineConfig({
         name: 'Mi Plan',
         short_name: 'Mi Plan',
         description: 'Plan personal de nutrición, gimnasio y diario de entrenos',
-        theme_color: '#0f0f0f',
-        background_color: '#0f0f0f',
+        theme_color: '#0d0f0b',
+        background_color: '#0d0f0b',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         start_url: '/',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -28,8 +28,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // App shell + plan data only — no offline caching of Google Fonts CDN requests.
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        // App shell + plan data + the self-hosted font, so the app looks the same offline.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
       },
     }),
   ],
