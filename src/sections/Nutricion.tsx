@@ -52,7 +52,7 @@ export function Nutricion() {
   const isActive = (index: number) => isDesk && shownMeal === index;
 
   return (
-    <div className="grid h-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] gap-2.5 land:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] land:grid-rows-1 land:gap-3 desk:grid-cols-[clamp(340px,100dvh-320px,42%)_minmax(0,1fr)] desk:grid-rows-1 desk:gap-4 wide:grid-cols-[clamp(340px,100dvh-320px,46%)_minmax(0,1fr)]">
+    <div className="grid h-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] gap-2.5 land:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] land:grid-rows-1 land:gap-3 desk:grid-cols-[clamp(340px,100dvh-370px,42%)_minmax(0,1fr)] desk:grid-rows-1 desk:gap-4">
       <div className="flex min-h-0 flex-col gap-2.5 desk:gap-4">
         <Panel className="flex min-h-[252px] flex-1 flex-col p-2.5 pb-3 desk:p-3 desk:pb-4">
           <ShiftTabs value={shift} onChange={changeShift} />

@@ -17,3 +17,9 @@ export function topWeights(sessions: Session[], exId: string, limit = 8): number
     .map((e) => maxKg(e.series))
     .reverse();
 }
+
+/** "5–7 reps" → "5–7" + "reps"; "40–60s" → "40–60" + "segundos". */
+export function splitReps(reps: string): { amount: string; unit: string } {
+  const [, amount = reps, unit = ''] = reps.match(/^([\d–-]+)\s*(.*)$/) ?? [];
+  return { amount, unit: unit === 's' ? 'segundos' : unit };
+}

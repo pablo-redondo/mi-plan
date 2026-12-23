@@ -38,10 +38,10 @@ export function MealDetail({
       </div>
 
       <div className="grid flex-1 gap-x-6 gap-y-5 roomy:gap-x-8 @md:grid-cols-2">
-        <div>
+        <div className="flex flex-col">
           <h3 className="display text-[22px] text-balance desk:hidden roomy:block roomy:text-[32px]">{variant.title}</h3>
           <p className="mt-2 text-[15px] leading-normal text-sub desk:text-[14px] roomy:text-[17px]">{variant.desc}</p>
-          <dl className="mt-3 grid grid-cols-4 gap-2 border-y border-surface3 py-2.5 roomy:mt-5 roomy:py-5">
+          <dl className="mt-3 grid grid-cols-4 gap-2 border-y border-surface3 py-2.5 desk:order-last desk:pt-2 desk:mt-auto desk:border-b-0 desk:pb-0 roomy:pt-5">
             <MacroStat value={variant.macros.kcal} label="kcal" />
             <MacroStat value={variant.macros.prot} label="prot" />
             <MacroStat value={variant.macros.carbs} label="carbos" />
@@ -59,9 +59,9 @@ export function MealDetail({
         {variant.steps && variant.steps.length > 0 && (
           <div className="flex flex-col">
             <h4 className="mb-1.5 text-[15px] font-bold">Cómo prepararlo</h4>
-            <ol className="flex flex-1 flex-col">
+            <ol className={`flex flex-col ${variant.steps.length > 1 ? 'flex-1' : ''}`}>
               {variant.steps.map((step, i) => (
-                <li key={i} className="flex max-h-32 flex-1 items-center gap-3 border-b border-surface3 py-2 last:border-b-0">
+                <li key={i} className="flex flex-1 items-center gap-3 border-b border-surface3 py-2 last:border-b-0 desk:py-1 roomy:py-2">
                   <span className="num flex size-6 shrink-0 items-center justify-center rounded-full bg-surface3 text-[14px]">
                     {i + 1}
                   </span>
@@ -80,7 +80,7 @@ function MacroStat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col-reverse">
       <dt className="text-[13px] text-sub">{label}</dt>
-      <dd className="num text-[21px] leading-tight roomy:text-[28px]">{value}</dd>
+      <dd className="num text-[21px] leading-tight desk:text-[26px] roomy:text-[38px]">{value}</dd>
     </div>
   );
 }

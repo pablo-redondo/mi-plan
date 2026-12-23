@@ -63,15 +63,8 @@
  *  - land:    landscape phone, two columns and a compact side rail
  *  - desk:    desktop and landscape tablet, details in a pane beside the list.
  *             Its query is repeated in hooks/useIsDesk.ts; keep them in step.
- * `rail` is land + desk: side navigation instead of header + bottom nav. It has
- * to be declared before them, since later variants win.
+ * Navigation sits at the bottom everywhere except `land`, too short to spare it.
  */
-@custom-variant rail {
-  @media (min-width: 640px) and (max-height: 559.9px), (min-width: 1000px) {
-    @slot;
-  }
-}
-
 @custom-variant tab {
   @media (min-width: 640px) and (max-width: 999.9px) and (min-height: 560px) {
     @slot;
@@ -87,21 +80,27 @@
     @slot;
   }
 }
-/* Refinements on top of those: a phone inside a browser's bars, a desktop with
- * room for labels in the rail, and one tall enough for bigger text. */
+/* Refinements on top of those: a phone inside a browser's bars, and a desktop
+ * tall enough for bigger text. They go last because later variants win. */
 @custom-variant short {
   @media (max-width: 639.9px) and (max-height: 740px) {
-    @slot;
-  }
-}
-@custom-variant wide {
-  @media (min-width: 1200px) and (min-height: 560px) {
     @slot;
   }
 }
 @custom-variant roomy {
   @media (min-width: 1280px) and (min-height: 800px) {
     @slot;
+  }
+}
+
+/* On big monitors everything grows together, instead of leaving small text in
+ * a sea of space. */
+.big-screen-zoom {
+  @media (min-width: 1800px) and (min-height: 860px) {
+    zoom: 1.18;
+  }
+  @media (min-width: 2300px) and (min-height: 1150px) {
+    zoom: 1.45;
   }
 }
 
@@ -315,6 +314,15 @@ input[type="number"]::-webkit-outer-spin-button {
   }
   .pulse-ring {
     animation: pulse-ring 2s ease-out infinite;
+  }
+  @keyframes grow-up {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  .grow-up {
+    transform-origin: bottom;
+    animation: grow-up 0.6s var(--ease-out-expo) backwards;
   }
   .slide-in {
     animation: slide-in 0.7s var(--ease-out-expo) backwards;

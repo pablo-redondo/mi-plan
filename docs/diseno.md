@@ -63,8 +63,8 @@ igual sin conexión.
 
 **Cada sección cabe entera en la pantalla.** No hay página que recorrer: los
 bloques se reparten el alto disponible y lo que no cabe (una receta, los
-ejercicios de un día) se abre en su propio espacio. En ordenador ese espacio es
-un panel fijo al lado de la lista; en móvil y tablet, una hoja (`Sheet.tsx`).
+ejercicios de un día) se abre en su propio espacio, normalmente una hoja (`Sheet.tsx`).
+En ordenador casi todo está ya a la vista y la receta ocupa un panel fijo.
 
 Son variantes propias, en `src/index.css`. Miran también el alto, porque de él
 depende lo que cabe:
@@ -74,11 +74,14 @@ depende lo que cabe:
 | (base) | Móvil | Una columna y barra inferior |
 | `short:` | Móvil de menos de 740 px de alto | Sin cabecera y más compacto |
 | `tab:` | Tablet en vertical | Más columnas, detalles en hoja |
-| `land:` | Móvil apaisado | Dos columnas y menú lateral compacto |
-| `desk:` | Desde 1000 × 560 px | Detalles en un panel al lado |
-| `wide:` | Desde 1200 px | Menú lateral con etiquetas al lado |
+| `land:` | Móvil apaisado | Dos columnas y menú lateral |
+| `desk:` | Desde 1000 × 560 px | Todo a la vista: receta al lado, los tres días de gym y los cinco suplementos a la vez |
 | `roomy:` | Desde 1280 × 800 px | Texto más grande |
-| `rail:` | `land` y `desk` | Menú lateral en vez de cabecera y barra |
+
+El menú va siempre abajo, menos en el móvil apaisado, donde falta alto. En
+ordenador comparte barra con el logo y el perfil: así no hay cabecera ni
+columna lateral que quiten sitio. En monitores grandes `big-screen-zoom` agranda
+todo a la vez, para que el espacio extra no quede vacío.
 
 `useIsDesk.ts` repite la condición de `desk:` para decidir entre panel y hoja;
 si cambia una, cambia la otra.
