@@ -2,13 +2,15 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import type { DayKey, ExerciseLog, Feel, Session } from '../types/diary';
 import { EXERCISES, maxKg } from '../types/diary';
 import { parseSessionsExport, type useSessions } from '../hooks/useSessions';
-import { useIsDesk } from '../hooks/useIsDesk';
+import { useIsDesk } from '../hooks/useMediaQuery';
 import { generateBroskiMessage } from '../lib/broski';
-import { topWeights } from '../lib/training';
+import { shortDate } from '../lib/text';
+import { exerciseHistory } from '../lib/training';
 import { Card } from './Card';
 import { FeelIcon } from './FeelIcon';
 import { Icon } from './Icon';
 import { Panel } from './Panel';
+import { ProgressChart } from './ProgressChart';
 import { Sheet } from './Sheet';
 import { Sparkline } from './Sparkline';
 
@@ -20,7 +22,7 @@ const FEEL_OPTIONS: { feel: Feel; label: string }[] = [
 
 const SET_GRID = 'grid grid-cols-[24px_minmax(0,1fr)_minmax(0,1fr)_minmax(108px,1.4fr)] items-center gap-1.5 min-[360px]:gap-2 desk:gap-3';
 const INPUT =
-  'num h-full min-h-11 land:min-h-10 w-full rounded-xl border-2 border-transparent bg-surface3 px-1 text-center text-[21px] text-text placeholder:font-medium placeholder:text-sub2 focus:border-accent focus:outline-none desk:text-[28px] roomy:text-[40px]';
+  'num h-full min-h-11 land:min-h-10 w-full rounded-xl border-2 border-transparent bg-surface3 px-1 text-center text-[21px] text-text placeholder:font-medium placeholder:text-sub focus:border-accent focus:outline-none desk:text-[26px] roomy:text-[30px]';
 
 type DraftSet = { kg: string; reps: string; feel: Feel };
 type Draft = Record<string, DraftSet[]>;
@@ -42,7 +44,7 @@ export function SessionLogger({
   diary: ReturnType<typeof useSessions>;
   tabs: ReactNode;
 }) {
-  const { sessions, saveSession, deleteSession, importSessions, getLastExerciseLog, getPrevSessionFor } = diary;
+  const { sessions, isDemo, startDemo, endDemo, saveSession, deleteSession, importSessions, getLastExerciseLog, getPrevSessionFor } = diary;
   const [day, setDay] = useState<DayKey>(initialDay);
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(initialDay));
   const [broskiMsg, setBroskiMsg] = useState<string | null>(null);
@@ -88,7 +90,7 @@ export function SessionLogger({
     }
 
     const session: Session = { day, date: new Date().toISOString(), exercises: exerciseLogs };
-    const prevSession = getPrevSessionFor(day, -1);
+    const prevSession = isDemo ? null : getPrevSessionFor(day, -1);
     saveSession(session);
     setDraft(emptyDraft(day));
     setExIdx(0);
@@ -110,8 +112,11 @@ export function SessionLogger({
 
   const ex = exercises[exIdx];
   const lastLog = getLastExerciseLog(day, ex.id);
-  const history = <SessionHistory sessions={sessions} onDelete={deleteSession} />;
-  const backup = <HistoryBackup sessions={sessions} onImport={importSessions} />;
+  const progress = exerciseHistory(sessions, ex.id);
+  const history = (
+    <SessionHistory sessions={sessions} onDelete={isDemo ? undefined : deleteSession} onDemo={startDemo} />
+  );
+  const backup = <HistoryBackup sessions={isDemo ? [] : sessions} onImport={importSessions} />;
 
   return (
     <div className="flex h-full flex-col gap-2.5 land:grid land:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] land:gap-3 desk:grid desk:grid-cols-[minmax(236px,28%)_minmax(0,1fr)_minmax(232px,25%)] desk:gap-4">
@@ -173,17 +178,27 @@ export function SessionLogger({
             <div className="min-w-0">
               <h1 className="display text-[22px] text-balance desk:text-[32px]">{ex.name}</h1>
               <p className="mt-1 text-[14px] text-sub desk:text-[16px]">
-                {ex.sets} series
-                {lastLog && (
+                {isDemo ? (
+                  <button type="button" onClick={endDemo} className="relative font-semibold text-accent after:absolute after:-inset-3">
+                    Datos de ejemplo. Quitar
+                  </button>
+                ) : (
+                  `${ex.sets} series`
+                )}
+                {!isDemo && lastLog && (
                   <>
-                    {' · '}última vez <strong className="num text-text">{maxKg(lastLog.series)}kg</strong>
+                    {' · '}última vez <strong className="num text-text">{maxKg(lastLog.series).toLocaleString('es-ES')} kg</strong>
                   </>
                 )}
               </p>
             </div>
-            <div className="short:hidden">
-              <Sparkline values={topWeights(sessions, ex.id)} />
-            </div>
+            {sessions.length === 0 ? (
+              <DemoButton onClick={startDemo} className="bg-surface3 hover:bg-surface3/70" />
+            ) : (
+              <div className="short:hidden tab:hidden roomy:hidden">
+                <Sparkline values={progress.map((p) => p.kg)} />
+              </div>
+            )}
           </div>
 
           <div className={`${SET_GRID} mt-3 mb-1 shrink-0 text-center short:mt-2 land:mt-1 text-[13px] text-sub`}>
@@ -196,12 +211,12 @@ export function SessionLogger({
               ))}
             </span>
           </div>
-          <div className="flex min-h-0 flex-1 flex-col gap-2 short:gap-1.5 land:gap-1 desk:gap-3">
+          <div className="flex min-h-0 flex-1 flex-col gap-2 short:gap-1.5 land:gap-1 desk:gap-2.5 tab:flex-none roomy:flex-none">
             {draft[ex.id]?.map((set, sIdx) => {
               const last = lastLog?.series[sIdx];
               const done = Boolean(set.kg && set.reps);
               return (
-                <div key={sIdx} className={`${SET_GRID} min-h-11 flex-1 grid-rows-1 land:min-h-10`}>
+                <div key={sIdx} className={`${SET_GRID} min-h-11 flex-1 grid-rows-1 land:min-h-10 tab:min-h-[54px] roomy:min-h-[62px]`}>
                   <span
                     className={`num flex h-7 items-center justify-center rounded-lg text-[16px] transition-colors ${
                       done ? 'bg-accent text-ink' : 'text-sub'
@@ -215,7 +230,7 @@ export function SessionLogger({
                     min={0}
                     step={0.5}
                     aria-label={`${ex.name}, serie ${sIdx + 1}, kilos`}
-                    placeholder={last ? String(last.kg) : '–'}
+                    placeholder={last ? last.kg.toLocaleString('es-ES') : '–'}
                     value={set.kg}
                     onChange={(e) => updateSet(ex.id, sIdx, { kg: e.target.value })}
                     className={INPUT}
@@ -240,7 +255,7 @@ export function SessionLogger({
                         aria-pressed={set.feel === opt.feel}
                         onClick={() => updateSet(ex.id, sIdx, { feel: opt.feel })}
                         className={`flex items-center justify-center rounded-lg transition-colors ${
-                          set.feel === opt.feel ? 'bg-text text-bg' : 'text-sub hover:text-text'
+                          set.feel === opt.feel ? 'bg-bg text-accent' : 'text-sub hover:text-text'
                         }`}
                       >
                         <FeelIcon feel={opt.feel} />
@@ -250,6 +265,10 @@ export function SessionLogger({
                 </div>
               );
             })}
+          </div>
+          {/* Where the sets leave height to spare. */}
+          <div className="mt-5 hidden min-h-0 flex-1 flex-col border-t border-surface3 pt-4 tab:flex roomy:flex">
+            <ProgressChart points={progress} />
           </div>
         </Card>
 
@@ -320,7 +339,28 @@ export function SessionLogger({
   );
 }
 
-function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete: (idx: number) => void }) {
+function DemoButton({ onClick, className }: { onClick: () => void; className: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`min-h-11 shrink-0 rounded-full px-4 text-[14px] font-bold whitespace-nowrap transition-colors ${className}`}
+    >
+      Ver un ejemplo
+    </button>
+  );
+}
+
+/** Without `onDelete` the sessions can only be read. */
+function SessionHistory({
+  sessions,
+  onDelete,
+  onDemo,
+}: {
+  sessions: Session[];
+  onDelete?: (idx: number) => void;
+  onDemo: () => void;
+}) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   if (sessions.length === 0) {
@@ -329,6 +369,7 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
         <Icon name="dumbbell" className="size-10 text-accent" />
         <p className="mt-3 text-[17px] font-bold">Aún no hay sesiones</p>
         <p className="mt-1 text-[15px] text-sub">Apunta tu primer entreno y aquí verás cómo suben las cargas.</p>
+        <DemoButton onClick={onDemo} className="mt-4 bg-surface3 hover:bg-surface3/70" />
       </div>
     );
   }
@@ -337,7 +378,7 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
     <ul>
       {sessions.map((s, idx) => {
         const d = new Date(s.date);
-        const dateStr = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}h`;
+        const time = d.toLocaleTimeString('es-ES', { hour: 'numeric', minute: '2-digit' });
         const totalSeries = s.exercises.reduce((acc, e) => acc + e.series.length, 0);
         const open = openIdx === idx;
 
@@ -351,8 +392,8 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
             >
               <span className={`display w-[60px] shrink-0 text-[17px] ${open ? 'text-accent' : ''}`}>{s.day}</span>
               <span className="min-w-0 flex-1 text-[14px] leading-snug text-sub">
-                <span className="num block text-[15px] whitespace-nowrap text-text desk:text-[14px] roomy:text-[15px]">{dateStr}</span>
-                {totalSeries} {totalSeries === 1 ? 'serie' : 'series'}
+                <span className="num block text-[15px] whitespace-nowrap text-text desk:text-[14px] roomy:text-[15px]">{shortDate(s.date)}</span>
+                {time} · {totalSeries} {totalSeries === 1 ? 'serie' : 'series'}
               </span>
               <Icon
                 name="chevron"
@@ -379,7 +420,7 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
                             key={si}
                             className="num flex items-center gap-1.5 rounded-lg bg-surface3 px-2 py-1 text-[15px]"
                           >
-                            {serie.kg}kg × {serie.reps}
+                            {serie.kg.toLocaleString('es-ES')} kg × {serie.reps}
                             <span
                               className="text-sub"
                               title={`Sensación: ${FEEL_OPTIONS.find((o) => o.feel === serie.feel)?.label}`}
@@ -392,18 +433,20 @@ function SessionHistory({ sessions, onDelete }: { sessions: Session[]; onDelete:
                     </div>
                   );
                 })}
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!confirm('¿Seguro que quieres borrar esta sesión?')) return;
-                    onDelete(idx);
-                    setOpenIdx(null);
-                  }}
-                  className="flex min-h-11 items-center gap-2 rounded-full bg-red-bg px-4 text-[14px] font-semibold text-red"
-                >
-                  <Icon name="trash" className="size-[18px]" />
-                  Borrar sesión
-                </button>
+                {onDelete && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!confirm('¿Seguro que quieres borrar esta sesión?')) return;
+                      onDelete(idx);
+                      setOpenIdx(null);
+                    }}
+                    className="flex min-h-11 items-center gap-2 rounded-full bg-red-bg px-4 text-[14px] font-semibold text-red"
+                  >
+                    <Icon name="trash" className="size-[18px]" />
+                    Borrar sesión
+                  </button>
+                )}
               </div>
             )}
           </li>

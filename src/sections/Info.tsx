@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import plan from '../data/plan.json';
-import type { PlanData } from '../types/plan';
+import type { PlanData, Supplement } from '../types/plan';
 import { Product } from '../components/art/Product';
 import { Card } from '../components/Card';
 import { Icon } from '../components/Icon';
@@ -8,23 +8,20 @@ import { Panel } from '../components/Panel';
 import { RuleList } from '../components/RuleList';
 import { Segmented } from '../components/Segmented';
 import { Sheet } from '../components/Sheet';
-import { useIsDesk } from '../hooks/useIsDesk';
+import { useIsDesk } from '../hooks/useMediaQuery';
+import { routeHref, type View } from '../lib/route';
 
 const data = plan as unknown as PlanData;
 
-type View = 'suplementos' | 'reglas';
-
-export function Info() {
-  const [view, setView] = useState<View>('suplementos');
+export function Info({ view }: { view: View<'info'> }) {
   const isDesk = useIsDesk();
   const tabs = (
     <Segmented
       label="Vista de info"
       value={view}
-      onChange={setView}
       options={[
-        { key: 'suplementos', label: 'Suplementos' },
-        { key: 'reglas', label: 'Reglas' },
+        { key: 'suplementos', label: 'Suplementos', href: routeHref('info') },
+        { key: 'reglas', label: 'Reglas', href: routeHref('info', 'reglas') },
       ]}
     />
   );
@@ -125,15 +122,16 @@ function SupplementsShelf({ tabs }: { tabs: React.ReactNode }) {
       <Panel className="flex min-h-[150px] flex-1 flex-col px-3 pt-4 pb-3">
         <div className="stagger-in grid min-h-0 flex-1 grid-cols-5 grid-rows-1 gap-3 border-b-[6px] border-onpanel">
           {data.supplements.map((s) => (
-            <Product key={s.name} emoji={s.icon} className="h-full w-full" />
+            <div key={s.name} className="flex min-h-0 items-end gap-3">
+              <Product emoji={s.icon} className="h-full w-full low:w-[36%] low:shrink-0" />
+              {/* On low laptops the name goes beside the product, to leave it some height. */}
+              <SupplementName supplement={s} className="hidden pb-2 low:block" />
+            </div>
           ))}
         </div>
-        <div className="mt-3 grid shrink-0 grid-cols-5 gap-3">
+        <div className="mt-3 grid shrink-0 grid-cols-5 gap-3 low:hidden">
           {data.supplements.map((s) => (
-            <div key={s.name} className="min-w-0 px-2">
-              <h2 className="display text-[15px] text-balance roomy:text-[20px]">{s.name}</h2>
-              <p className="mt-1 text-[13px] leading-tight roomy:text-[14px]">{s.rows[0].val}</p>
-            </div>
+            <SupplementName key={s.name} supplement={s} className="px-2" />
           ))}
         </div>
       </Panel>
@@ -154,6 +152,15 @@ function SupplementsShelf({ tabs }: { tabs: React.ReactNode }) {
       <section aria-label="Cada día" className="shrink-0 rounded-card bg-surface px-5 py-1.5">
         <RuleList rules={data.suplRules[0]} inline />
       </section>
+    </div>
+  );
+}
+
+function SupplementName({ supplement, className }: { supplement: Supplement; className: string }) {
+  return (
+    <div className={`min-w-0 ${className}`}>
+      <h2 className="display text-[15px] roomy:text-[20px]">{supplement.name}</h2>
+      <p className="mt-1 text-[13px] leading-tight roomy:text-[14px]">{supplement.rows[0].val}</p>
     </div>
   );
 }

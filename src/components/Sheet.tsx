@@ -19,6 +19,14 @@ export function Sheet({
     return () => dialog?.close();
   }, []);
 
+  /** Closes the dialog and unmounts it once its exit transition is over. */
+  function close() {
+    const dialog = ref.current;
+    if (!dialog) return onClose();
+    dialog.close();
+    Promise.allSettled(dialog.getAnimations().map((a) => a.finished)).then(onClose);
+  }
+
   return (
     <dialog
       ref={ref}
@@ -26,10 +34,10 @@ export function Sheet({
       className="sheet"
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        close();
       }}
       // The dialog itself is only hit when the tap lands on the backdrop.
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      onClick={(e) => e.target === e.currentTarget && close()}
     >
       <div className="flex max-h-[90dvh] flex-col">
         <div className="flex shrink-0 items-center justify-between gap-4 pt-3 pr-3 pb-2 pl-5">
@@ -37,7 +45,7 @@ export function Sheet({
           <button
             type="button"
             aria-label="Cerrar"
-            onClick={onClose}
+            onClick={close}
             className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface2 text-text hover:bg-surface3"
           >
             <Icon name="cross" className="size-5" />
