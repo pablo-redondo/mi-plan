@@ -8,6 +8,7 @@ import { Panel } from '../components/Panel';
 import { RuleList } from '../components/RuleList';
 import { Segmented } from '../components/Segmented';
 import { Sheet } from '../components/Sheet';
+import { useIsDesk } from '../hooks/useIsDesk';
 
 const data = plan as unknown as PlanData;
 
@@ -15,6 +16,7 @@ type View = 'suplementos' | 'reglas';
 
 export function Info() {
   const [view, setView] = useState<View>('suplementos');
+  const isDesk = useIsDesk();
   const tabs = (
     <Segmented
       label="Vista de info"
@@ -26,7 +28,8 @@ export function Info() {
       ]}
     />
   );
-  return view === 'suplementos' ? <Supplements tabs={tabs} /> : <Rules tabs={tabs} />;
+  if (view === 'reglas') return <Rules tabs={tabs} />;
+  return isDesk ? <SupplementsShelf tabs={tabs} /> : <Supplements tabs={tabs} />;
 }
 
 function Supplements({ tabs }: { tabs: React.ReactNode }) {
@@ -37,16 +40,12 @@ function Supplements({ tabs }: { tabs: React.ReactNode }) {
   const routine = data.suplRules[0];
 
   return (
-    <div className="flex h-full flex-col gap-2.5 land:grid land:grid-cols-2 land:gap-3 desk:grid desk:grid-cols-[minmax(340px,40%)_minmax(0,1fr)] desk:gap-4">
-      <div className="flex min-h-0 flex-[6] flex-col gap-2.5 desk:gap-4">
+    <div className="flex h-full flex-col gap-2.5 land:grid land:grid-cols-2 land:gap-3">
+      <div className="flex min-h-0 flex-[6] flex-col gap-2.5">
         {tabs}
-        <Panel className="flex min-h-[240px] flex-1 flex-col p-4 desk:p-6">
-          <h1 className="display shrink-0 text-[21px] short:hidden desk:text-[32px]">Tu pedido Myprotein</h1>
-          {/* Desktop: the chosen product, big, above the shelf. */}
-          <div key={`big-${selected}`} className="mt-4 hidden min-h-0 flex-1 justify-center desk:flex">
-            <Product emoji={sup.icon} className="slide-in h-full max-w-full" />
-          </div>
-          <div className="mt-2 grid min-h-[72px] flex-1 grid-cols-5 grid-rows-1 desk:h-[20%] desk:flex-none gap-1.5 border-b-[6px] border-onpanel">
+        <Panel className="flex min-h-[240px] flex-1 flex-col p-4">
+          <h1 className="display shrink-0 text-[21px] short:hidden">Tu pedido Myprotein</h1>
+          <div className="mt-2 grid min-h-[72px] flex-1 grid-cols-5 grid-rows-1 gap-1.5 border-b-[6px] border-onpanel">
             {data.supplements.map((s, i) => (
               <button
                 key={i}
@@ -65,22 +64,22 @@ function Supplements({ tabs }: { tabs: React.ReactNode }) {
               </button>
             ))}
           </div>
-          <div key={selected} className="stagger-in mt-3 shrink-0 short:mt-2 desk:mt-5" aria-live="polite">
-            <h2 className="display text-[21px] desk:text-[26px]">{sup.name}</h2>
+          <div key={selected} className="stagger-in mt-3 shrink-0 short:mt-2" aria-live="polite">
+            <h2 className="display text-[21px]">{sup.name}</h2>
             <p className="mt-0.5 text-[14px] short:hidden">{sup.brand}</p>
-            <p className="mt-2 text-[14px] font-semibold desk:mt-4">{lead.key}</p>
-            <p className="display text-[19px] text-balance desk:text-[26px]">{lead.val}</p>
+            <p className="mt-2 text-[14px] font-semibold">{lead.key}</p>
+            <p className="display text-[19px] text-balance">{lead.val}</p>
           </div>
         </Panel>
       </div>
 
-      <div className="flex min-h-0 min-w-0 flex-[5] flex-col gap-2.5 tab:flex-row desk:gap-4">
+      <div className="flex min-h-0 min-w-0 flex-[5] flex-col gap-2.5 tab:flex-row">
         <Card title="Detalles" className="flex-[5]">
           <dl key={selected} className="flex flex-1 flex-col">
             {rows.map((row, i) => (
               <div
                 key={i}
-                className="grid flex-1 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-4 border-b border-border py-1 text-[15px] leading-snug last:border-b-0 short:py-1 short:text-[14px] desk:text-[16px] roomy:text-[18px]"
+                className="grid flex-1 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-4 border-b border-border py-1 text-[15px] leading-snug last:border-b-0 short:py-1 short:text-[14px]"
               >
                 <dt className="text-sub">{row.key}</dt>
                 <dd className="font-semibold">{row.val}</dd>
@@ -90,13 +89,13 @@ function Supplements({ tabs }: { tabs: React.ReactNode }) {
         </Card>
         {routine && (
           <>
-            <Card title="Cada día" className="hidden flex-[4] tab:flex desk:flex">
+            <Card title="Cada día" className="hidden flex-[4] tab:flex">
               <RuleList rules={routine} />
             </Card>
             <button
               type="button"
               onClick={() => setRoutineOpen(true)}
-              className="flex min-h-[52px] shrink-0 items-center justify-between rounded-full bg-surface2 px-5 text-[15px] font-bold hover:bg-surface3 tab:hidden desk:hidden"
+              className="flex min-h-[52px] shrink-0 items-center justify-between rounded-full bg-surface2 px-5 text-[15px] font-bold hover:bg-surface3 tab:hidden"
             >
               Qué tomar cada día
               <Icon name="arrow" className="size-5" />
@@ -110,6 +109,51 @@ function Supplements({ tabs }: { tabs: React.ReactNode }) {
           <RuleList rules={routine} />
         </Sheet>
       )}
+    </div>
+  );
+}
+
+/** Desktop: the five products on one shelf, each with its details underneath. */
+function SupplementsShelf({ tabs }: { tabs: React.ReactNode }) {
+  return (
+    <div className="flex h-full flex-col gap-3">
+      <div className="grid shrink-0 grid-cols-[minmax(300px,27%)_minmax(0,1fr)] items-center gap-5">
+        {tabs}
+        <h1 className="display text-[26px] roomy:text-[32px]">Tu pedido Myprotein</h1>
+      </div>
+
+      <Panel className="flex min-h-[150px] flex-1 flex-col px-3 pt-4 pb-3">
+        <div className="stagger-in grid min-h-0 flex-1 grid-cols-5 grid-rows-1 gap-3 border-b-[6px] border-onpanel">
+          {data.supplements.map((s) => (
+            <Product key={s.name} emoji={s.icon} className="h-full w-full" />
+          ))}
+        </div>
+        <div className="mt-3 grid shrink-0 grid-cols-5 gap-3">
+          {data.supplements.map((s) => (
+            <div key={s.name} className="min-w-0 px-2">
+              <h2 className="display text-[15px] text-balance roomy:text-[20px]">{s.name}</h2>
+              <p className="mt-1 text-[13px] leading-tight roomy:text-[14px]">{s.rows[0].val}</p>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      <div className="grid shrink-0 grid-cols-5 gap-3">
+        {data.supplements.map((s) => (
+          <dl key={s.name} className="flex min-w-0 flex-col gap-2 rounded-card bg-surface px-4 py-3 roomy:gap-3 roomy:px-5 roomy:py-4">
+            {s.rows.slice(1).map((row) => (
+              <div key={row.key}>
+                <dt className="text-[13px] leading-tight text-sub">{row.key}</dt>
+                <dd className="text-[14px] leading-tight font-semibold roomy:text-[15px]">{row.val}</dd>
+              </div>
+            ))}
+          </dl>
+        ))}
+      </div>
+
+      <section aria-label="Cada día" className="shrink-0 rounded-card bg-surface px-5 py-1.5">
+        <RuleList rules={data.suplRules[0]} inline />
+      </section>
     </div>
   );
 }

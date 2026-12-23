@@ -4,6 +4,7 @@ import type { GymDay, PlanData } from '../types/plan';
 import type { DayKey } from '../types/diary';
 import { Barbell } from '../components/art/Barbell';
 import { Card } from '../components/Card';
+import { DayColumn } from '../components/DayColumn';
 import { GymDayDetail } from '../components/GymDayDetail';
 import { Icon } from '../components/Icon';
 import { Panel } from '../components/Panel';
@@ -52,10 +53,9 @@ function Routine({ next, tabs, onLog }: { next: DayKey; tabs: React.ReactNode; o
   const [picked, setPicked] = useState<DayKey | null>(null);
   const isDesk = useIsDesk();
   const day = DAYS[next];
-  const shown = picked ?? next;
 
   return (
-    <div className="flex h-full flex-col gap-2.5 land:grid land:grid-cols-2 land:gap-3 desk:grid desk:grid-cols-[minmax(320px,34%)_minmax(0,1fr)] desk:gap-4">
+    <div className="flex h-full flex-col gap-2.5 land:grid land:grid-cols-2 land:gap-3 desk:grid desk:grid-cols-[minmax(280px,27%)_minmax(0,1fr)] desk:gap-4">
       <div className="flex min-h-0 flex-[5] flex-col gap-2.5 desk:gap-4">
         {tabs}
         <Panel className="@container flex min-h-[200px] flex-1 flex-col p-4 desk:p-6">
@@ -64,7 +64,7 @@ function Routine({ next, tabs, onLog }: { next: DayKey; tabs: React.ReactNode; o
           </div>
           <div className="relative shrink-0 pt-3">
             <p className="text-[15px] font-semibold">Tu próximo entreno</p>
-            <p className="display mt-1 text-[52px] leading-none desk:text-[clamp(64px,25cqw,150px)] desk:leading-[0.9]">{day.badge}</p>
+            <p className="display mt-1 text-[52px] leading-none desk:text-[clamp(56px,25cqw,150px)] desk:leading-[0.9]">{day.badge}</p>
             <p className="mt-2 text-[16px] font-bold roomy:text-[20px]">{day.title}</p>
             <p className="text-[14px]">
               {day.exercises.length} ejercicios · {day.duration}
@@ -81,28 +81,29 @@ function Routine({ next, tabs, onLog }: { next: DayKey; tabs: React.ReactNode; o
         </Panel>
       </div>
 
-      <div className="flex min-h-0 min-w-0 flex-[4] flex-col gap-2.5 desk:gap-4">
-        <div className="grid min-h-0 flex-1 gap-2 tab:grid-cols-3 desk:flex-none desk:grid-cols-3">
-          {(Object.keys(DAYS) as DayKey[]).map((key) => {
-            const active = isDesk && key === shown;
-            return (
+      {isDesk ? (
+        <div className="grid min-h-0 grid-cols-3 gap-3">
+          {(Object.keys(DAYS) as DayKey[]).map((key) => (
+            <DayColumn key={key} day={DAYS[key]} isNext={key === next} onOpen={() => setPicked(key)} />
+          ))}
+        </div>
+      ) : (
+        <div className="grid min-h-0 min-w-0 flex-[4] gap-2 tab:grid-cols-3">
+          {(Object.keys(DAYS) as DayKey[]).map((key) => (
               <button
                 key={key}
                 type="button"
-                aria-pressed={active}
                 onClick={() => setPicked(key)}
-                className={`flex min-h-[60px] items-center gap-3 rounded-card tab:items-start px-4 py-2.5 text-left transition-colors ${
-                  active ? 'bg-accent text-ink' : 'bg-surface hover:bg-surface2'
-                }`}
+                className="flex min-h-[60px] items-center gap-3 rounded-card bg-surface px-4 py-2.5 text-left transition-colors hover:bg-surface2 tab:items-start"
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <span className={`display text-[26px] leading-none ${key === next && !active ? 'text-accent' : ''}`}>
+                    <span className={`display text-[26px] leading-none ${key === next ? 'text-accent' : ''}`}>
                       {key}
                     </span>
-                    {key === next && !active && <span className="text-[13px] font-bold text-accent">Te toca</span>}
+                    {key === next && <span className="text-[13px] font-bold text-accent">Te toca</span>}
                   </span>
-                  <span className={`mt-1 block text-[14px] leading-tight ${active ? '' : 'text-sub'}`}>
+                  <span className="mt-1 block text-[14px] leading-tight text-sub">
                     {DAYS[key].title}
                   </span>
                   {/* Tablets have room to preview the day. */}
@@ -112,19 +113,13 @@ function Routine({ next, tabs, onLog }: { next: DayKey; tabs: React.ReactNode; o
                     ))}
                   </span>
                 </span>
-                <Icon name="chevron" className="size-5 -rotate-90 text-sub desk:hidden" />
+                <Icon name="chevron" className="size-5 -rotate-90 text-sub" />
               </button>
-            );
-          })}
+          ))}
         </div>
-        {isDesk && (
-          <Card key={shown} title={`${DAYS[shown].badge} · ${DAYS[shown].duration}`} className="scroller flex-1 overflow-y-auto">
-            <GymDayDetail day={DAYS[shown]} />
-          </Card>
-        )}
-      </div>
+      )}
 
-      {!isDesk && picked && (
+      {picked && (
         <Sheet title={`${DAYS[picked].badge} · ${DAYS[picked].duration}`} onClose={() => setPicked(null)}>
           <GymDayDetail day={DAYS[picked]} />
         </Sheet>
@@ -134,16 +129,16 @@ function Routine({ next, tabs, onLog }: { next: DayKey; tabs: React.ReactNode; o
 }
 
 function Calendar({ tabs }: { tabs: React.ReactNode }) {
-  const { schedule, intro } = data.gym;
+  const { schedule } = data.gym;
   const [phasesOpen, setPhasesOpen] = useState(false);
+  const isDesk = useIsDesk();
   return (
-    <div className="flex h-full flex-col gap-2.5 land:grid land:grid-cols-2 land:gap-3 desk:grid desk:grid-cols-[minmax(320px,34%)_minmax(0,1fr)] desk:gap-4">
+    <div className="flex h-full flex-col gap-2.5 land:grid land:grid-cols-2 land:gap-3 desk:grid desk:grid-cols-[minmax(300px,30%)_minmax(0,1fr)] desk:gap-4">
       <div className="flex min-h-0 flex-col gap-2.5 tab:flex-1 desk:gap-4">
         {tabs}
         <Panel className="flex flex-1 flex-col p-4 desk:p-6">
           <h1 className="display shrink-0 text-[24px] desk:text-[32px]">Cuándo entrenar</h1>
-          <p className="mt-2 hidden text-[15px] leading-normal desk:block">{intro}</p>
-          <ul className="mt-2 grid flex-1 grid-cols-2 gap-x-4 tab:flex tab:flex-col land:flex land:flex-col desk:flex desk:flex-col">
+                    <ul className="mt-2 grid flex-1 grid-cols-2 gap-x-4 tab:flex tab:flex-col land:flex land:flex-col desk:flex desk:flex-col">
             {schedule.map((row, i) => (
               <li
                 key={i}
@@ -161,7 +156,7 @@ function Calendar({ tabs }: { tabs: React.ReactNode }) {
       </div>
 
       <Card
-        title="Progresión por fases"
+        title={isDesk ? undefined : 'Progresión por fases'}
         className="flex-1"
         action={
           <button
@@ -173,7 +168,7 @@ function Calendar({ tabs }: { tabs: React.ReactNode }) {
           </button>
         }
       >
-        <PhaseList brief />
+        {isDesk ? <PhaseStairs /> : <PhaseList brief />}
       </Card>
 
       {phasesOpen && (
@@ -215,5 +210,35 @@ function PhaseList({ brief = false }: { brief?: boolean }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Desktop: the phases as a staircase that fills the card, one step per phase. */
+function PhaseStairs() {
+  const { phases, intro } = data.gym;
+  return (
+    <div className="relative flex min-h-0 flex-1 flex-col">
+      {/* Sits in the corner the lower steps leave free. */}
+      <div className="absolute top-0 left-0 w-[47%]">
+        <h2 className="display text-[26px] text-balance roomy:text-[40px]">Progresión por fases</h2>
+        <p className="mt-2 text-[14px] leading-snug text-sub roomy:mt-3 roomy:text-[17px]">{intro}</p>
+      </div>
+      <ol className="grid min-h-0 flex-1 grid-cols-4 gap-3">
+        {phases.map((p, i) => (
+          <li key={i} className="flex min-h-0 flex-col justify-end">
+            <h3 className="text-[17px] leading-tight font-bold roomy:text-[21px]">{p.title}</h3>
+            <p className="mt-1.5 text-[14px] leading-snug text-sub roomy:text-[16px]">{p.desc}</p>
+            <div
+              className={`grow-up mt-3 flex shrink-0 items-end rounded-2xl p-4 ${
+                i === phases.length - 1 ? 'bg-accent text-ink' : 'bg-surface3'
+              }`}
+              style={{ height: `${16 + i * 16}%`, animationDelay: `${i * 90}ms` }}
+            >
+              <span className="num text-[24px] leading-none roomy:text-[34px]">{p.tag}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
