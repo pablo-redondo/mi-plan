@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import plan from './data/plan.json';
 import type { PlanData } from './types/plan';
-import { BottomNav, type SectionKey } from './components/BottomNav';
+import { MainNav, type SectionKey } from './components/MainNav';
+import { useNow } from './hooks/useNow';
+import { isNightTime } from './lib/clock';
 import { Nutricion } from './sections/Nutricion';
 import { Gym } from './sections/Gym';
 import { Info } from './sections/Info';
@@ -18,6 +20,7 @@ const SECTIONS: Record<SectionKey, React.ComponentType> = {
 
 function App() {
   const [section, setSection] = useState<SectionKey>('nutricion');
+  const now = useNow();
   const Section = SECTIONS[section];
 
   return (
@@ -26,35 +29,39 @@ function App() {
     // overscroll entirely (no document-level bounce = nothing can reveal
     // content past the header/nav), which overscroll-behavior alone didn't
     // reliably stop on the document body.
-    <div className="h-dvh flex flex-col overflow-hidden">
-      <header className="relative shrink-0 px-[18px] pt-[calc(20px+env(safe-area-inset-top))] pb-4 bg-bg z-50">
-        <div className="flex items-end justify-between">
-          <div>
-            <div className="font-display text-lg leading-none tracking-tight flex items-center gap-2">
-              <span className="w-2.5 h-2.5 bg-accent inline-block -rotate-3" />
-              MI PLAN
-            </div>
-            <div className="text-xs text-sub mt-1.5 font-mono">{data.header.sub}</div>
-          </div>
-          <div className="text-[11px] font-mono font-semibold px-2.5 py-1 bg-accent-dim text-accent border border-accent/30">
-            {data.header.badge}
-          </div>
+    <div data-night={isNightTime(now)} className="relative flex h-dvh flex-col overflow-hidden rail:flex-row">
+      <header className="flex shrink-0 items-center justify-between gap-4 pt-[calc(14px+env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-3 pl-[max(1rem,env(safe-area-inset-left))] split:px-6 rail:w-[104px] rail:flex-col rail:justify-start rail:gap-6 rail:pt-5 rail:pr-3 rail:pl-[max(0.75rem,env(safe-area-inset-left))] wide:w-[248px] wide:items-stretch wide:gap-9 wide:px-5 wide:pt-8 wide:pb-7">
+        <div className="display flex items-center gap-2.5 text-[21px] whitespace-nowrap rail:text-[15px] wide:px-3 wide:text-[26px]">
+          <span aria-hidden="true" className="inline-block size-3.5 shrink-0 -rotate-6 rounded-[3px] bg-accent rail:hidden wide:block wide:size-4" />
+          Mi Plan
         </div>
-        <div
-          className="absolute bottom-0 left-0 right-0 h-[3px]"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(-45deg, var(--accent) 0, var(--accent) 6px, transparent 6px, transparent 12px)',
-            opacity: 0.6,
-          }}
-        />
+
+        {/* On phones and tablets the nav floats over the content instead. */}
+        <div className="hidden rail:block rail:w-full">
+          <MainNav active={section} onChange={setSection} />
+        </div>
+
+        <div className="text-right text-[12.5px] leading-snug text-sub [font-stretch:92%] rail:hidden wide:mt-auto wide:block wide:px-3 wide:text-left wide:text-[14px]">
+          <div>{data.header.sub}</div>
+          <div className="font-semibold text-text">{data.header.badge}</div>
+        </div>
       </header>
 
-      <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
-        <Section />
+      {/* Keyed by section so each one opens scrolled to the top. */}
+      <main
+        key={section}
+        className="scroller min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]"
+      >
+        <div className="mx-auto max-w-[1240px] pt-1 pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(112px+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] split:px-6 rail:pt-5 rail:pb-10 wide:px-8 wide:pt-8">
+          <Section />
+        </div>
       </main>
 
-      <BottomNav active={section} onChange={setSection} />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/80 to-transparent px-4 pt-10 pb-[max(14px,env(safe-area-inset-bottom))] rail:hidden">
+        <div className="pointer-events-auto mx-auto max-w-[420px]">
+          <MainNav active={section} onChange={setSection} />
+        </div>
+      </div>
     </div>
   );
 }

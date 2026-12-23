@@ -1,24 +1,24 @@
 import type { RuleItem } from '../types/plan';
+import { PlanIcon } from './PlanIcon';
 
 export function RuleList({ rules }: { rules: RuleItem[] }) {
   return (
-    <div className="bg-surface border border-border rounded-md p-3.5 px-4 mb-2.5">
+    <ul className="rounded-card bg-surface px-4 py-1.5">
       {rules.map((r, i) => (
-        <div key={i} className="flex gap-2.5 items-start py-2.5 border-b border-border last:border-b-0 text-[13px] leading-relaxed text-sub">
-          <div
-            className={`w-[22px] h-[22px] rounded flex items-center justify-center flex-shrink-0 mt-px text-xs border ${
-              r.ok
-                ? 'bg-green-bg border-green/20'
-                : r.no
-                  ? 'bg-red-bg border-red/20'
-                  : 'bg-surface2 border-border'
+        <li key={i} className="flex items-start gap-3.5 border-b border-border py-3.5 last:border-b-0">
+          <span
+            className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${
+              r.no ? 'bg-red-bg text-red' : r.ok ? 'bg-green-bg text-green' : 'bg-surface3 text-text'
             }`}
           >
-            {r.icon}
-          </div>
-          <div className="[&>strong]:text-text" dangerouslySetInnerHTML={{ __html: r.html }} />
-        </div>
+            <PlanIcon emoji={r.icon} className="size-[18px]" />
+          </span>
+          <div
+            className="rich pt-1 text-[15px] leading-relaxed text-sub"
+            dangerouslySetInnerHTML={{ __html: r.html }}
+          />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
