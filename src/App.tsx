@@ -79,7 +79,7 @@ function App() {
 function Brand() {
   return (
     <div className="display flex items-center gap-2.5 text-[20px] whitespace-nowrap land:text-[15px]">
-      <span aria-hidden="true" className="inline-block size-3.5 shrink-0 -rotate-6 rounded-[3px] bg-accent land:hidden" />
+      <img src="/favicon.svg" alt="" className="size-7 shrink-0 land:hidden" />
       Mi Plan
     </div>
   );
