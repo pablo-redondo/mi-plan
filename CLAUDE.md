@@ -156,6 +156,7 @@ the lime panel, referenced from `index.html` and kept out of the precache.
 **PWA**: configured via `vite-plugin-pwa` in `vite.config.ts` (manifest,
 service worker, autoUpdate). Icons live in `public/` (`icon-192.png`,
 `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`) and were
-generated from a 2-shape SVG matching the in-app header mark (rotated lime
-square on `--color-bg`) — regenerate them the same way if the brand mark
+generated from `favicon.svg`, which is also the in-app header mark: a 24 h dial
+split into three eight-hour shifts, the working one thicker, on lime. The
+maskable one is the same drawing at 80 %. Regenerate them if the brand mark
 changes, don't hand-edit the PNGs.
