@@ -129,6 +129,18 @@ contraste. El repaso se hizo con
 guía del equipo de Chrome; el detalle está en
 [`docs/diseno.md`](./docs/diseno.md#repaso-con-modern-web-guidance).
 
+## Cómo lo hice
+
+Dirigiendo a una IA, Claude, que por eso figura como coautor en los commits.
+
+- **Lo que decidí yo.** El problema es mío: trabajo a turnos y ningún plan me servía. De ahí
+  salen que el día empiece en la primera comida y no a medianoche, que la compra se cuente en
+  envases y que no haya backend, pero sí copia de seguridad del diario.
+- **Lo que hizo la IA.** Proponer soluciones y escribir la mayor parte del código.
+- **Cómo lo comprobé.** Usándola: el fallo de la lista de la compra lo vi en el
+  supermercado. Además reviso cada cambio, y si no entiendo por qué está una línea, no se
+  sube. En cada push, GitHub Actions pasa lint, build y los tests de la lógica.
+
 ## Stack
 
 - Vite + React 19 + TypeScript
