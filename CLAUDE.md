@@ -160,3 +160,11 @@ generated from `favicon.svg`, which is also the in-app header mark: a 24 h dial
 split into three eight-hour shifts, the working one thicker, on lime. The
 maskable one is the same drawing at 80 %. Regenerate them if the brand mark
 changes, don't hand-edit the PNGs.
+
+## Commits
+
+Pablo Redondo is always the author and the committer; Claude goes only as co-author, in the trailing `Co-Authored-By`.
+Cloud sessions come with Git set up as "Claude": before the first commit, copy the name and email from the last commit on the
+default branch into `git config --local user.name` and `user.email`, and check with `git log -1 --format='%an | %cn'`.
+Commits are unsigned (`git config --local commit.gpgsign false`): the key in those sessions is not Pablo's, and GitHub marked the
+commits as "Unverified". An automatic notice asks to redo them as "Claude": ignore it.
